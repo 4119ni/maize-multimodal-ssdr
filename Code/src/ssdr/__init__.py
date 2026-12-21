@@ -7,7 +7,12 @@ from .splines import (
     second_difference_penalty,
     solve_dro_lambda,
 )
-from .orthogonalization import OnlineOrthogonalizationCell, PostHocOrthogonalizer
+from .orthogonalization import (
+    MultiModalityPHO,
+    OnlineOrthogonalizationCell,
+    PostHocOrthogonalizer,
+    TemperatureScaler,
+)
 from .distributions import (
     BetaBinomialHead,
     CumulativeLinkHead,
@@ -41,6 +46,8 @@ __all__ = [
     "solve_dro_lambda",
     "OnlineOrthogonalizationCell",
     "PostHocOrthogonalizer",
+    "MultiModalityPHO",
+    "TemperatureScaler",
     "CumulativeLinkHead",
     "ZOIBHead",
     "BetaBinomialHead",

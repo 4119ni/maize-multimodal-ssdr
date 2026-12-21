@@ -455,3 +455,88 @@ def test_frozen_backbone_preserves_batchnorm_eval_stats():
     assert torch.allclose(bn.running_mean, orig_mean)
     assert torch.allclose(bn.running_var, orig_var)
     assert all(not p.requires_grad for p in wrapper.parameters())
+
+
+def test_multimodality_pho_parallel_and_hierarchical():
+    from ssdr import MultiModalityPHO
+
+    torch.manual_seed(123)
+    N, P = 160, 6
+    X = torch.randn(N, P)
+    eta_str_raw = X @ torch.randn(P, 1)
+    z_img = X @ torch.randn(P, 1) + torch.randn(N, 1) * 0.5
+    z_txt = X @ torch.randn(P, 1) + 0.7 * z_img + torch.randn(N, 1) * 0.3
+
+    for mode in ("parallel", "hierarchical"):
+        mm = MultiModalityPHO(n_struct=P, modality_names=("image", "text"), n_params=1, mode=mode)
+        for s in range(0, N, 32):
+            mm.update(X[s : s + 32], {"image": z_img[s : s + 32], "text": z_txt[s : s + 32]})
+        mm.solve()
+        dec = mm.decompose(X, eta_str_raw, {"image": z_img, "text": z_txt})
+        # Exact total prediction preserved
+        assert torch.allclose(dec["eta"], eta_str_raw + z_img + z_txt, atol=1e-5)
+        # Both modalities orthogonal to X_struct
+        assert (X.T @ dec["eta_image"]).abs().max().item() < 1e-4
+        assert (X.T @ dec["eta_text"]).abs().max().item() < 1e-4
+        # Batch-size invariance b=1 vs b=160
+        dec_one = mm.decompose(X[:1], eta_str_raw[:1], {"image": z_img[:1], "text": z_txt[:1]})
+        assert torch.allclose(dec["eta"][:1], dec_one["eta"], atol=1e-6)
+        assert torch.allclose(dec["eta_image"][:1], dec_one["eta_image"], atol=1e-6)
+        assert torch.allclose(dec["eta_text"][:1], dec_one["eta_text"], atol=1e-6)
+
+
+def test_multimodal_ssdr_fit_multimodal_pho_and_attribution():
+    torch.manual_seed(55)
+    N, P = 128, 5
+    X = torch.randn(N, P)
+    img = torch.randn(N, 16)
+    txt = torch.randn(N, 10)
+    model = MultimodalSSDR(
+        n_struct_features=P,
+        unstruct_latent_dim=14,
+        dist_family="cumulative_link",
+        ortho_mode="pho",
+        image_encoder=nn.Linear(16, 8),
+        text_encoder=nn.Linear(10, 6),
+    )
+    model.eval()
+    raw_eta = model(X, image=img, text_emb=txt)["eta"].detach()
+    batches = [
+        {"x_struct": X[s : s + 32], "image": img[s : s + 32], "text_emb": txt[s : s + 32]}
+        for s in range(0, N, 32)
+    ]
+    model.fit_multimodal_pho(batches, mode="hierarchical")
+    dec = model.decompose_modalities(X, image=img, text_emb=txt)
+    assert torch.allclose(dec["eta"], raw_eta, atol=1e-5)
+    assert (X.T @ dec["eta_image"]).abs().max().item() < 1e-4
+    assert (X.T @ dec["eta_text"]).abs().max().item() < 1e-4
+    assert torch.allclose(
+        dec["eta_str"] + dec["eta_image"] + dec["eta_text"],
+        dec["eta"],
+        atol=1e-5,
+    )
+
+
+def test_temperature_scaler_improves_overconfident_nll_and_preserves_order():
+    from ssdr import TemperatureScaler
+
+    torch.manual_seed(77)
+    head = CumulativeLinkHead(num_classes=5)
+    y = torch.randint(0, 5, (200,))
+    # Overconfident logits (scaled up by 4x)
+    eta = ((y.float() - 2.0) * 3.0 + torch.randn(200) * 1.8).unsqueeze(1)
+    nll_before = head.nll(eta, y).item()
+    probs_before = head.predict_probs(eta).detach()
+    pred_before = probs_before.argmax(dim=1)
+
+    scaler = TemperatureScaler(init_temp=1.0)
+    t_opt = scaler.fit(head, eta, y)
+    assert t_opt > 1.0
+    nll_after = head.nll(scaler(eta), y).item()
+    assert nll_after < nll_before
+    # Expected value ordering is strictly monotonic in eta
+    assert torch.allclose(
+        torch.argsort(eta.squeeze(1)),
+        torch.argsort(scaler(eta).squeeze(1)),
+    )
+

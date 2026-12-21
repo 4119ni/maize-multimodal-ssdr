@@ -7,7 +7,12 @@ import torch
 import torch.nn as nn
 
 from .distributions import BetaBinomialHead, CumulativeLinkHead, ZOIBHead
-from .orthogonalization import OnlineOrthogonalizationCell, PostHocOrthogonalizer
+from .orthogonalization import (
+    MultiModalityPHO,
+    OnlineOrthogonalizationCell,
+    PostHocOrthogonalizer,
+    TemperatureScaler,
+)
 
 
 def _disable_autocast_ctx(device_type: str):
@@ -360,6 +365,123 @@ class MultimodalSSDR(nn.Module):
             "eta_unstr": eta_unstr,
             "u_eff": u_eff,
         }
+
+    def encode_unstructured_dict(
+        self,
+        image: torch.Tensor | None = None,
+        text_emb: torch.Tensor | dict[str, torch.Tensor] | None = None,
+        x_tab_dnn: torch.Tensor | None = None,
+    ) -> dict[str, torch.Tensor]:
+        """Return per-modality latent tensors in canonical order."""
+        parts: dict[str, torch.Tensor] = {}
+        if image is not None and self.image_encoder is not None:
+            parts["image"] = self.image_encoder(image).float()
+        if text_emb is not None and self.text_encoder is not None:
+            parts["text"] = self.text_encoder(text_emb).float()
+        if x_tab_dnn is not None and self.tabular_mlp is not None:
+            parts["tab_dnn"] = self.tabular_mlp(x_tab_dnn).float()
+        if not parts:
+            raise ValueError("At least one unstructured modality input must be provided.")
+        return parts
+
+    def modality_predictors(
+        self,
+        image: torch.Tensor | None = None,
+        text_emb: torch.Tensor | dict[str, torch.Tensor] | None = None,
+        x_tab_dnn: torch.Tensor | None = None,
+    ) -> dict[str, torch.Tensor]:
+        """Partition bias-free unstruct_head output into exact per-modality additive predictors."""
+        parts = self.encode_unstructured_dict(image=image, text_emb=text_emb, x_tab_dnn=x_tab_dnn)
+        W = self.unstruct_head.weight.float()
+        zetas: dict[str, torch.Tensor] = {}
+        offset = 0
+        for name, z_m in parts.items():
+            d_m = z_m.shape[1]
+            W_m = W[:, offset : offset + d_m]
+            zetas[name] = z_m @ W_m.T
+            offset += d_m
+        return zetas
+
+    @torch.no_grad()
+    def fit_multimodal_pho(
+        self,
+        batches: Iterable[dict[str, torch.Tensor | dict[str, torch.Tensor] | None]],
+        mode: str = "parallel",
+        penalty_matrix: torch.Tensor | None = None,
+        ridge_eps: float = 1e-8,
+    ) -> MultiModalityPHO:
+        """Fit per-modality Post-Hoc Orthogonalization across image, text, and tabular DNN streams."""
+        was_training = self.training
+        self.eval()
+        self.pho_alpha_ = None
+
+        batch_list = list(batches)
+        if not batch_list:
+            raise ValueError("batches must be non-empty.")
+
+        first_zetas = self.modality_predictors(
+            image=batch_list[0].get("image"),
+            text_emb=batch_list[0].get("text_emb"),
+            x_tab_dnn=batch_list[0].get("x_tab_dnn"),
+        )
+        modality_names = tuple(first_zetas.keys())
+
+        use_bias = self.include_intercept_in_ortho and (self.structured.linear.bias is not None)
+        n_aug = self.structured.linear.in_features + (1 if use_bias else 0)
+        mm_pho = MultiModalityPHO(
+            n_struct=n_aug,
+            modality_names=modality_names,
+            n_params=self.num_params,
+            mode=mode,
+            ridge_eps=ridge_eps,
+        )
+
+        for batch in batch_list:
+            X_aug = self._augment_design(batch["x_struct"])
+            zetas = self.modality_predictors(
+                image=batch.get("image"),
+                text_emb=batch.get("text_emb"),
+                x_tab_dnn=batch.get("x_tab_dnn"),
+            )
+            mm_pho.update(X_aug, zetas)
+
+        K_aug = None
+        if penalty_matrix is not None:
+            K = penalty_matrix.float()
+            if use_bias:
+                if K.ndim == 2:
+                    K_aug = torch.zeros((n_aug, n_aug), dtype=torch.float32)
+                    K_aug[1:, 1:] = K
+                elif K.ndim == 3:
+                    K_aug = torch.zeros((K.shape[0], n_aug, n_aug), dtype=torch.float32)
+                    K_aug[:, 1:, 1:] = K
+            else:
+                K_aug = K
+
+        mm_pho.solve(penalty_matrix=K_aug)
+        self._multimodal_pho = mm_pho
+        total_alpha = sum(mm_pho.alphas_.values()).to(self.structured.linear.weight.device)
+        self.register_buffer("pho_alpha_", total_alpha)
+
+        if was_training:
+            self.train()
+        return mm_pho
+
+    @torch.no_grad()
+    def decompose_modalities(
+        self,
+        x_struct: torch.Tensor,
+        image: torch.Tensor | None = None,
+        text_emb: torch.Tensor | dict[str, torch.Tensor] | None = None,
+        x_tab_dnn: torch.Tensor | None = None,
+    ) -> dict[str, torch.Tensor]:
+        """Return exact orthogonalized per-modality predictors (eta_str, eta_image, eta_text, ...)."""
+        if not hasattr(self, "_multimodal_pho") or self._multimodal_pho is None:
+            raise RuntimeError("Call fit_multimodal_pho() before decompose_modalities().")
+        X_aug = self._augment_design(x_struct)
+        eta_str_raw = self.structured(x_struct).float()
+        zetas = self.modality_predictors(image=image, text_emb=text_emb, x_tab_dnn=x_tab_dnn)
+        return self._multimodal_pho.decompose(X_aug, eta_str_raw, zetas)
 
     def compute_loss(
         self,

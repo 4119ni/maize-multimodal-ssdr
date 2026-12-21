@@ -187,3 +187,206 @@ class PostHocOrthogonalizer:
 
         eta_total = eta_str + eta_unstr
         return eta_total, eta_str, eta_unstr
+
+
+class MultiModalityPHO:
+    """Multi-Modality Post-Hoc Orthogonalization (Airbnb-to-Maize SSDR Replica).
+
+    Extends PostHocOrthogonalizer (Rugamer 2023 ICML; Rugamer, Kolb, & Klein 2024)
+    to decompose multiple unstructured modalities (e.g., 'image', 'text', 'tab_dnn'):
+      - mode='parallel': orthogonalizes each modality predictor zeta_m independently
+        against X_struct so every eta_m_perp is orthogonal to col(X_struct), while
+        shifting sum_m (X_struct @ alpha_m) into eta_str (exact eta_total preserved).
+      - mode='hierarchical': sequentially orthogonalizes modality m against X_struct
+        AND all higher-priority orthogonalized modalities (e.g., image before text),
+        isolating each modality's unique incremental signal without double-counting.
+    """
+
+    def __init__(
+        self,
+        n_struct: int,
+        modality_names: tuple[str, ...] | list[str],
+        n_params: int = 1,
+        mode: str = "parallel",
+        ridge_eps: float = 1e-8,
+    ):
+        if n_struct < 1 or n_params < 1:
+            raise ValueError("n_struct and n_params must be >= 1.")
+        if not modality_names:
+            raise ValueError("modality_names must be non-empty.")
+        if mode not in ("parallel", "hierarchical"):
+            raise ValueError(f"mode must be 'parallel' or 'hierarchical', got '{mode}'.")
+        self.n_struct = n_struct
+        self.modality_names = tuple(modality_names)
+        self.n_params = n_params
+        self.mode = mode
+        self.ridge_eps = ridge_eps
+
+        self.H_struct = torch.zeros((n_struct, n_struct), dtype=torch.float64)
+        self.s_mod: dict[str, torch.Tensor] = {
+            m: torch.zeros((n_struct, n_params), dtype=torch.float64) for m in self.modality_names
+        }
+        # For hierarchical cross-modality orthogonalization (accumulated in float64)
+        self._X_buf: list[torch.Tensor] = []
+        self._Z_buf: dict[str, list[torch.Tensor]] = {m: [] for m in self.modality_names}
+
+        self.alphas_: dict[str, torch.Tensor] = {}
+        self.cross_gammas_: dict[tuple[str, str], torch.Tensor] = {}
+        self.solved_: bool = False
+
+    def reset(self) -> None:
+        self.H_struct.zero_()
+        for m in self.modality_names:
+            self.s_mod[m].zero_()
+            self._Z_buf[m].clear()
+        self._X_buf.clear()
+        self.alphas_.clear()
+        self.cross_gammas_.clear()
+        self.solved_ = False
+
+    @torch.no_grad()
+    def update(self, X_batch: torch.Tensor, zetas_by_modality: dict[str, torch.Tensor]) -> None:
+        X64 = X_batch.detach().cpu().to(torch.float64)
+        if X64.ndim != 2 or X64.shape[1] != self.n_struct:
+            raise ValueError(f"Expected X_batch of shape (B, {self.n_struct}), got {tuple(X64.shape)}.")
+        self.H_struct += X64.T @ X64
+        if self.mode == "hierarchical":
+            self._X_buf.append(X64)
+
+        for m in self.modality_names:
+            if m not in zetas_by_modality:
+                raise KeyError(f"Missing modality '{m}' in zetas_by_modality.")
+            z64 = zetas_by_modality[m].detach().cpu().to(torch.float64)
+            if self.n_params == 1 and z64.ndim == 1:
+                z64 = z64.unsqueeze(1)
+            if z64.shape != (X64.shape[0], self.n_params):
+                raise ValueError(
+                    f"Modality '{m}' expected shape ({X64.shape[0]}, {self.n_params}), got {tuple(z64.shape)}."
+                )
+            self.s_mod[m] += X64.T @ z64
+            if self.mode == "hierarchical":
+                self._Z_buf[m].append(z64)
+
+    @torch.no_grad()
+    def solve(self, penalty_matrix: torch.Tensor | None = None) -> dict[str, torch.Tensor]:
+        if penalty_matrix is None:
+            A_pinv = torch.linalg.pinv(self.H_struct, rcond=self.ridge_eps)
+            for m in self.modality_names:
+                a64 = A_pinv @ self.s_mod[m]
+                self.alphas_[m] = a64.to(torch.float32)
+        else:
+            K = penalty_matrix.detach().cpu().to(torch.float64)
+            if K.ndim == 2:
+                A_pinv = torch.linalg.pinv(self.H_struct + K, rcond=self.ridge_eps)
+                for m in self.modality_names:
+                    self.alphas_[m] = (A_pinv @ self.s_mod[m]).to(torch.float32)
+            elif K.ndim == 3:
+                for m in self.modality_names:
+                    cols = []
+                    for k in range(self.n_params):
+                        A_pinv_k = torch.linalg.pinv(self.H_struct + K[k], rcond=self.ridge_eps)
+                        cols.append(A_pinv_k @ self.s_mod[m][:, k : k + 1])
+                    self.alphas_[m] = torch.cat(cols, dim=1).to(torch.float32)
+            else:
+                raise ValueError(f"penalty_matrix must be 2D or 3D, got {K.ndim}D.")
+
+        self.cross_gammas_.clear()
+        if self.mode == "hierarchical" and len(self.modality_names) > 1:
+            X_all = torch.cat(self._X_buf, dim=0)
+            orth_prev: list[tuple[str, torch.Tensor]] = []
+            for m in self.modality_names:
+                z_all = torch.cat(self._Z_buf[m], dim=0)
+                r_m = z_all - X_all @ self.alphas_[m].to(torch.float64)
+                for prev_name, r_prev in orth_prev:
+                    # Per-parameter scalar projection coefficient gamma_{prev -> m}
+                    denom = (r_prev * r_prev).sum(dim=0).clamp_min(self.ridge_eps)
+                    gamma = (r_prev * r_m).sum(dim=0) / denom  # (n_params,)
+                    self.cross_gammas_[(prev_name, m)] = gamma.to(torch.float32)
+                    r_m = r_m - r_prev * gamma.unsqueeze(0)
+                orth_prev.append((m, r_m))
+
+        self.solved_ = True
+        return self.alphas_
+
+    def decompose(
+        self,
+        X_new: torch.Tensor,
+        eta_str_raw: torch.Tensor,
+        zetas_new: dict[str, torch.Tensor],
+    ) -> dict[str, torch.Tensor]:
+        if not self.solved_:
+            raise RuntimeError("Call solve() before decompose().")
+        X32 = X_new.float()
+        eta_str = eta_str_raw.float()
+        if self.n_params == 1 and eta_str.ndim == 1:
+            eta_str = eta_str.unsqueeze(1)
+
+        total_struct_shift = torch.zeros_like(eta_str)
+        mod_orth: dict[str, torch.Tensor] = {}
+
+        for m in self.modality_names:
+            alpha_m = self.alphas_[m].to(device=X32.device, dtype=torch.float32)
+            z_m = zetas_new[m].float()
+            if self.n_params == 1 and z_m.ndim == 1:
+                z_m = z_m.unsqueeze(1)
+            shift_m = X32 @ alpha_m
+            total_struct_shift = total_struct_shift + shift_m
+            mod_orth[m] = z_m - shift_m
+
+        if self.mode == "hierarchical" and len(self.modality_names) > 1:
+            # Transfer shared cross-modality variance cleanly from lower to higher priority
+            # so sum of all components still equals exact eta_total.
+            for idx, m in enumerate(self.modality_names):
+                for prev_name in self.modality_names[:idx]:
+                    gamma = self.cross_gammas_[(prev_name, m)].to(device=X32.device, dtype=torch.float32)
+                    proj = mod_orth[prev_name] * gamma.unsqueeze(0)
+                    mod_orth[prev_name] = mod_orth[prev_name] + proj
+                    mod_orth[m] = mod_orth[m] - proj
+
+        eta_str_tilde = eta_str + total_struct_shift
+        eta_unstr_total = sum(mod_orth.values())
+        eta_total = eta_str_tilde + eta_unstr_total
+
+        out: dict[str, torch.Tensor] = {
+            "eta": eta_total,
+            "eta_str": eta_str_tilde,
+            "eta_unstr": eta_unstr_total,
+        }
+        for m, val in mod_orth.items():
+            out[f"eta_{m}"] = val
+        return out
+
+
+class TemperatureScaler(nn.Module):
+    """Post-hoc temperature scaling for ordinal CumulativeLinkHead calibration.
+
+    Scales latent predictor eta by 1 / T (T > 0) fitted via validation NLL minimization,
+    reducing Expected Calibration Error (ECE) while preserving exact ordinal rank order.
+    """
+
+    def __init__(self, init_temp: float = 1.0):
+        super().__init__()
+        self.log_temp = nn.Parameter(torch.tensor(float(init_temp)).log())
+
+    @property
+    def temperature(self) -> torch.Tensor:
+        return self.log_temp.exp().clamp(0.05, 20.0)
+
+    def forward(self, eta: torch.Tensor) -> torch.Tensor:
+        return eta.float() / self.temperature
+
+    def fit(self, head: nn.Module, val_eta: torch.Tensor, val_y: torch.Tensor, max_iter: int = 50) -> float:
+        eta_det = val_eta.detach().float()
+        y_det = val_y.detach().long()
+        optimizer = torch.optim.LBFGS([self.log_temp], lr=0.25, max_iter=max_iter)
+
+        def closure():
+            optimizer.zero_grad()
+            scaled = self.forward(eta_det)
+            loss = head.nll(scaled, y_det)
+            loss.backward()
+            return loss
+
+        optimizer.step(closure)
+        return float(self.temperature.detach().item())
+
