@@ -1,0 +1,37 @@
+# Python / Virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+._*
+
+# LaTeX auxiliary files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Large raw datasets & checkpoints (keep metadata CSVs tracked)
+Data/Raw/
+Data/Processed/
+*.pt
+*.pth
+*.ckpt
+*.zip
+*.tar.gz

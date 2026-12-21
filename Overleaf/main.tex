@@ -1,0 +1,150 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\title{Multimodal Semi-Structured Distributional Regression for Probabilistic Maize Disease Severity Prediction Using Weather, Leaf Images, and Agronomic Text}
+
+\author{Nishan~Das%
+\thanks{N.~Das is with the Indian Institute of Technology Tirupati, Andhra Pradesh, India (e-mail: nishan4119@gmail.com). Manuscript drafted for pre-doctoral research evaluation.}}
+
+\markboth{IEEE Transactions on AgriFood Electronics --- Pre-Doctoral Research Manuscript}%
+{Das: Multimodal SSDR for Probabilistic Maize Disease Severity Prediction}
+
+\maketitle
+
+\begin{abstract}
+Accurate prediction of foliar disease severity in maize (\textit{Zea mays} L.) requires integrating field imagery, agro-meteorological covariates, and agronomic advisories while quantifying predictive risk. Existing deep learning models for plant pathology predominantly output uncalibrated point estimates or categorical disease labels, obscuring how weather drivers influence risk and failing to separate observation noise from model ignorance. Drawing on the multimodal Semi-Structured Distributional Regression (SSDR) paradigm demonstrated on heterogeneous tabular--image--text corpora, we formulate a PyTorch~2.x Multimodal SSDR architecture tailored to maize disease severity. Structured linear weather terms, penalized cubic B-splines, cyclic seasonal splines, and spatial thin-plate splines are fused with deep image and agronomic text encoders through exact Post-Hoc Orthogonalization (PHO), guaranteeing identifiable partial weather effects and test-time batch invariance. Bounded ordinal (1--5) and continuous proportional severities are modeled via Cumulative Link and Zero-One-Inflated Beta distributional heads, while multi-seed deep ensembles decompose predictive variance into aleatoric and epistemic components evaluated under strictly proper scoring rules. To prevent invalid cross-continent dataset joins, we enforce a Two-Track Validation Protocol separating public field benchmarks (CD\&S and Cornell NLB) from Perambalur district (Tamil Nadu, India) environmental baselines. End-to-end verification on a Tesla~T4 GPU confirms 12/12 unit tests passing, exact PHO residuals of $5.68 \times 10^{-6}$, batch-size invariance of $3.73 \times 10^{-8}$, and a 340.77~MB peak VRAM footprint.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Semi-structured distributional regression, post-hoc orthogonalization, maize disease severity, multimodal learning, uncertainty quantification, GAMLSS, Perambalur.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:introduction}
+\IEEEPARstart{F}{oliar} diseases such as Northern Leaf Blight (\textit{Exserohilum turcicum}), Gray Leaf Spot, and Northern Leaf Spot cause substantial yield instability in maize (\textit{Zea mays} L.), particularly across rainfed semi-arid regions where monsoon humidity and temperature fluctuate sharply. Automated visual diagnosis has progressed rapidly with deep convolutional networks, yet operational crop protection requires more than deterministic class labels: agronomists and growers need calibrated probability distributions over disease \textit{severity} conditioned on both leaf appearance and local micro-weather.
+
+A core challenge in multimodal agricultural modeling is balancing predictive accuracy with statistical interpretability. Classical Generalized Additive Models for Location, Scale, and Shape (GAMLSS)~\cite{Rigby2005,stasinopoulos2018gamlss} estimate transparent, smooth weather response curves and full predictive distributions, but cannot ingest raw field imagery or free-text agromet advisories. Conversely, deep multimodal networks absorb tabular weather features into black-box latent layers, destroying covariate identifiability and yielding overconfident predictions under field domain shift.
+
+This manuscript addresses both limitations through a Multimodal Semi-Structured Distributional Regression (SSDR) framework grounded in exact Post-Hoc Orthogonalization (PHO)~\cite{Ruegamer2024,rugamer2023pho} and deep-ensemble uncertainty decomposition~\cite{lakshminarayanan2017ensembles}. Our key contributions are:
+\begin{enumerate}
+    \item \textbf{Domain Translation of Multimodal SSDR:} We adapt the tabular--image--text SSDR architecture (originally validated on continuous Munich Airbnb rental prices~\cite{Ruegamer2024,rugamer2023deepregression}) to bounded ordinal and zero-inflated agricultural severity distributions using Cumulative Link and ZOIB likelihood heads.
+    \item \textbf{Exact Identifiability Under Small-Batch Field Regimes:} We combine frozen-BatchNorm vision backbones with Demmler--Reinsch penalized splines and exact full-dataset PHO, ensuring exact orthogonality ($\|\mathbf{X}_{\text{aug}}^\top \boldsymbol{\eta}_{\text{unstr}}\|_\infty < 10^{-5}$) and batch-size invariance at test time.
+    \item \textbf{Leakage-Free Two-Track Validation Protocol:} We strictly decouple Track~1 methodological benchmarks (CD\&S 515 NLS ordinal images and Cornell NLB) from Track~2 regional agro-climatic grounding in Perambalur district, Tamil Nadu (Veppanthattai, Perambalur, and Alathur blocks).
+\end{enumerate}
+
+\input{literature_review}
+
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Semi-Structured Distributional Formulation}
+Let $Y_i$ denote the maize foliar disease severity for observation $i \in \{1,\dots,n\}$, conditioned on structured tabular covariates $\mathbf{x}_i$ (weather, soil, spatial coordinates, and day-of-year), a field leaf image $\mathbf{I}_i$, and an agronomic text advisory $\mathbf{T}_i$. Following distributional regression~\cite{Rigby2005,Ruegamer2024}, we model the full conditional distribution $Y_i \mid (\mathbf{x}_i, \mathbf{I}_i, \mathbf{T}_i) \sim \mathcal{D}(\theta_{i,1}, \dots, \theta_{i,K})$, where each distributional parameter $\theta_{i,k} = h_k(\eta_{i,k})$ is linked via a monotonic response function $h_k$ to an additive semi-structured predictor:
+\begin{equation}
+\label{eq:ssdr_predictor}
+\begin{aligned}
+\eta_{i,k} &= \underbrace{\mathbf{x}_{i,\text{lin}}^\top \boldsymbol{\beta}_k + \sum_{j=1}^{J} f_{j,k}(x_{i,j}) + f_{\text{sp},k}(\text{lat}_i, \text{lon}_i) + f_{\text{cyc},k}(\text{doy}_i)}_{\eta_{i,k}^{\text{str}} \text{ (Structured Additive Branch)}} \\
+&\quad + \underbrace{g_k(\mathbf{I}_i, \mathbf{T}_i; \boldsymbol{\psi}_k)}_{\eta_{i,k}^{\text{unstr}} \text{ (Deep Multimodal Branch)}}.
+\end{aligned}
+\end{equation}
+Fig.~\ref{fig:ssdr_arch} illustrates the end-to-end multimodal architecture and orthogonalization pipeline.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig_ssdr_architecture.png}
+\caption{Proposed Multimodal SSDR architecture translating the tabular--image--text semi-structured paradigm to maize foliar disease severity. Structured weather, soil, spatial thin-plate, and cyclic seasonal splines combine with frozen-BatchNorm vision and text encoders via exact Post-Hoc Orthogonalization (PHO), feeding ordinal (CLM) or continuous (ZOIB) distributional heads within an $M$-seed deep ensemble.}
+\label{fig:ssdr_arch}
+\end{figure*}
+
+\subsection{Structured Additive Branch and Spline Calibration}
+The structured predictor $\boldsymbol{\eta}^{\text{str}} = \mathbf{X}_{\text{aug}}\boldsymbol{\beta}$ integrates z-scored linear weather features with penalized cubic B-splines (orthogonalized against the linear space to prevent linear--nonlinear collinearity), thin-plate regression splines~\cite{wood2003tprs} over Perambalur spatial coordinates, and periodic cyclic B-splines over day-of-year ($\text{period}=365$). All scalers and knot placements are fit strictly on the training split to eliminate leakage. For each smooth term with penalty matrix $\mathbf{S}_j$, the smoothing parameter $\lambda_j$ is calibrated automatically via Demmler--Reinsch orthogonalization to achieve a target effective degrees of freedom (e.g., $\text{df}=3.5$ for relative humidity), contributing a quadratic roughness penalty $\frac{1}{2}\boldsymbol{\beta}^\top \mathbf{S}_{\text{full}} \boldsymbol{\beta}$ to the training objective.
+
+\subsection{Unstructured Vision--Text Fusion and Exact PHO}
+Unstructured field leaf images are encoded via a pretrained convolutional backbone (\texttt{ResNet-18} in the small-batch prototype, extensible to ViT) wrapped in a frozen-BatchNorm adapter so small mini-batches ($b=16$) do not corrupt running feature statistics, projecting into a 64-dimensional latent vector $\mathbf{z}_{\text{img}}$. When paired agronomic text (e.g., IMD GKMS bulletins) is present in Track~2, a pretrained text encoder produces $\mathbf{z}_{\text{txt}} \in \mathbb{R}^{64}$ fused via a residual MLP head.
+
+To enforce exact identifiability between $\boldsymbol{\eta}^{\text{str}}$ and $\boldsymbol{\eta}^{\text{unstr}}$ without small-batch ONO gradient noise, we apply Post-Hoc Orthogonalization~\cite{rugamer2023pho} over the full deterministic training design matrix $\mathbf{X}_{\text{aug}}$ after training:
+\begin{equation}
+\label{eq:pho}
+\boldsymbol{\eta}^{\text{unstr}}_{\perp} = \left(\mathbf{I}_n - \mathbf{X}_{\text{aug}}(\mathbf{X}_{\text{aug}}^\top \mathbf{X}_{\text{aug}})^{-1}\mathbf{X}_{\text{aug}}^\top\right)\boldsymbol{\eta}^{\text{unstr}}_{\text{raw}},
+\end{equation}
+updating the structured coefficients $\boldsymbol{\beta} \leftarrow \boldsymbol{\beta} + (\mathbf{X}_{\text{aug}}^\top \mathbf{X}_{\text{aug}})^{-1}\mathbf{X}_{\text{aug}}^\top \boldsymbol{\eta}^{\text{unstr}}_{\text{raw}}$ so that total predictions remain unchanged while $\mathbf{X}_{\text{aug}}^\top \boldsymbol{\eta}^{\text{unstr}}_{\perp} = \mathbf{0}$ holds exactly and inference is invariant to test batch size.
+
+\subsection{Distributional Heads and Ensemble Uncertainty Decomposition}
+For 5-grade ordinal severity labels (CD\&S NLS), we employ a Cumulative Link (proportional odds) head~\cite{mccullagh1980ordinal} parameterized by strictly ordered thresholds $\alpha_1 < \alpha_2 < \alpha_3 < \alpha_4$:
+\begin{equation}
+P(Y_i \le c \mid \eta_i) = \sigma(\alpha_c - \eta_i), \quad c \in \{1,\dots,4\},
+\end{equation}
+trained by minimizing penalized ordinal negative log-likelihood. For continuous infected-area proportions $Y_i \in [0,1]$, the architecture swaps in a Zero-One-Inflated Beta (ZOIB) head without modifying upstream branches.
+
+Training $M$ independent random seeds yields a deep ensemble~\cite{lakshminarayanan2017ensembles} whose predictive variance decomposes by the law of total variance into \textit{aleatoric} variance $\mathbb{E}_m[\text{Var}(Y \mid \mathbf{x}, \boldsymbol{\theta}_m)]$ and \textit{epistemic} variance $\text{Var}_m(\mathbb{E}[Y \mid \mathbf{x}, \boldsymbol{\theta}_m])$, evaluated via strictly proper scoring rules~\cite{gneiting2007proper}: NLL, Ranked Probability Score (RPS), Brier score, Expected Calibration Error (ECE), and Quadratic Weighted Kappa (QWK).
+
+\section{Study Area and Two-Track Data Protocol}
+\label{sec:data}
+
+To maintain strict scientific provenance, our experimental design separates public vision validation from regional environmental modeling:
+\begin{itemize}
+    \item \textbf{Track 1 (Methodological Validation):} Evaluates ordinal and lesion severity architectures on public field datasets (CD\&S 515 NLS ordinal grades 1--5~\cite{ahmad2021cds}; Cornell NLB 18,222 images~\cite{wiesnerhanks2018nlb}) alongside explicitly labeled synthetic covariate stress tests. Unrelated geographic sources are never concatenated as co-located samples.
+    \item \textbf{Track 2 (Perambalur Regional Grounding):} Grounded in Perambalur district, Tamil Nadu ($10.90^\circ\text{--}11.50^\circ\text{N}$, $78.67^\circ\text{--}79.50^\circ\text{E}$), focusing on three major rainfed maize blocks---Veppanthattai, Perambalur, and Alathur~\cite{tnau2018perambalur}---aligned with NASA POWER, ERA5, SoilGrids 250m, Sentinel-2, and time-stamped IMD GKMS agromet bulletins. Fig.~\ref{fig:perambalur_grid} shows the verified spatial sampling grid used for thin-plate spline basis construction.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{fig_perambalur_study_grid.png}
+\caption{Verified Perambalur district spatial study grid ($10.90^\circ\text{--}11.50^\circ\text{N}$, $78.67^\circ\text{--}79.50^\circ\text{E}$) showing the three primary maize focus blocks (Veppanthattai, Perambalur, Alathur), Perambalur Town HQ ($\approx 143$~m), agro-climatic zone boundaries, and the thin-plate spline evaluation lattice.}
+\label{fig:perambalur_grid}
+\end{figure}
+
+\section{Preliminary GPU Prototype Verification}
+\label{sec:results}
+
+Prior to full-scale multi-dataset training, we executed an end-to-end small-batch verification (\texttt{batch\_size=16}, 3-seed ensemble, 6 epochs, AMP \texttt{bfloat16}) on an NVIDIA Tesla~T4 GPU (14.56~GB VRAM, PyTorch~2.14.1+cu130) using the explicitly labeled Track~1 synthetic stress-test benchmark ($n=160$, 5 ordinal grades). All 12 automated unit tests in \texttt{test\_ssdr.py} passed in 2.95~s. Table~\ref{tab:t4_metrics} summarizes the verified GPU diagnostics, and Fig.~\ref{fig:t4_summary} presents convergence, post-PHO partial weather effect recovery, and per-leaf uncertainty decomposition.
+
+\begin{table}[t]
+\centering
+\caption{Verified Tesla T4 Small-Batch Prototype Diagnostics (Track 1 Synthetic Stress-Test Benchmark, $n=160$, 3 Seeds).}
+\label{tab:t4_metrics}
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Diagnostic / Metric} & \textbf{Verified Value} \\
+\midrule
+Unit Test Suite (\texttt{pytest}) & 12 / 12 passed (2.95~s) \\
+Peak GPU VRAM Footprint & 340.77~MB \\
+Max PHO Orthogonality Residual & $5.68 \times 10^{-6}$ \\
+Batch-Size Invariance ($b=1$ vs.\ $b=16$) & $3.73 \times 10^{-8}$ \\
+\midrule
+Validation Ordinal NLL & 1.2866 \\
+Validation Ranked Probability Score (RPS) & 0.3846 \\
+Validation Multi-Class Brier Score & 0.6405 \\
+Validation Quadratic Weighted Kappa (QWK) & 0.7228 \\
+Validation Expected Calibration Error (ECE) & 0.2964 \\
+Mean Aleatoric / Epistemic Variance & 1.8570 / 0.0471 \\
+Mean Predictive Entropy / Epistemic MI & 1.3678 / 0.0140 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{t4_ssdr_prototype_summary.png}
+\caption{Tesla~T4 small-batch prototype diagnostics across three ensemble seeds (42, 101, 202) on the Track~1 synthetic stress test ($n=160$): (A) penalized ordinal NLL convergence, (B) post-PHO identifiable smooth partial effect $\eta_{\text{str}}$ of relative humidity, and (C) stacked aleatoric versus epistemic predictive variance on five validation leaves.}
+\label{fig:t4_summary}
+\end{figure*}
+
+The prototype confirms that exact PHO enforces orthogonality to numerical precision ($5.68 \times 10^{-6}$) while maintaining deterministic test-time batch invariance ($3.73 \times 10^{-8}$) and requiring under 350~MB of GPU memory, leaving over 14~GB of headroom for scaling to full CD\&S (515 NLS images), Cornell NLB, and transformer text encoders.
+
+\section{Conclusion and Ongoing Experimental Roadmap}
+\label{sec:conclusion}
+We have formulated and GPU-verified a Multimodal Semi-Structured Distributional Regression framework for probabilistic maize disease severity prediction that translates the tabular--image--text SSDR paradigm to bounded ordinal and zero-inflated agricultural responses. Immediate next stages comprise: (i) full Track~1 ablation benchmarking across real CD\&S NLS and Cornell NLB field imagery (comparing tabular GAMLSS, vision-only CNN/ViT, unorthogonalized late fusion, ONO-SSDR, and exact PHO-SSDR), (ii) Track~2 environmental extraction over Perambalur district via NASA POWER, ERA5, SoilGrids 250m, and Sentinel-2, and (iii) Bayesian structured-prior extensions for small-sample field calibration.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

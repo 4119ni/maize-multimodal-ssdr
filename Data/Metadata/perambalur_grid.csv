@@ -1,0 +1,9 @@
+point_id,name,type,block,district,state,latitude,longitude,agro_climatic_zone_kvk,notes
+PBL_CTR,Perambalur Town Reference,district_center,Perambalur,Perambalur,Tamil Nadu,11.2300,78.8800,North-Western Zone,District HQ reference (elev ~143 m)
+PBL_BLK_01,Perambalur Block Center,block_focus,Perambalur,Perambalur,Tamil Nadu,11.2342,78.8810,North-Western Zone,Primary rainfed maize focus block
+PBL_BLK_02,Veppanthattai Block Center,block_focus,Veppanthattai,Perambalur,Tamil Nadu,11.3350,78.8050,North-Western Zone,Primary rainfed maize focus block
+PBL_BLK_03,Alathur Block Center,block_focus,Alathur,Perambalur,Tamil Nadu,11.1250,78.8950,North-Western Zone,Primary rainfed maize focus block (partial red loam)
+PBL_GRID_SW,Perambalur BBox SW Corner,bbox_corner,Alathur,Perambalur,Tamil Nadu,10.9000,78.6700,North-Western Zone,Bounding box south-west limit (10 deg 54 min N 78 deg 40 min E)
+PBL_GRID_NW,Perambalur BBox NW Corner,bbox_corner,Veppanthattai,Perambalur,Tamil Nadu,11.5000,78.6700,North-Western Zone,Bounding box north-west limit (11 deg 30 min N 78 deg 40 min E)
+PBL_GRID_SE,Perambalur BBox SE Corner,bbox_corner,Alathur,Perambalur,Tamil Nadu,10.9000,79.5000,North-Eastern Zone,Bounding box south-east limit (10 deg 54 min N 79 deg 30 min E)
+PBL_GRID_NE,Perambalur BBox NE Corner,bbox_corner,Veppur,Perambalur,Tamil Nadu,11.5000,79.5000,North-Eastern Zone,Bounding box north-east limit (11 deg 30 min N 79 deg 30 min E)

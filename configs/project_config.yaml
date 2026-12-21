@@ -1,0 +1,57 @@
+project:
+  name: "Multimodal SSDR for Maize Disease Severity Prediction"
+  crop: "Maize (Zea mays L.)"
+  region:
+    district: "Perambalur"
+    state: "Tamil Nadu"
+    country: "India"
+    focus_blocks: ["Veppanthattai", "Perambalur", "Alathur"]
+    bbox:
+      lat_min: 10.90
+      lat_max: 11.50
+      lon_min: 78.67
+      lon_max: 79.50
+    center:
+      lat: 11.23
+      lon: 78.88
+      elevation_m: 143
+
+storage:
+  local_workspace: "/Users/nishan/Documents/MAIZE_SSDR_PROJECT"
+  drive_root_folder_id: "1KA4MoiLFD2czWhl--PVk0CweJRDn-uBR"
+  colab_drive_mount: "/content/drive/MyDrive/Nishan"
+  colab_fast_scratch: "/content/data"
+  overleaf_url: "https://www.overleaf.com/1411376181fshkjytgcpjm#25c050"
+
+datasets:
+  track1_benchmarks:
+    cds_nls:
+      drive_subpath: "Data/Image/CD&S"
+      target_type: "ordinal_1_to_5"
+      expected_severity_samples: 515
+    plantvillage_maize:
+      drive_subpath: "Data/Image/PlantVillage-Dataset-master"
+      target_type: "disease_class_pretrain_only"
+      expected_maize_samples: 3852
+    plantdoc_maize:
+      drive_subpath: "Data/Image/PlantDoc-Dataset-master"
+      target_type: "disease_class_robustness_only"
+  track2_perambalur_env:
+    grid_csv: "Data/Metadata/perambalur_grid.csv"
+    weather_sources: ["NASA_POWER", "ERA5"]
+    soil_source: "SoilGrids_250m_WCS_or_GEE"
+    satellite_source: "Sentinel2_L2A_NDVI_EVI"
+    text_source: "IMD_GKMS_Perambalur_PreObservation"
+
+ssdr:
+  framework: "pytorch_custom"
+  orthogonalization_modes: ["none", "ono_svd_float32", "pho_phogam"]
+  force_float32_layers: ["orthogonalization", "distributional_loss"]
+  distributional_heads: ["cumulative_link", "zoib", "beta_binomial"]
+  ensemble_seeds: [42, 101, 202, 303, 404]
+
+training:
+  amp_t4_dtype: "float16"
+  amp_l4_dtype: "bfloat16"
+  cuda_alloc_conf: "expandable_segments:True"
+  weather_lag_windows_days: [7, 14, 30]
