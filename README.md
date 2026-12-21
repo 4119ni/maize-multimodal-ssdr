@@ -110,11 +110,13 @@ graph TD
     NB01["Notebook 01: Data Audit & Leakage Check<br/>CD&S / Cornell Hashes & Non-Overlapping Splits"]
     NB02["Notebook 02: Perambalur Env Extraction<br/>Weather/Soil/Satellite Tables + TPS & DOY Splines"]
     NB03["Notebook 03: T4 Small-Batch SSDR Prototype<br/>3-Seed AMP bfloat16 Training, PHO & Metrics"]
+    NB04["Notebook 04: Airbnb-Replica Full-VRAM T4 SSDR<br/>Batch 64/128, ResNet-50 + Text, MultiModalityPHO & Temp Scaling"]
 
     NB00 --> NB01
     NB00 --> NB02
     NB01 --> NB03
     NB02 --> NB03
+    NB03 --> NB04
 ```
 
 ---
@@ -181,6 +183,7 @@ Every code module, notebook, manuscript file, figure, report, and presentation a
 - [Colab/01_Data_Audit/01_data_audit_and_leakage_check.ipynb](Colab/01_Data_Audit/01_data_audit_and_leakage_check.ipynb) — CD&S and Cornell NLB audit and leakage verification
 - [Colab/02_Perambalur_Env_Extraction/02_perambalur_weather_soil_satellite.ipynb](Colab/02_Perambalur_Env_Extraction/02_perambalur_weather_soil_satellite.ipynb) — Perambalur weather, soil, satellite, and spline verification
 - [Colab/03_T4_SmallBatch_Prototype/03_t4_smallbatch_ssdr_demo.ipynb](Colab/03_T4_SmallBatch_Prototype/03_t4_smallbatch_ssdr_demo.ipynb) — Executed Tesla T4 3-seed SSDR prototype notebook
+- [Colab/04_Airbnb_Replica_Full_T4_SSDR/04_airbnb_replica_multimodal_ssdr_t4.ipynb](Colab/04_Airbnb_Replica_Full_T4_SSDR/04_airbnb_replica_multimodal_ssdr_t4.ipynb) — Full-VRAM T4 Airbnb-replica notebook with MultiModalityPHO (parallel & hierarchical), TemperatureScaler, and timm ResNet-50
 
 ### Spatial Metadata (`Data/`)
 - [Data/Metadata/perambalur_grid.csv](Data/Metadata/perambalur_grid.csv) — Verified Perambalur district bounding box and block anchor coordinates
@@ -207,6 +210,7 @@ Every code module, notebook, manuscript file, figure, report, and presentation a
 - [Reports/T4_PROTOTYPE_ADVISOR_BRIEFING.md](Reports/T4_PROTOTYPE_ADVISOR_BRIEFING.md) — Cell-by-cell advisor briefing for Notebook 03
 - [Reports/SENIOR_IEEE_REVIEWER_AUDIT.md](Reports/SENIOR_IEEE_REVIEWER_AUDIT.md) — Senior IEEE Transactions reviewer rejection-risk audit
 - [Reports/PRESENTATION_QA_REPORT.md](Reports/PRESENTATION_QA_REPORT.md) — 25-slide storyboard, automated validation, and visual QA report
+- [Reports/DEFENSE_AND_CONCEPT_PREP_NOTES.md](Reports/DEFENSE_AND_CONCEPT_PREP_NOTES.md) — Plain-language advisor defense notes, verified numbers cheat sheet, and IEEE reviewer Q&A scripts
 
 ---
 
