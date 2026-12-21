@@ -5,10 +5,62 @@ Probabilistic plant pathology framework integrating structured weather, soil, an
 - **Single Crop Focus:** Maize (*Zea mays* L.)
 - **Regional Study Area:** Perambalur District, Tamil Nadu, India (Perambalur, Veppanthattai, and Alathur blocks; `10.90–11.50°N, 78.67–79.50°E`)
 - **Manuscript Target:** Standard two-column IEEE journal format (`IEEEtran`, 6 pages, 24 verified BibTeX references)
+- **Presentation Deck:** 25-slide editable 16:9 presentation ([Presentation/Maize_Multimodal_SSDR_Presentation.pptx](Presentation/Maize_Multimodal_SSDR_Presentation.pptx)) + QA audit ([Reports/PRESENTATION_QA_REPORT.md](Reports/PRESENTATION_QA_REPORT.md))
 
 ---
 
-## End-to-End Research Workflow
+## Project Workflow Mindmap
+
+```mermaid
+mindmap
+  root((Maize Multimodal SSDR))
+    1. Problem & Literature
+      Lab-to-Field Collapse
+        PlantVillage 98.98% vs Field Shift
+      Airbnb-to-Maize Translation
+        Tabular -> Weather & Soil
+        Lat/Lon -> Perambalur TPS Splines
+        Calendar -> Cyclic DOY 365
+        Photos -> Field Maize Leaves
+        Text -> IMD GKMS Bulletins
+      Strict Two-Track Protocol
+        Track 1: CD&S 515 NLS + Cornell NLB
+        Track 2: Perambalur Env + Field Protocol
+        Zero Cross-Dataset Joins
+    2. Mathematical Core (PyTorch)
+      Structured Branch
+        Thin-Plate Splines df 1.50
+        Cyclic B-Splines df 3.50
+        Train-Only Basis Fitting
+      Unstructured Branch
+        Leaf Vision Embeddings
+        Agronomic Text Embeddings
+      Batch-Invariant PHO
+        Frozen Train QR Projection
+        Max Residual 5.68e-06
+        b=1 vs b=16 Delta 3.73e-08
+      Distributional Heads
+        Ordinal Cumulative Link 1-5
+        Zero-Inflated Beta 0 to 1
+      3-Seed Deep Ensemble
+        Aleatoric Var 1.8570
+        Epistemic Var 0.0471
+    3. Colab Execution Pipeline
+      NB 00: Environment & T4 Audit
+      NB 01: Data Audit & Leakage Gate
+      NB 02: Perambalur Env & Splines
+      NB 03: T4 Prototype 340.77 MB VRAM
+    4. Publication & Deliverables
+      Overleaf IEEEtran Paper
+        6 Pages, 0 Errors, 24 Citations
+        3 Embedded Publication Figures
+      Senior IEEE Reviewer Audit
+        Anti-Rejection Checklist
+      25-Slide Presentation
+        Editable PPTX + QA Report
+```
+
+## End-to-End Architecture Flow
 
 ```mermaid
 flowchart LR
@@ -35,7 +87,7 @@ flowchart LR
     subgraph OUT["Verified Outputs & Deliverables"]
         D1["Colab T4 Prototype<br/>Peak 340.77 MB VRAM"]
         D2["Overleaf IEEEtran Paper<br/>6 Pages, 0 Errors"]
-        D3["25-Slide Keynote & PPTX<br/>+ QA Audit Report"]
+        D3["25-Slide Deck<br/>PPTX + QA Audit Report"]
     end
 
     T1 --> C1
@@ -64,6 +116,17 @@ graph TD
     NB01 --> NB03
     NB02 --> NB03
 ```
+
+---
+
+## Complete Work Explained (Start to Finish)
+
+1. **Research Motivation and Airbnb-to-Maize Translation:** Conventional plant disease classifiers report high lab accuracy (e.g., 98.98% ResNet-50 on lab leaves) but break under field lighting, ignore ordinal severity grades, and output overconfident point predictions. This project adapts Rügamer, Kolb, and Klein's (2024) Semi-Structured Distributional Regression (SSDR) from multimodal Airbnb pricing directly to maize plant pathology: structured tabular weather/soil covariates, 2D Thin-Plate Regression Splines over Perambalur coordinates, and 365-day Cyclic B-Splines combine additively with deep leaf image and IMD GKMS text representations.
+2. **Batch-Invariant Post-Hoc Orthogonalization (PHO):** To stop neural networks from absorbing interpretable weather and spatial effects, `Code/src/ssdr/orthogonalization.py` computes a deterministic QR basis on the training design matrix only and freezes the projection for inference. Across all three Tesla T4 seeds, the maximum PHO residual stayed at `5.68e-06` and single-sample (`b=1`) vs. batch (`b=16`) inference matched within `3.73e-08`.
+3. **Strict Two-Track Validation Protocol:** Public severity datasets (Track 1: CD&S 515 NLS ordinal grades 1-5, Cornell NLB 18,222 images / 105,705 lesion vectors, plus controlled synthetic stress tests) are never artificially joined to Tamil Nadu weather records (Track 2: Perambalur NASA POWER, ERA5, SoilGrids 250 m, Sentinel-2, IMD GKMS advisories, and prospective field survey protocol).
+4. **Verified Tesla T4 GPU Prototype & Unit Tests:** The PyTorch 2.x package passes `12/12` unit tests in `2.95 s`. Notebook 03 ran end-to-end on a free Google Colab Tesla T4 (`14.56 GB`) using `AMP bfloat16` at just `340.77 MB` peak VRAM, achieving `0.7228` validation QWK and separating aleatoric variance (`1.8570`) from epistemic variance (`0.0471`).
+5. **IEEE Journal Manuscript & Senior Reviewer Audit:** The Overleaf manuscript (`Overleaf/main.tex`, `Overleaf/sections/02_literature_review.tex`, `Overleaf/references.bib`) compiles cleanly in standard two-column `IEEEtran` format (6 pages, 0 errors, 24 verified citations, 3 embedded figures) backed by `Reports/SENIOR_IEEE_REVIEWER_AUDIT.md`.
+6. **25-Slide Presentation & QA Audit:** An editable 16:9 25-slide deck (`Presentation/Maize_Multimodal_SSDR_Presentation.pptx`) covers the complete research arc across 14 varied editorial layouts with zero automated validation errors, documented in `Reports/PRESENTATION_QA_REPORT.md`.
 
 ---
 
@@ -97,7 +160,7 @@ graph TD
 Every code module, notebook, manuscript file, figure, report, and presentation artifact in this repository is linked below.
 
 ### Root & Configuration
-- [README.md](README.md) — Project overview, Mermaid workflow graphs, verified metrics, and clickable file map
+- [README.md](README.md) — Project overview, Mermaid mindmap & workflow graphs, complete work explanation, verified metrics, and clickable file map
 - [ANTIGRAVITY_GOAL_PROMPT.md](ANTIGRAVITY_GOAL_PROMPT.md) — Original end-to-end engineering handoff prompt
 - [.gitignore](.gitignore) — Git exclusion rules for Python, Colab, LaTeX, and raw dataset binaries
 - [configs/project_config.yaml](configs/project_config.yaml) — Central experiment, spline, and Perambalur region configuration
