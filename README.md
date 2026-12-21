@@ -189,12 +189,21 @@ Every code module, notebook, manuscript file, figure, report, and presentation a
 - [Data/Metadata/perambalur_grid.csv](Data/Metadata/perambalur_grid.csv) — Verified Perambalur district bounding box and block anchor coordinates
 
 ### IEEE Journal Manuscript (`Overleaf/`)
-- [Overleaf/main.tex](Overleaf/main.tex) — Standard two-column `IEEEtran` journal master document
-- [Overleaf/sections/02_literature_review.tex](Overleaf/sections/02_literature_review.tex) — Literature review, Airbnb-to-Maize methodology translation, and gap matrix
-- [Overleaf/references.bib](Overleaf/references.bib) — 24 verified peer-reviewed BibTeX citations
+- [Overleaf/main.tex](Overleaf/main.tex) — Standard two-column `IEEEtran` journal master document (with expanded Section IV Multimodal Data Structures)
+- [Overleaf/sections/02_literature_review.tex](Overleaf/sections/02_literature_review.tex) — Original literature review, Airbnb-to-Maize methodology translation, and gap matrix (kept unchanged)
+- [Overleaf/references.bib](Overleaf/references.bib) — 22 verified peer-reviewed BibTeX citations
 - [Overleaf/figures/fig_ssdr_architecture.png](Overleaf/figures/fig_ssdr_architecture.png) — Figure 1: Multimodal SSDR architecture diagram
 - [Overleaf/figures/fig_perambalur_study_grid.png](Overleaf/figures/fig_perambalur_study_grid.png) — Figure 2: Perambalur district spatial study grid
 - [Overleaf/figures/t4_ssdr_prototype_summary.png](Overleaf/figures/t4_ssdr_prototype_summary.png) — Figure 3: Executed Tesla T4 prototype 3-panel summary
+
+### Standalone Literature Review PDFs (`Literature_Review_PDFs/`)
+- [Literature_Review_PDFs/LR_01_Plant_Pathology_Vision_and_Maize_Benchmarks.pdf](Literature_Review_PDFs/LR_01_Plant_Pathology_Vision_and_Maize_Benchmarks.pdf) — Standalone Review 1: Plant pathology vision and maize field benchmarks (PlantVillage, PlantDoc, CD&S, Cornell NLB)
+- [Literature_Review_PDFs/LR_02_Distributional_Regression_and_Penalized_Splines.pdf](Literature_Review_PDFs/LR_02_Distributional_Regression_and_Penalized_Splines.pdf) — Standalone Review 2: Distributional regression, GAMLSS, thin-plate splines, and ordinal/ZOIB heads
+- [Literature_Review_PDFs/LR_03_Multimodal_SSDR_Airbnb_Replica_and_PHO.pdf](Literature_Review_PDFs/LR_03_Multimodal_SSDR_Airbnb_Replica_and_PHO.pdf) — Standalone Review 3: Multimodal SSDR, Airbnb-to-Maize translation, and exact Multi-Modality PHO
+- [Literature_Review_PDFs/LR_04_Proper_Scoring_Calibration_Uncertainty_and_Perambalur.pdf](Literature_Review_PDFs/LR_04_Proper_Scoring_Calibration_Uncertainty_and_Perambalur.pdf) — Standalone Review 4: Proper scoring rules, post-hoc calibration, deep ensembles, and Perambalur grounding
+
+### Reference Papers Library (`References_PDF/`)
+- [References_PDF/README.md](References_PDF/README.md) — Verified 22-paper reference index (12 open-access with DOIs/arXiv IDs + 10 institutional/publisher-gated)
 
 ### Presentation Deliverables (`Presentation/`)
 - [Presentation/Maize_Multimodal_SSDR_Presentation.pptx](Presentation/Maize_Multimodal_SSDR_Presentation.pptx) — 25-slide editable 16:9 PowerPoint deck (Keynote-compatible `.pptx`)
