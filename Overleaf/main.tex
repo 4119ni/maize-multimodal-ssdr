@@ -33,11 +33,11 @@ Semi-structured distributional regression, post-hoc orthogonalization, maize dis
 \label{sec:introduction}
 \IEEEPARstart{F}{oliar} diseases such as Northern Leaf Blight (\textit{Exserohilum turcicum}), Gray Leaf Spot, and Northern Leaf Spot cause substantial yield instability in maize (\textit{Zea mays} L.), particularly across rainfed semi-arid regions where monsoon humidity and temperature fluctuate sharply. Automated visual diagnosis has progressed rapidly with deep convolutional networks, yet operational crop protection requires more than deterministic class labels: agronomists and growers need calibrated probability distributions over disease \textit{severity} conditioned on both leaf appearance and local micro-weather.
 
-A core challenge in multimodal agricultural modeling is balancing predictive accuracy with statistical interpretability. Classical Generalized Additive Models for Location, Scale, and Shape (GAMLSS)~\cite{rigby2005gamlss,stasinopoulos2018gamlss} estimate transparent, smooth weather response curves and full predictive distributions, but cannot ingest raw field imagery or free-text agromet advisories. Conversely, deep multimodal networks absorb tabular weather features into black-box latent layers, destroying covariate identifiability and yielding overconfident predictions under field domain shift.
+A core challenge in multimodal agricultural modeling is balancing predictive accuracy with statistical interpretability. Classical Generalized Additive Models for Location, Scale, and Shape (GAMLSS)~\cite{Rigby2005,stasinopoulos2018gamlss} estimate transparent, smooth weather response curves and full predictive distributions, but cannot ingest raw field imagery or free-text agromet advisories. Conversely, deep multimodal networks absorb tabular weather features into black-box latent layers, destroying covariate identifiability and yielding overconfident predictions under field domain shift.
 
-This manuscript addresses both limitations through a Multimodal Semi-Structured Distributional Regression (SSDR) framework grounded in exact Post-Hoc Orthogonalization (PHO)~\cite{rugamer2024ssdr,rugamer2023pho} and deep-ensemble uncertainty decomposition~\cite{lakshminarayanan2017ensembles}. Our key contributions are:
+This manuscript addresses both limitations through a Multimodal Semi-Structured Distributional Regression (SSDR) framework grounded in exact Post-Hoc Orthogonalization (PHO)~\cite{Ruegamer2024,rugamer2023pho} and deep-ensemble uncertainty decomposition~\cite{lakshminarayanan2017ensembles}. Our key contributions are:
 \begin{enumerate}
-    \item \textbf{Domain Translation of Multimodal SSDR:} We adapt the tabular--image--text SSDR architecture (originally validated on continuous Munich Airbnb rental prices~\cite{rugamer2024ssdr,rugamer2023deepregression}) to bounded ordinal and zero-inflated agricultural severity distributions using Cumulative Link and ZOIB likelihood heads.
+    \item \textbf{Domain Translation of Multimodal SSDR:} We adapt the tabular--image--text SSDR architecture (originally validated on continuous Munich Airbnb rental prices~\cite{Ruegamer2024,rugamer2023deepregression}) to bounded ordinal and zero-inflated agricultural severity distributions using Cumulative Link and ZOIB likelihood heads.
     \item \textbf{Exact Multi-Modality Identifiability and Calibration:} We combine frozen-BatchNorm vision backbones, Demmler--Reinsch penalized splines, exact parallel and hierarchical Multi-Modality PHO ($\|\mathbf{X}_{\text{aug}}^\top \boldsymbol{\eta}_{\text{unstr}}\|_\infty < 10^{-5}$), and post-hoc temperature scaling to ensure batch-size invariance and calibrated probabilities at field inference.
     \item \textbf{Leakage-Free Two-Track Validation Protocol:} We strictly decouple Track~1 methodological benchmarks (CD\&S 515 NLS ordinal images and Cornell NLB) from Track~2 regional agro-climatic grounding in Perambalur district, Tamil Nadu (Veppanthattai, Perambalur, and Alathur blocks).
 \end{enumerate}
@@ -48,7 +48,7 @@ This manuscript addresses both limitations through a Multimodal Semi-Structured 
 \label{sec:methodology}
 
 \subsection{Semi-Structured Distributional Formulation}
-Let $Y_i$ denote the maize foliar disease severity for observation $i \in \{1,\dots,n\}$, conditioned on structured tabular covariates $\mathbf{x}_i$ (weather, soil, spatial coordinates, and day-of-year), a field leaf image $\mathbf{I}_i$, and an agronomic text advisory $\mathbf{T}_i$. Following distributional regression~\cite{rigby2005gamlss,rugamer2024ssdr}, we model the full conditional distribution $Y_i \mid (\mathbf{x}_i, \mathbf{I}_i, \mathbf{T}_i) \sim \mathcal{D}(\theta_{i,1}, \dots, \theta_{i,K})$, where each distributional parameter $\theta_{i,k} = h_k(\eta_{i,k})$ is linked via a monotonic response function $h_k$ to an additive semi-structured predictor:
+Let $Y_i$ denote the maize foliar disease severity for observation $i \in \{1,\dots,n\}$, conditioned on structured tabular covariates $\mathbf{x}_i$ (weather, soil, spatial coordinates, and day-of-year), a field leaf image $\mathbf{I}_i$, and an agronomic text advisory $\mathbf{T}_i$. Following distributional regression~\cite{Rigby2005,Ruegamer2024}, we model the full conditional distribution $Y_i \mid (\mathbf{x}_i, \mathbf{I}_i, \mathbf{T}_i) \sim \mathcal{D}(\theta_{i,1}, \dots, \theta_{i,K})$, where each distributional parameter $\theta_{i,k} = h_k(\eta_{i,k})$ is linked via a monotonic response function $h_k$ to an additive semi-structured predictor:
 \begin{equation}
 \label{eq:ssdr_predictor}
 \begin{aligned}
@@ -90,7 +90,7 @@ Training $M$ independent random seeds yields a deep ensemble~\cite{lakshminaraya
 \section{Multimodal Data Structures, Study Area, and Two-Track Protocol}
 \label{sec:data}
 
-A central requirement of replicating the multimodal Airbnb SSDR workflow~\cite{rugamer2024ssdr} in plant pathology is respecting the distinct mathematical data structure of every input stream while preventing cross-dataset contamination. Table~\ref{tab:multimodal_data_structures} inventories the five heterogeneous data modalities, their exact tensor representations, preprocessing rules, and provenance tracks.
+A central requirement of replicating the multimodal Airbnb SSDR workflow~\cite{Ruegamer2024} in plant pathology is respecting the distinct mathematical data structure of every input stream while preventing cross-dataset contamination. Table~\ref{tab:multimodal_data_structures} inventories the five heterogeneous data modalities, their exact tensor representations, preprocessing rules, and provenance tracks.
 
 \begin{table*}[t]
 \centering
@@ -279,16 +279,16 @@ Full-year Jan--Dec Sentinel-2~L2A pagination on tile \texttt{44PKT} ($n=894$ sce
 \centering
 \caption{Summary of Verified Real-Data Benchmarks (Decoupled Tracks 1 and 2) and Satellite / Biodiversity Audits.}
 \label{tab:real_data_summary}
-\begin{tabular}{@{}p{3.4cm}p{4.3cm}p{8.8cm}@{}}
+\begin{tabular}{@{}p{3.4cm}p{4.6cm}p{8.5cm}@{}}
 \toprule
 \textbf{Benchmark / Audit} & \textbf{Model or Data Scope} & \textbf{Verified Metrics / Counts (Logged in \texttt{Experiments/metrics/})} \\
 \midrule
-Scaled App~1: Real CD\&S (Track~1, $n=1{,}074$ unique, nested 5-fold Group CV) & \texttt{SSDR\_MM\_LeafColor+Fused3\_PHO\_NestedTS} & QWK=\textbf{0.8692}, MAE=\textbf{0.3296}, RPS=0.2497, NLL=0.8134, Brier=0.4728, ECE=0.1140 (99.4\% within $\pm 1$ grade) \\
+Scaled App~1: Real CD\&S (Track~1, $n=1{,}074$ unique, nested 5-fold Group CV) & \texttt{SSDR\_MM\_LeafColor+Fused3}\newline\texttt{\_PHO\_NestedTS} & QWK=\textbf{0.8692}, MAE=\textbf{0.3296}, RPS=0.2497, NLL=0.8134, Brier=0.4728, ECE=0.1140 (99.4\% within $\pm 1$ grade) \\
  & \texttt{LogisticRegression} (R18+Color) & NLL=\textbf{0.7683}, RPS=0.2479, Brier=0.4492, ECE=0.0621, QWK=0.8410, MAE=0.3566 \\
  & \texttt{CatBoost} (R18+Color) & NLL=0.7819, RPS=0.2551, Brier=\textbf{0.4381}, ECE=\textbf{0.0511}, QWK=0.8254, MAE=0.3566 \\
 \midrule
 App~2: Real 4-API Perambalur 2025 Test (Track~2, $n=1{,}436$, leaf-wetness risk proxy) & \texttt{SSDR\_MultiAPI\_BetaBinomial} (Count 0--7) & CRPS=\textbf{1.1411} (1-seed) / 1.1423 (5-seed), RMSE=\textbf{1.9888} vs.\ trees CRPS 1.3058--1.3925 (CatBoost 1.3058, RF 1.3337, XGB 1.3359, LGBM 1.3925) \\
- & \texttt{SSDR\_MultiAPI\_GAM\_CLM\_5Seed\_TS} (Ord.) & NLL=\textbf{1.4273}, RPS=\textbf{0.5672}, Brier=\textbf{0.7409}, ECE=\textbf{0.0603}, MAE=\textbf{0.8586} \\
+ & \texttt{SSDR\_MultiAPI\_GAM\_CLM}\newline\texttt{\_5Seed\_TS} (Ord.) & NLL=\textbf{1.4273}, RPS=\textbf{0.5672}, Brier=\textbf{0.7409}, ECE=\textbf{0.0603}, MAE=\textbf{0.8586} \\
 \midrule
 Satellite \& Public API Audits (Perambalur / India) & Sentinel-1~RTC SAR vs.\ S2~\texttt{44PKT} (2021--2025) & 894 S2 scenes (58.5\% $>40\%$ cloud); Nov: 4 clear optical ($<20\%$) vs.\ 18 cloud-free SAR (229 total SAR scenes) \\
  & iNaturalist~v1 \& GBIF~v1 (\texttt{is\_severity\_label=False}) & Presence-only gap: Perambalur=0; Tamil Nadu=15 FAW + 22 \textit{Zea mays}; India fungal maize pathogen photos=0 \\
