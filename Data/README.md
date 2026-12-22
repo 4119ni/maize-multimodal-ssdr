@@ -19,6 +19,7 @@ Non-CSV samples, GeoTIFF rasters, PDFs, and text corpora are tracked directly un
 | PlantVillage maize | `Image/PlantVillage_Maize_Sample/` (`20` JPEGs, 5/class), [Metadata/plantvillage_maize_manifest.csv](Metadata/plantvillage_maize_manifest.csv) | `PlantVillage_Maize/` (`3,852`, `57 MB`) | Track 1 | Lab disease-class pretraining only (`is_severity_label=False`; `arXiv:1511.08060`). |
 | PlantDoc maize | `Image/PlantDoc_Maize_Sample/` (`15` JPEGs, 5/class), [Metadata/plantdoc_maize_manifest.csv](Metadata/plantdoc_maize_manifest.csv) | `PlantDoc_Maize/` (`376` train+test, `125 MB`) | Track 1 | Field disease-class domain-shift only (`is_severity_label=False`; `arXiv:1911.10317`). |
 | Biodiversity API audit | `Image/iNat_BioAPI_Sample/` (`10` JPEGs, 5/taxon), [Metadata/public_gps_photo_api_audit.csv](Metadata/public_gps_photo_api_audit.csv), `india_global_inat_gbif_maize_records.csv` | `iNat_India_Maize_BioAPI/` (`65`, `7.8 MB`) | Audit | 206 iNaturalist/GBIF GPS+UTC presence records (`is_severity_label=False`). |
+| Co-located 3-modality (`MaizeGeo3M`) | `MaizeGeo3M/maizegeo3m_master.csv` (`644` rows), `MaizeGeo3M/images_sample/` (`16` JPEGs), `MaizeGeo3M/README.md` (`2.3 MB`) | `Data/Raw/MaizeGeo3M/` (`644` JPEGs + API caches, `229 MB`) | Track 3 | Exact `(lat, lon, observed_on)` remote-stitched dataset across `266` `2°×2°` blocks (`POWER 644/644`, `ERA5 644/644`, `S2 644/644`, `SoilGrids 597/644`, `0` text-leakage hits; occurrence labels, not human severity). |
 
 Other metadata tables: `data_source_registry.csv`, `label_dictionary.csv`, `perambalur_feature_dictionary.csv`, `geospatial_join_log.csv`.
 
@@ -29,4 +30,9 @@ python Code/scripts/download_multimodal_real_apis.py
 python Code/scripts/download_sar_and_india_geo_apis.py
 python Code/scripts/download_all_cds_osf.py
 python Code/scripts/download_noncsv_data_assets.py
+python Code/scripts/download_cornell_nlb_sample.py
+python Code/scripts/maizegeo3m_01_fetch_images.py
+python Code/scripts/maizegeo3m_01b_balance_years.py
+python Code/scripts/maizegeo3m_02_stitch_env_apis.py
+python Code/scripts/maizegeo3m_03_build_causal_text.py
 ```

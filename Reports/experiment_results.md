@@ -145,3 +145,35 @@ Ordinal `SSDR GAM-CLM 5-Seed TS` (`NLL=1.4273`, `RPS=0.5672`) beats all 5 baseli
 ### 5.4 Cornell NLB OSF `p67rz` Sample
 
 Streamed 50 handheld DSLR frames (`6000x4000`, Aug–Sep 2015, `0/50` EXIF GPS) from `https://osf.io/download/arwmy/` (`images_handheld.tar.gz`, 10.2 GB, HTTP `206`). Annotation CSVs (`7ue84` `annotations_handheld.csv`, `u6mfb` `annotations_boom.csv`) point to OSF's Google Drive provider, which returned HTTP `404` through Waterbutler on 2026-12-22; `is_severity_label` remains `False` until annotations are accessible.
+
+---
+
+## 6. Track 3: `MaizeGeo3M` Co-Located 3-Modality Dataset & Real `ZOIBHead` (`track3_maizegeo3m_summary.json`)
+
+Built strictly from public APIs (`Data/MaizeGeo3M/maizegeo3m_master.csv`, `644` unique `(lat, lon, observed_on)` records across `266` `2°×2°` spatial blocks; `117` India, `15` Tamil Nadu; `591` N / `53` S hemisphere; `POWER 644/644`, `ERA5 644/644`, `S2 644/644`, `SoilGrids 597/644`, `0` causal violations, `0` regex text-leakage hits).
+
+### 6.1 Co-Located Binary Benchmark (`foliar_fungal=100` vs. `host_zea_mays=117`, Spatial-Block 5-Fold CV)
+
+Year-balanced across `2018–2025` (shortcut audits: `year AUC=0.506`, **`latitude AUC=0.710`** reflecting temperate US/EU/East Asia reporting concentration vs. tropical `Zea mays` baseline). `pest_faw_india` was excluded after visual QA showed `inat_318605453.jpg` depicting an FAW larva on a non-maize broadleaf host.
+
+| Model (2° Spatial-Block 5-Fold OOF) | NLL | Brier | ECE | ROC-AUC | PR-AUC | Acc |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `LogisticRegression (EnvOnly)` | 0.7307 | 0.2519 | 0.1728 | 0.6663 | 0.6608 | 0.5899 |
+| `RandomForest (EnvOnly)` | 0.5631 | 0.1866 | 0.0824 | 0.7909 | 0.8012 | 0.7465 |
+| `CatBoost (EnvOnly)` | 0.5962 | 0.1898 | 0.0791 | 0.7749 | 0.8128 | 0.7373 |
+| `LogisticRegression (All3)` | 0.3157 | 0.0989 | 0.0463 | 0.9427 | 0.9359 | 0.8618 |
+| `CatBoost (All3)` | **0.2168** | 0.0692 | 0.0485 | **0.9760** | **0.9727** | 0.8986 |
+| `XGBoost (All3)` | 0.2184 | **0.0663** | **0.0270** | 0.9740 | 0.9709 | **0.9032** |
+| `SSDR_Env_GAM_Only` | 0.6226 | 0.2157 | 0.0771 | 0.7179 | 0.7024 | 0.6774 |
+| `SSDR_ImageOnly` | 0.4633 | 0.1423 | 0.1981 | 0.9218 | 0.9356 | 0.8710 |
+| `SSDR_TextOnly` | 0.6492 | 0.2297 | 0.0616 | 0.6459 | 0.5689 | 0.5853 |
+| `SSDR_MM_PHO_Parallel` | 0.4116 | 0.1259 | 0.1107 | 0.9198 | 0.9069 | 0.8479 |
+| `SSDR_MM_PHO_Hierarchical_5Seed` | 0.4116 | 0.1259 | 0.1107 | 0.9199 | 0.9070 | 0.8479 |
+| `SSDR_MM_PHO_Penalized_Hier_5Seed` | 0.4116 | 0.1259 | 0.1107 | 0.9199 | 0.9070 | 0.8479 |
+
+- Multimodal `SSDR_MM_PHO` beats every single-modality SSDR model on NLL (`0.4116` vs. `0.4633` / `0.6226` / `0.6492`) and Brier (`0.1259` vs. `0.1423` / `0.2157` / `0.2297`), while nonlinear `CatBoost (All3)` (`AUC=0.9760`) and `XGBoost (All3)` (`AUC=0.9740`) outperform the L2-regularized additive linear head on `n=217`.
+- Finite-sample PHO diagnostic (`p/n ≈ 0.4`): unpenalized `MultiModalityPHO` achieves exact orthogonality (`max_res=2.98e-04`, `inv_err=4.77e-07`) with `structured 88.12% / image 10.69% / text 1.19%`; ridge-penalized `MultiModalityPHO` (`K = S_pen + 0.08*n*I`) keeps exact prediction invariance (`inv_err=4.77e-07`) while shifting shares to `structured 75.88% / image 22.16% / text 1.96%` (`max_res=5.83`).
+
+### 6.2 Real `ZOIBHead` Evaluation on Purdue CD&S (`n=1,074` unique)
+
+Green-masked chlorotic + necrotic leaf-area proportion (`<0.005` mapped to exact `0.0`; automated spectral proxy, not hand-traced masks) correlates `Spearman rho=0.7399` (`p=8.95e-187`) with human grades `1–5` and yields `18.5%` exact zeros (`mean=0.0695, max=0.6694`). On 5-fold grouped CV with frozen `ViT-Tiny` PCA-32 features, `ZOIBHead` reaches `MAE=0.0399`, `RMSE=0.0519`, and `CRPS=0.0237` (vs. constant-mean baseline `MAE=0.0670`).

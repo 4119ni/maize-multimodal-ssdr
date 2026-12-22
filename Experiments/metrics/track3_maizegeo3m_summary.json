@@ -1,0 +1,197 @@
+{
+  "part_a_maizegeo3m": {
+    "n_master_total": 644,
+    "n_core_full": 386,
+    "n_balanced_eval": 217,
+    "n_pos_foliar_fungal": 100,
+    "n_neg_host_zea_mays": 117,
+    "n_spatial_blocks_2deg": 122,
+    "year_only_shortcut_auc": 0.5059,
+    "lat_only_shortcut_auc": 0.7099,
+    "max_pho_res_hier": 0.0002980101853609085,
+    "max_inv_err_hier": 4.76837158203125e-07,
+    "max_inv_err_pen": 4.76837158203125e-07,
+    "variance_shares_hierarchical_pct": {
+      "structured": 88.12,
+      "image": 10.69,
+      "text": 1.19
+    },
+    "variance_shares_penalized_hier_pct": {
+      "structured": 75.88,
+      "image": 22.16,
+      "text": 1.96
+    },
+    "variance_shares_parallel_pct": {
+      "structured": 90.09,
+      "image": 8.53,
+      "text": 1.38
+    },
+    "cluster_bootstrap_auc_diff": {
+      "vs_EnvGAM": {
+        "diff": 0.2021,
+        "ci95_lo": 0.1308,
+        "ci95_hi": 0.2875
+      },
+      "vs_TextOnly": {
+        "diff": 0.274,
+        "ci95_lo": 0.1771,
+        "ci95_hi": 0.372
+      },
+      "vs_ImageOnly": {
+        "diff": -0.0019,
+        "ci95_lo": -0.0611,
+        "ci95_hi": 0.0482
+      },
+      "vs_CatBoost_All3": {
+        "diff": -0.0561,
+        "ci95_lo": -0.0935,
+        "ci95_hi": -0.0239
+      },
+      "vs_XGBoost_All3": {
+        "diff": -0.0541,
+        "ci95_lo": -0.0923,
+        "ci95_hi": -0.0226
+      }
+    },
+    "all_models": [
+      {
+        "model": "LogisticRegression (EnvOnly)",
+        "nll": 0.7307,
+        "brier": 0.2519,
+        "ece": 0.1728,
+        "roc_auc": 0.6663,
+        "pr_auc": 0.6608,
+        "acc": 0.5899
+      },
+      {
+        "model": "RandomForest (EnvOnly)",
+        "nll": 0.5631,
+        "brier": 0.1866,
+        "ece": 0.0824,
+        "roc_auc": 0.7909,
+        "pr_auc": 0.8012,
+        "acc": 0.7465
+      },
+      {
+        "model": "XGBoost (EnvOnly)",
+        "nll": 0.6988,
+        "brier": 0.2099,
+        "ece": 0.1435,
+        "roc_auc": 0.7734,
+        "pr_auc": 0.7978,
+        "acc": 0.7143
+      },
+      {
+        "model": "LightGBM (EnvOnly)",
+        "nll": 0.8646,
+        "brier": 0.238,
+        "ece": 0.2012,
+        "roc_auc": 0.7517,
+        "pr_auc": 0.7954,
+        "acc": 0.6912
+      },
+      {
+        "model": "CatBoost (EnvOnly)",
+        "nll": 0.5962,
+        "brier": 0.1898,
+        "ece": 0.0791,
+        "roc_auc": 0.7749,
+        "pr_auc": 0.8128,
+        "acc": 0.7373
+      },
+      {
+        "model": "LogisticRegression (All3)",
+        "nll": 0.3157,
+        "brier": 0.0989,
+        "ece": 0.0463,
+        "roc_auc": 0.9427,
+        "pr_auc": 0.9359,
+        "acc": 0.8618
+      },
+      {
+        "model": "CatBoost (All3)",
+        "nll": 0.2168,
+        "brier": 0.0692,
+        "ece": 0.0485,
+        "roc_auc": 0.976,
+        "pr_auc": 0.9727,
+        "acc": 0.8986
+      },
+      {
+        "model": "XGBoost (All3)",
+        "nll": 0.2184,
+        "brier": 0.0663,
+        "ece": 0.027,
+        "roc_auc": 0.974,
+        "pr_auc": 0.9709,
+        "acc": 0.9032
+      },
+      {
+        "model": "SSDR_Env_GAM_Only",
+        "nll": 0.6226,
+        "brier": 0.2157,
+        "ece": 0.0771,
+        "roc_auc": 0.7179,
+        "pr_auc": 0.7024,
+        "acc": 0.6774
+      },
+      {
+        "model": "SSDR_ImageOnly",
+        "nll": 0.4633,
+        "brier": 0.1423,
+        "ece": 0.1981,
+        "roc_auc": 0.9218,
+        "pr_auc": 0.9356,
+        "acc": 0.871
+      },
+      {
+        "model": "SSDR_TextOnly",
+        "nll": 0.6492,
+        "brier": 0.2297,
+        "ece": 0.0616,
+        "roc_auc": 0.6459,
+        "pr_auc": 0.5689,
+        "acc": 0.5853
+      },
+      {
+        "model": "SSDR_MM_PHO_Parallel",
+        "nll": 0.4116,
+        "brier": 0.1259,
+        "ece": 0.1107,
+        "roc_auc": 0.9198,
+        "pr_auc": 0.9069,
+        "acc": 0.8479
+      },
+      {
+        "model": "SSDR_MM_PHO_Hierarchical_5Seed",
+        "nll": 0.4116,
+        "brier": 0.1259,
+        "ece": 0.1107,
+        "roc_auc": 0.9199,
+        "pr_auc": 0.907,
+        "acc": 0.8479
+      },
+      {
+        "model": "SSDR_MM_PHO_Penalized_Hier_5Seed",
+        "nll": 0.4116,
+        "brier": 0.1259,
+        "ece": 0.1107,
+        "roc_auc": 0.9199,
+        "pr_auc": 0.907,
+        "acc": 0.8479
+      }
+    ]
+  },
+  "part_b_cds_zoib": {
+    "proxy_definition": "Green-masked chlorotic+necrotic fraction (<0.005 mapped to exact 0.0); automated spectral proxy, NOT hand-traced lesion mask",
+    "n_unique": 1074,
+    "spearman_rho_vs_human_g1_5": 0.7399,
+    "spearman_p": 8.951295577165509e-187,
+    "exact_zero_pct": 18.53,
+    "mae": 0.0399,
+    "rmse": 0.0519,
+    "crps_zoib": 0.0237,
+    "const_mean_mae": 0.067
+  },
+  "elapsed_sec": 78.8
+}
