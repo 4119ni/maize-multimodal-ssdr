@@ -1,7 +1,7 @@
 dataset_or_target,description,target_type,is_field_severity_label,notes
 CD&S_NLS,Northern Leaf Spot severity grades 1-5,ordinal_1_to_5,True,"1,077 OSF s6ru5 files (1,074 unique SHA-256; earlier paper reported 515 subset); use CumulativeLinkHead"
 CD&S_NLB_GLS,Northern Leaf Blight / Gray Leaf Spot identity,disease_class_only,False,Exclude from ordinal severity head
-Cornell_NLB,Lesion line-annotation vectors,lesion_vector_proxy,True,"105,705 annotations across 18,222 images (BMC Res Notes 11:440)"
+Cornell_NLB,Lesion line-annotation vectors (full archive) / handheld image sample,lesion_vector_proxy,True,"105,705 annotations across 18,222 images in paper (BMC Res Notes 11:440); 50 handheld frames streamed locally (is_severity_label=False until OSF googledrive 7ue84/u6mfb annotations are restored)"
 PlantVillage_Maize,4 maize disease/healthy classes,disease_class_only,False,"3,852 lab images downloaded locally; pretraining only, not severity"
 PlantDoc_Maize,3 field maize disease classes (train+test),disease_class_only,False,"376 field images downloaded locally; domain-shift robustness only"
 iNat_GBIF_BioAPI,Presence-only GPS+UTC observations,presence_only,False,"206 records (65 JPEGs locally); geographic gap audit only, not severity"

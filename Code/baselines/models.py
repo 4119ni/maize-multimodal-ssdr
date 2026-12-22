@@ -89,8 +89,15 @@ def run_tabular_count_baselines(
     y_te: np.ndarray,
     m_trials: int = 7,
     seed: int = 42,
-) -> dict[str, dict[str, float]]:
-    """Train RF, XGBoost, LightGBM, and CatBoost regressors in a torch-free worker for count target 0..m."""
+    X_va: np.ndarray | None = None,
+    y_va: np.ndarray | None = None,
+    return_per_sample: bool = False,
+) -> dict[str, dict[str, float]] | tuple[dict[str, dict[str, float]], dict[str, np.ndarray]]:
+    """Train RF, XGBoost, LightGBM, and CatBoost regressors in a torch-free worker for count target 0..m.
+
+    When X_va and y_va are supplied, Beta-Binomial dispersion phi is fit on the held-out
+    validation split via exact NLL minimization rather than in-sample training residuals.
+    """
     import json
     import subprocess
     import sys
@@ -102,9 +109,17 @@ def run_tabular_count_baselines(
         in_npz = Path(td) / "in.npz"
         out_npz = Path(td) / "out.npz"
         meta_json = Path(td) / "meta.json"
-        np.savez(in_npz, X_tr=X_tr, y_tr=y_tr, X_te=X_te, y_te=y_te, m_trials=m_trials, seed=seed)
+        payload = dict(X_tr=X_tr, y_tr=y_tr, X_te=X_te, y_te=y_te, m_trials=m_trials, seed=seed)
+        if X_va is not None and y_va is not None:
+            payload["X_va"] = X_va
+            payload["y_va"] = y_va
+        np.savez(in_npz, **payload)
         subprocess.run([sys.executable, str(worker), "count", str(in_npz), str(out_npz), str(meta_json)], check=True)
-        return json.loads(meta_json.read_text(encoding="utf-8"))
+        meta = json.loads(meta_json.read_text(encoding="utf-8"))
+        if return_per_sample:
+            arrs = dict(np.load(out_npz))
+            return meta, arrs
+        return meta
 
 
 class CompactLeafCNN(nn.Module):

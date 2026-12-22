@@ -1,0 +1,6 @@
+baseline,qwk_diff,qwk_ci95_lo,qwk_ci95_hi,qwk_sig_95,mae_diff,mae_ci95_lo,mae_ci95_hi,mae_sig_95,nll_diff,nll_ci95_lo,nll_ci95_hi,nll_sig_95,rps_diff,rps_ci95_lo,rps_ci95_hi,rps_sig_95,brier_diff,brier_ci95_lo,brier_ci95_hi,brier_sig_95
+LogisticRegression,0.0244,0.0041,0.0464,True,-0.0158,-0.0521,0.0214,False,-0.1749,-0.2674,-0.0815,True,-0.0092,-0.0299,0.0119,False,-0.0108,-0.0487,0.028,False
+RandomForest,0.0258,0.008,0.0441,True,-0.0009,-0.0345,0.0325,False,-0.0631,-0.0924,-0.0336,True,-0.0322,-0.0448,-0.0196,True,-0.0019,-0.0205,0.0163,False
+XGBoost,0.0111,-0.007,0.0309,False,0.0223,-0.0112,0.0559,False,0.0924,0.0368,0.1451,True,0.0247,0.0072,0.0418,True,0.0644,0.0331,0.0945,True
+LightGBM,0.0232,0.0042,0.0434,True,0.0028,-0.0326,0.0372,False,-0.1751,-0.2775,-0.0789,True,-0.001,-0.0223,0.0201,False,0.0113,-0.0278,0.0486,False
+CatBoost,0.009,-0.0068,0.0244,False,0.0233,-0.0084,0.0558,False,0.0868,0.0514,0.1209,True,0.0195,0.0064,0.0323,True,0.0636,0.0413,0.0854,True
