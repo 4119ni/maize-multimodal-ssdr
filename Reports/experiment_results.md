@@ -1,6 +1,7 @@
 # Experiment Results
 
 Last updated: 2026-12-22
+Primary IEEE manuscript: [Overleaf_v2/main.tex](../Overleaf_v2/main.tex) (archived V1 copy: [Overleaf_v1_archive/](../Overleaf_v1_archive/))
 Dashboard: [perambalur_maize_decision_dashboard.html](../Experiments/perambalur_maize_decision_dashboard.html)
 Executed notebook: [05_real_india_maize_ssdr_application.ipynb](../Colab/05_Real_India_Maize_Application/05_real_india_maize_ssdr_application.ipynb)
 
@@ -173,6 +174,7 @@ Year-balanced across `2018–2025` (shortcut audits: `year AUC=0.506`, **`latitu
 
 - Multimodal `SSDR_MM_PHO` beats every single-modality SSDR model on NLL (`0.4116` vs. `0.4633` / `0.6226` / `0.6492`) and Brier (`0.1259` vs. `0.1423` / `0.2157` / `0.2297`), while nonlinear `CatBoost (All3)` (`AUC=0.9760`) and `XGBoost (All3)` (`AUC=0.9740`) outperform the L2-regularized additive linear head on `n=217`.
 - Finite-sample PHO diagnostic (`p/n ≈ 0.4`): unpenalized `MultiModalityPHO` achieves exact orthogonality (`max_res=2.98e-04`, `inv_err=4.77e-07`) with `structured 88.12% / image 10.69% / text 1.19%`; ridge-penalized `MultiModalityPHO` (`K = S_pen + 0.08*n*I`) keeps exact prediction invariance (`inv_err=4.77e-07`) while shifting shares to `structured 75.88% / image 22.16% / text 1.96%` (`max_res=5.83`).
+- `20°N–50°N` latitude-overlap sensitivity check (`Experiments/metrics/track3_maizegeo3m_lat_overlap_sensitivity.json`, `n=141`: `76` `foliar_fungal` vs. `65` `host_zea_mays` across `75` `2°×2°` blocks): latitude-only shortcut AUC drops from `0.710` to `0.6304` (`year AUC=0.5190`). Environment-only discrimination weakens (`SSDR_Env_GAM_Only` OOF subset `AUC=0.6522, NLL=0.6613`; fresh `20°N–50°N` refit `AUC=0.5755`, `CatBoost (EnvOnly)` `0.6850`, `RF (EnvOnly)` `0.6743`), while tri-modal discrimination remains intact (`SSDR_MM_PHO_Hierarchical_5Seed` `AUC=0.9224, NLL=0.4191, Brier=0.1286`; `CatBoost (All3)` `AUC=0.9834, NLL=0.1848, Brier=0.0555`).
 
 ### 6.2 Real `ZOIBHead` Evaluation on Purdue CD&S (`n=1,074` unique)
 

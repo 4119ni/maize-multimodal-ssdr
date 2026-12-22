@@ -90,7 +90,9 @@ Raw image downloads (`Data/Raw/`) are gitignored. Tracked manifests live in `Dat
 | `Colab/00..05` | Environment setup, data audit, Perambalur extraction, T4 prototype, Airbnb-replica T4 template, executed NB05 |
 | `Data/` | Perambalur weather, ERA5-Land, SoilGrids, Sentinel-1/2 catalogs, Europe PMC corpus, IMD bulletin, metadata registries ([Data/README.md](Data/README.md)) |
 | `Experiments/` | Saved CSV/JSON metrics, OOF/test predictions, 12 figures, HTML dashboard |
-| `Overleaf/` | `IEEEtran` manuscript (`main.tex`, `sections/02_literature_review.tex`, `references.bib`, 14 figures) |
+| `Overleaf_v2/` | Primary clean `IEEEtran` V2 manuscript (`main.tex`, `literature_review.tex`, `references.bib`, 5 uniform 300-DPI figures via `Code/scripts/generate_ieee_v2_figures.py`) |
+| `Overleaf_v1_archive/` | Preserved V1 manuscript archive (`main.tex`, `sections/02_literature_review.tex`, `references.bib`, 14 figures) |
+| `Overleaf/` | Original V1 Overleaf working folder (preserved untouched) |
 | `Presentation/` | 25-slide `.pptx` and `.pdf` deck |
 | `Literature_Review_PDFs/` | 4 standalone thematic review PDFs |
 | `References_PDF/` | 11 downloaded open-access PDFs and index ([References_PDF/README.md](References_PDF/README.md)) |
@@ -111,3 +113,4 @@ Raw image downloads (`Data/Raw/`) are gitignored. Tracked manifests live in `Dat
 
 - App 2 forecasts an atmospheric proxy, not observed field severity; Perambalur currently has 0 public geotagged maize disease photos on iNaturalist/GBIF.
 - Purdue CD&S images come from a single plot over two dates (`2020-07-15` and `2020-07-19`). See [Reports/limitations.md](Reports/limitations.md) for full caveats.
+- MaizeGeo3M `20°N–50°N` latitude-overlap sensitivity check (`Experiments/metrics/track3_maizegeo3m_lat_overlap_sensitivity.json`, `n=141` across `75` `2°×2°` blocks): restricting to overlapping latitudes lowers latitude-only shortcut AUC from `0.710` to `0.6304` and drops environment-only `SSDR_Env_GAM_Only` to `AUC=0.6522` (`0.5755` on fresh refit), whereas multimodal `SSDR Tri-Modal PHO` retains `AUC=0.9224` (`NLL=0.4191`) and `CatBoost (All 3)` retains `AUC=0.9834` (`NLL=0.1848`).
