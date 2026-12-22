@@ -1,0 +1,11 @@
+TITLE: Temporal Change, Frequency, and Spatial Distribution of Mating Types of &lt;i&gt;Bipolaris maydis&lt;/i&gt; in China Provide Indirect Evidence for Potential Sexual Reproduction.
+AUTHORS: Dai Y, Gan L, Liu X, Lan C, Guo Y, Yang X.
+JOURNAL: Journal of fungi (Basel, Switzerland) (2026)
+DOI: 10.3390/jof12080624
+PMCID: PMC13514273
+TOPIC: MLB_southern_blight
+OPEN_ACCESS: Y
+SOURCE: Europe PMC REST API (fetched 2026-12-22)
+
+ABSTRACT:
+The heterothallic fungus Bipolaris maydis , the causal organism of southern corn leaf blight, is a destructive pathogen of corn and is considered to predominantly reproduce asexually, as no perfect reproductive stage has been discovered under natural conditions. In this study, a multiplex PCR with mating type-specific primers was used to investigate the temporal change and spatial distribution of mating types in several B. maydis populations in China. Mating type monitoring demonstrated that both mating types co-existed throughout the entire monitoring period across the seven monitoring locations, with mating type frequencies skewing significantly ( p B. maydis under natural conditions, although no sexual morphs have yet been discovered in the field.

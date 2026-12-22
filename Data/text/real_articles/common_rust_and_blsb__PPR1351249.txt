@@ -1,0 +1,11 @@
+TITLE: Bio-Priming with Endophytic Mycobiome-Derived Penicillium oxalicum and Aspergillus niger Activates Defence Enzymes in Maize and Suppresses Banded Leaf and Sheath Blight Disease
+AUTHORS: Vijayan V, Gogoi R, Kumar A, Iddumu V.
+JOURNAL:  (2026)
+DOI: 10.21203/rs.3.rs-11266326/v1
+PMCID: 
+TOPIC: common_rust_and_blsb
+OPEN_ACCESS: N
+SOURCE: Europe PMC REST API (fetched 2026-12-22)
+
+ABSTRACT:
+Abstract Banded leaf and sheath blight (BLSB), caused by f. sp. , is a major constraint to maize productivity worldwide, causing characteristic banded lesions on leaves and sheaths. To identify effective biocontrol potential of endophytic fungi, the culturable maize mycobiome was surveyed across two agro-climatic regions of India, revealing endophytic genera including , , , , , , , and in Bihar, and , , , and in Delhi. dual-culture assays showed isolates from Bihar inhibited f. sp. mycelial growth by 14.16–47.81%, while isolates from Delhi achieved 24.60–53.14% inhibition. screening identified three promising isolates (RT-L-EPI-9D) and (CTd-C-EPI-5B and CTd-L-EPI-1F) conferring resistant reactions with Percent Disease Incidence (PDI) values of 13.98, 18.37, and 18.59, respectively, at 25 days after inoculation (DAI). Field trials confirmed disease suppression and yield benefits, with RT-L-EPI-9D, CTd-L-EPI-1F, and CTd-C-EPI-5B recording PDI values of 52.93, 61.62, and 60.73 at 20 DAI, alongside yield increments of 31.69%, 32.11%, and 33.79% over control, respectively. Seed bio-priming with these isolates induced a two-phase defence-enzyme response in maize: β-1,3-glucanase and superoxide dismutase peaked rapidly within 24–48 h (up to ~ 5.2-fold), indicating an early induced-resistance burst, whereas catalase, peroxidase, and polyphenol oxidase increased gradually, sustaining elevated activity through 96 h (polyphenol oxidase reaching ~ 8-fold), reflecting prolonged antioxidant defence. Across isolates, , (CTd-C-EPI-5B) consistently drove the strongest and most significant responses across nearly every panel; SOD, β-1,3-glucanase, and PPO in particular followed by (CTd-L-EPI-1F) as a solid second, with (RT-L-EPI-9D) showing comparatively weaker or delayed effects.

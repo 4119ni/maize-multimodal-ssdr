@@ -1,0 +1,155 @@
+{
+  "encoder": "transformers:sentence-transformers/all-MiniLM-L6-v2",
+  "n_published_articles": 60,
+  "includes_live_imd_gkms_bulletin": true,
+  "topic_counts": {
+    "SDM_downy_mildew": 12,
+    "TLB_northern_blight": 12,
+    "MLB_southern_blight": 12,
+    "common_rust_and_blsb": 12,
+    "fall_armyworm_india": 12
+  },
+  "leakage_class_counts": {
+    "RESEARCH_LITERATURE_CONTEXT": 44,
+    "STATIC_RESEARCH_KB_ONLY": 16
+  },
+  "top_semantic_retrieval": {
+    "Sorghum downy mildew Peronosclerospora sorghi cool humid rainfed maize Tamil Nadu": [
+      {
+        "title": "The genome of the oomycete Peronosclerospora sorghi, a cosmopolitan pathogen of maize and sorghum, is inflated with dispersed pseudogenes.",
+        "journal": "G3 (Bethesda, Md.)",
+        "pub_year": "2023",
+        "doi": "10.1093/g3journal/jkac340",
+        "topic_query": "SDM_downy_mildew",
+        "cosine_sim": 0.5583
+      },
+      {
+        "title": "Multi\u2010Location Yield Loss Assessment in Maize Inflicted by Maize Diseases in India",
+        "journal": "Journal of Phytopathology",
+        "pub_year": "2026",
+        "doi": "nan",
+        "topic_query": "SDM_downy_mildew",
+        "cosine_sim": 0.543
+      },
+      {
+        "title": "Revitalizing maize downy mildew management: harnessing new-generation fungicides and host plant resistance.",
+        "journal": "BMC plant biology",
+        "pub_year": "2025",
+        "doi": "10.1186/s12870-024-05882-z",
+        "topic_query": "SDM_downy_mildew",
+        "cosine_sim": 0.5341
+      }
+    ],
+    "Turcicum northern leaf blight Exserohilum turcicum severity resistance India": [
+      {
+        "title": "Phenotypic Variation in the in Vitro and in Planta Aggressiveness Traits Among Exserohilum turcicum Strains From South Africa",
+        "journal": "Plant pathology.",
+        "pub_year": "2026",
+        "doi": "nan",
+        "topic_query": "TLB_northern_blight",
+        "cosine_sim": 0.6644
+      },
+      {
+        "title": "Resistance risk and molecular mechanism of Exserohilum turcicum to metconazole.",
+        "journal": "Pesticide biochemistry and physiology",
+        "pub_year": "2027",
+        "doi": "10.1016/j.pestbp.2026.107403",
+        "topic_query": "TLB_northern_blight",
+        "cosine_sim": 0.6099
+      },
+      {
+        "title": "Exotic Genetic Lineages Rapidly Replace Established Exserohilum turcicum Populations in the Swiss Rhine Valley",
+        "journal": "Plant pathology.",
+        "pub_year": "2026",
+        "doi": "nan",
+        "topic_query": "TLB_northern_blight",
+        "cosine_sim": 0.5773
+      }
+    ],
+    "Fall armyworm Spodoptera frugiperda whorl damage South India Tamil Nadu": [
+      {
+        "title": "Developmental biology and morphometric traits of fall armyworm Spodoptera frugiperda (J.E. Smith) under controlled environment",
+        "journal": "nan",
+        "pub_year": "2026",
+        "doi": "10.21203/rs.3.rs-9625159/v1",
+        "topic_query": "fall_armyworm_india",
+        "cosine_sim": 0.6569
+      },
+      {
+        "title": "Molecular identification and virulence assessment of Metarhizium rileyi isolates against fall armyworm (Spodoptera frugiperda).",
+        "journal": "Archives of microbiology",
+        "pub_year": "2025",
+        "doi": "10.1007/s00203-025-04506-w",
+        "topic_query": "fall_armyworm_india",
+        "cosine_sim": 0.6141
+      },
+      {
+        "title": "Lethal, Sublethal and Transgenerational Effects of Chlorantraniliprole on the Demography and Population Projection of Spodoptera frugiperda ",
+        "journal": "Journal of applied toxicology : JAT",
+        "pub_year": "2026",
+        "doi": "10.1002/jat.70414",
+        "topic_query": "fall_armyworm_india",
+        "cosine_sim": 0.5777
+      }
+    ],
+    "Maydis southern leaf blight Bipolaris maydis warm moist monsoon maize": [
+      {
+        "title": "Genome sequence of Bipolaris maydis inciting maydis leaf blight provides insights into genome architecture and putative effector repertoire",
+        "journal": "Physiological and Molecular Plant Pathology.",
+        "pub_year": "2025",
+        "doi": "nan",
+        "topic_query": "MLB_southern_blight",
+        "cosine_sim": 0.6697
+      },
+      {
+        "title": "Genetic dissection of maydis leaf blight resistance in maize through QTL mapping.",
+        "journal": "Molecular biology reports",
+        "pub_year": "2026",
+        "doi": "10.1007/s11033-026-12370-0",
+        "topic_query": "MLB_southern_blight",
+        "cosine_sim": 0.5903
+      },
+      {
+        "title": "Temporal Change, Frequency, and Spatial Distribution of Mating Types of &lt;i&gt;Bipolaris maydis&lt;/i&gt; in China Provide Indirect Eviden",
+        "journal": "Journal of fungi (Basel, Switzerland)",
+        "pub_year": "2026",
+        "doi": "10.3390/jof12080624",
+        "topic_query": "MLB_southern_blight",
+        "cosine_sim": 0.5314
+      }
+    ]
+  },
+  "live_imd_bulletin_top_literature_matches": [
+    {
+      "title": "Smart solutions for maize farmers: Machine learning-enabled web applications for downy mildew management and enhanced crop yield in India",
+      "topic_query": "SDM_downy_mildew",
+      "pub_year": "2025",
+      "cosine_sim": 0.3992
+    },
+    {
+      "title": "Multi\u2010Location Yield Loss Assessment in Maize Inflicted by Maize Diseases in India",
+      "topic_query": "SDM_downy_mildew",
+      "pub_year": "2026",
+      "cosine_sim": 0.3384
+    },
+    {
+      "title": "Dataset of multi-trait analysis of maize hybrid under shading and drought stress based on GGE biplot, MTSI and MDIGI.",
+      "topic_query": "SDM_downy_mildew",
+      "pub_year": "2025",
+      "cosine_sim": 0.3141
+    },
+    {
+      "title": "Epidemics of Northern Leaf Blight (Exserohilum turcicum) as influenced by Epidemiological Drivers and Agronomic Factors in the Major Maize-G",
+      "topic_query": "TLB_northern_blight",
+      "pub_year": "2026",
+      "cosine_sim": 0.3128
+    },
+    {
+      "title": "Rapid and specific detection of Peronosclerospora sorghi in maize seeds by conventional and real-time PCR",
+      "topic_query": "SDM_downy_mildew",
+      "pub_year": "2018",
+      "cosine_sim": 0.2933
+    }
+  ],
+  "elapsed_sec": 168.4
+}

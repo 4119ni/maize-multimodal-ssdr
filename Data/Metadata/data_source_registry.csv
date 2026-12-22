@@ -1,11 +1,15 @@
 rel_path,track,target_type,is_severity_label,allowed_use,local_status
-Data/Image/CD&S,Track 1 - Severity Benchmark,ordinal_1_to_5 (NLS 515 images only),True,primary_severity_benchmark,Google Drive / arXiv:2110.12084 (raw images off GitHub)
-Data/Image/Cornell_NLB,Track 1 - Proxy Severity Benchmark,"lesion_vector_proxy (18,222 img / 105,705 lesions)",True,proxy_severity_benchmark,Google Drive / BMC Res Notes 11:440
+Data/Image/CD&S/Dataset_Severity,Track 1 - Severity Benchmark,ordinal_1_to_5 ({one..five} 1077 total on Drive; 100 unique sampled locally),True,primary_severity_benchmark_isolated_from_india,SAMPLED LOCAL (100/1077 in gitignored Data/Raw/) - EXIF GPS 40.472958N -86.993119W Purdue ACRE USA
+Data/Image/Cornell_NLB,Track 1 - Proxy Severity Benchmark,"lesion_vector_proxy (18,222 img / 105,705 lesions)",True,proxy_severity_benchmark,Google Drive / BMC Res Notes 11:440 (raw images off GitHub)
 Data/Image/PlantVillage-Dataset-master,Track 1 - Pretrain Only,"disease_class_only (3,852 maize)",False,classification_pretrain_only_NOT_severity,Google Drive / arXiv:1511.08060
 Data/Image/PlantDoc-Dataset-master,Track 1 - Field Robustness Only,disease_class_only,False,domain_shift_robustness_only_NOT_severity,Google Drive / arXiv:1911.10317
-Data/Weather/Perambalur_NASA_POWER_daily.csv,Track 2 - Perambalur Real Weather,daily_agroclimatology (2021-2025),False,track2_env_baseline_and_risk_modeling,DOWNLOADED LOCAL (7304 rows)
-Data/Soil/perambalur_soilgrids_wcs_points.csv,Track 2 - Perambalur Real Soil,soil_properties_0_30cm_250m,False,track2_env_baseline_and_risk_modeling,DOWNLOADED LOCAL (168 rows)
-Data/satellite/Sentinel2_L2A,Track 2 - Perambalur Canopy Indices,NDVI_EVI_cloud_masked,False,optional_gee_export_notebook02,Requires ee.Authenticate()
-Data/Weather/ERA5_Land,Track 2 - Perambalur Reanalysis,hourly_reanalysis_0.1deg,False,optional_cds_export_notebook02,Requires ~/.cdsapirc
-Data/text/imd_gkms_perambalur_latest.txt,Track 2 - Pre-Observation Advisory,agromet_bulletin_text,False,track2_pre_observation_text,OK_PDF_DOWNLOADED
-Data/Metadata/locations.csv (legacy Drive),Quarantined - Wrong Region,west_godavari_ap_16.75_17.02N,False,QUARANTINED_DO_NOT_USE,Decision D001
+Data/Weather/Perambalur_NASA_POWER_daily.csv,Track 2 - Perambalur Real Weather,daily_agroclimatology (2021-2025; 7304 rows),False,track2_env_baseline_and_risk_modeling,DOWNLOADED LOCAL (7304 rows; 0 missing)
+Data/Weather/perambalur_era5_openmeteo_daily.csv,Track 2 - Perambalur Real Reanalysis,daily_era5_land_soil_moisture_dewpoint_et0 (2021-2025; 7304 rows),False,track2_real_multiapi_leaf_wetness_risk,DOWNLOADED LOCAL (7304 rows; 0 missing; Open-Meteo Archive API)
+Data/satellite/perambalur_nasa_power_soilwet_cloud.csv,Track 2 - Perambalur Satellite Wetness,daily_GWETTOP_GWETROOT_CLOUD_AMT_PAR (2021-2025; 7304 rows),False,track2_real_multiapi_leaf_wetness_risk,DOWNLOADED LOCAL (7304 rows; 0 missing; NASA POWER AG API)
+Data/satellite/perambalur_sentinel2_stac_scenes.csv,Track 2 - Perambalur Optical Catalog,sentinel2_l2a_scene_cloud_metadata (2021-2025; 1000 scenes),False,track2_optical_cloud_feasibility_audit,DOWNLOADED LOCAL (1000 scenes; 70.6% cloud >40%; Planetary Computer STAC)
+Data/satellite/perambalur_sentinel2_ndvi_evi_samples.csv,Track 2 - Perambalur Canopy Indices,sentinel2_l2a_10m_COG_NDVI_EVI (tile 44PKT; 64 patches / 16 dates),False,track2_clear_sky_canopy_monitoring,DOWNLOADED LOCAL (64 rows; 2022-2025; Planetary Computer SAS/COG)
+Data/Soil/perambalur_soilgrids_wcs_points.csv,Track 2 - Perambalur Real Soil,soil_properties_0_30cm_250m (168 rows; 21 GeoTIFFs),False,track2_env_baseline_and_risk_modeling,DOWNLOADED LOCAL (texture closure 99.93-100.05%; ISRIC WCS 2.0.1)
+Data/text/imd_gkms_perambalur_latest.txt,Track 2 - Pre-Observation Advisory,agromet_bulletin_text (No. 75/2026; 18.12.2026; Rice & Cattle),False,track2_pre_observation_text_crop_gated,DOWNLOADED LOCAL (live IMD GKMS PDF + extracted text)
+Data/text/india_maize_published_articles.csv,Track 2 - Scientific Literature KB,peer_reviewed_europe_pmc_abstracts (60 articles + 60 .txt files),False,nlp_semantic_retrieval_and_kb_only,DOWNLOADED LOCAL (12 per topic across 5 maize disease/pest topics; Europe PMC REST)
+Data/text/CIMMYT & Data/text/FAO (Drive),Track 2 - General Reference Only,global_annual_reports_non_perambalur,False,reference_reading_only_NOT_perambalur_advisory,Google Drive (verified non-Perambalur)
+Data/Metadata/locations.csv & Data/Weather/NASA_POWER (legacy Drive),Quarantined - Wrong Region,west_godavari_ap_16.75_17.02N_and_15_18N,False,QUARANTINED_DO_NOT_USE,Decision D001

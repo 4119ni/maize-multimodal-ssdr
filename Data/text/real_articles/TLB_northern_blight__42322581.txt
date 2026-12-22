@@ -1,0 +1,11 @@
+TITLE: Deciphering the Genetic Architecture of Multifoliar Disease Resistance in Maize.
+AUTHORS: Nian H, Liu S, Sun Z, Wen H, Yu N, Zhao Y, Meng Q, Xue J, Wang Z, Yang Q.
+JOURNAL: Plant disease (2026)
+DOI: 10.1094/pdis-04-26-0696-re
+PMCID: 
+TOPIC: TLB_northern_blight
+OPEN_ACCESS: N
+SOURCE: Europe PMC REST API (fetched 2026-12-22)
+
+ABSTRACT:
+Northern leaf blight (NLB), caused by Exserohilum turcicum , and southern leaf blight (SLB), caused by Cochliobolus heterostrophus , are devastating foliar diseases of maize. Although many quantitative trait loci (QTL) associated with NLB and SLB resistance have been identified, only a few have been validated and fine-mapped. Here, a recombinant inbred line (RIL) population consisting of 209 F 6:7 families was generated from a cross between the resistant line KB020 and the susceptible line PH4CV. Both the parental lines and all RILs were evaluated for NLB and SLB resistance in three environments and genotyped using the Maize6H-60K single nucleotide polymorphism array chip. Initial linkage mapping revealed 18 and 15 QTL for resistance to NLB and SLB, respectively. QTL for resistance to both NLB and SLB were colocalized in bins 2.06, 3.06, 4.05, 5.07, and 6.07. Two NLB QTL ( qNLB3-1 and qNLB10-1 ) and four SLB QTL ( qSLB3-2 , qSLB4-1 , qSLB3-5 , and qSLB8-1 ) were successfully validated in field trials using near-isogenic lines developed from heterogeneous inbred families. qNLB3-1 and qSLB4-1 were further delimited to intervals of approximately 5 and approximately 4.53 Mb, respectively. This study provides valuable insights into the genetic basis of NLB and SLB resistance and offers new resources for marker-assisted breeding for resistant maize varieties.

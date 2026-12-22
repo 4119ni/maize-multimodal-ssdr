@@ -1,7 +1,14 @@
 # Project Status Report
 
 Last updated: 2026-12-22
-Current Stage: Phases 1–8 End-to-End Local & Real-Data Track 2 Pipeline Complete (Ready for Real CD&S GPU Run & Perambalur Field Survey)
+Current Stage: Real-Data India Applications 1–3, Executed Notebook 05 & Interactive Decision Dashboard Complete (15/15 tests passing)
+
+## 0. Latest Real-Data Breakthrough (Apps 1–3, Zero Synthetic Data)
+- **Forensic EXIF GPS Proof:** Decoded Drive `CD&S/Dataset_Severity/one/IMG_4253.jpg` → **`40.472958°N, -86.993119°W` (July 15, 2020, Purdue ACRE, USA)** — conclusively separated from Perambalur, Tamil Nadu (`11.23°N, 78.88°E`).
+- **App 1 (`run_real_cds_experiment.py`):** 100 unique real `CD&S` DSLR photos, 5-fold `StratifiedGroupKFold`, real leaf-color B-splines + `ResNet-18`/`EfficientNet-B0`/`ViT-Tiny` + exact `PHO`. Fixed CLM cutpoint pinch (eliminated G1/G5 collapse). `SSDR_MM_LeafColor+ViT_PHO_TS`: `NLL=0.8964`, `RPS=0.3074`, `Brier=0.5370`, `ECE=0.0497`, `QWK=0.8772`, `PHO res=1.61e-05`.
+- **App 2 (`run_real_india_perambalur_app.py`):** Real 4-API Perambalur dataset (`N=7,220`, `31` features, `0` missing; NASA POWER + Open-Meteo ERA5-Land + SoilGrids 250 m WCS + NASA SoilWet/Cloud/PAR) + Sentinel-2 L2A (`1,000` scenes, `70.6%` >40% cloud; `64` clear `44PKT` NDVI/EVI patches). 2025 temporal test: `SSDR_MultiAPI_BetaBinomial` CRPS `1.1411` (`12.5–18.0%` better than trees); `SSDR_MultiAPI_GAM_CLM_5Seed_TS` beat all 5 ML/tree baselines on NLL/RPS/Brier/ECE (`0.0603`)/MAE.
+- **App 3 (`run_real_nlp_literature_app.py`):** `60` maize-disease-specific Europe PMC articles + live IMD GKMS No. `75/2026` encoded with `sentence-transformers/all-MiniLM-L6-v2` (`12/12` top-3 topic precision, Fall Armyworm cleanly isolated on PCA).
+- **Notebook 05 & Dashboard:** `Colab/05_Real_India_Maize_Application/05_real_india_maize_ssdr_application.ipynb` executed end-to-end (`8/8` code cells, `4` inline figures, validated); `Experiments/perambalur_maize_decision_dashboard.html` (`2.93 MB`) built.
 
 ## 1. Completed Tasks
 - Audited shared Google Drive workspace (`Nishan`) and verified edit/create permissions.

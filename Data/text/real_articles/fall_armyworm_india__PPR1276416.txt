@@ -1,0 +1,11 @@
+TITLE: Biological Control Strategies Against <em>Spodoptera frugiperda</em> in Maize Crops: A Global Perspective on Efficacy and Sustainability
+AUTHORS: Andrade-Yucailla V, Limonte AC, González Rivera V, Barros-Rodriguez M, Álvarez Hernández U.
+JOURNAL:  (2026)
+DOI: 10.20944/preprints202607.0713.v1
+PMCID: 
+TOPIC: fall_armyworm_india
+OPEN_ACCESS: N
+SOURCE: Europe PMC REST API (fetched 2026-12-22)
+
+ABSTRACT:
+The rapid global spread of the fall armyworm, Spodoptera frugiperda, has severely threat-ened maize production, accelerating a critical shift in Integrated Pest Management (IPM) toward augmentative and conservation-based biological control using egg parasitoids. A retrospective bibliometric analysis mapped 87 Scopus-indexed documents (2015–2025) processed via the Bibliometrix package in RStudio following PRISMA protocol. Bradford's Law confirmed a specialized publishing core of five journals accounting for 35.63% of global output (χ² = 0.4828; p = 0.785). Lotka's Law revealed a significant asymmetric dis-tribution of author productivity (χ² = 72.86; p &lt; 0.001), reflecting a discipline driven by a small expert core. Geopolitically, collaboration networks contrasted the research autono-my of emerging Asian powers (China, India) against the multilateral cooperation de-pendency of African nations. Keyword co-occurrence analysis confirmed significant lexi-cal polarization toward the pest–natural enemy pairing (χ² = 12.051; p = 0.0072), with Telenomus remus (22 occurrences) and "egg parasitoid" (21 occurrences) dominating the emerging thematic cluster. The global research frontier has shifted from descriptive ento-mology toward applied precision biological control, emphasizing combined parasitoid releases, climate synchronization, semiochemical manipulation, and selective biopesti-cide compatibility for the sustainable protection of maize crops.

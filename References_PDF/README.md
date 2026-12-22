@@ -2,7 +2,7 @@
 
 This folder indexes all 22 verified peer-reviewed references cited in `Overleaf/references.bib` and `Overleaf/sections/02_literature_review.tex`.
 
-Open-access PDFs downloaded and verified locally (`%PDF-` header and size `> 10 KB`) are tracked directly in this folder (11 PDFs, `24.27 MB` exact). Upstream URLs returning `HTTP 404` or non-PDF HTML responses are skipped and noted below; publisher-gated articles require institutional library access or manual browser download.
+Open-access PDFs downloaded and verified locally (`%PDF-` header, size `> 10 KB`, and page-1 title checked via `pypdf`) are tracked directly in this folder (11 PDFs, `28.19 MB` exact). Upstream URLs returning `HTTP 404` or non-PDF HTML responses are skipped and noted below; publisher-gated articles require institutional library access or manual browser download.
 
 ## Downloaded & Verified PDFs (11 Papers)
 
@@ -11,12 +11,12 @@ Open-access PDFs downloaded and verified locally (`%PDF-` header and size `> 10 
 | `rugamer2024ssdr` | `rugamer2024ssdr.pdf` | 5,282,395 | `%PDF-1.5` | https://arxiv.org/pdf/2002.05777.pdf |
 | `singh2020plantdoc` | `singh2020plantdoc.pdf` | 4,267,333 | `%PDF-1.5` | https://arxiv.org/pdf/1911.10317.pdf |
 | `wiesnerhanks2019aerial` | `wiesnerhanks2019aerial.pdf` | 4,254,693 | `%PDF-1.4` | https://www.frontiersin.org/articles/10.3389/fpls.2019.01550/pdf |
+| `umlauf2018bayesian` | `umlauf2018bayesian.pdf` | 3,431,025 | `%PDF-1.5` | https://www2.uibk.ac.at/downloads/c4041030/wpaper/2017-13.pdf |
+| `rugamer2024functional` | `rugamer2024functional.pdf` | 2,947,471 | `%PDF-1.5` | https://arxiv.org/pdf/2410.05430.pdf |
 | `rugamer2023pho` | `rugamer2023pho.pdf` | 2,310,429 | `%PDF-1.5` | https://proceedings.mlr.press/v202/rugamer23a/rugamer23a.pdf |
 | `hughes2015plantvillage` | `hughes2015plantvillage.pdf` | 2,183,028 | `%PDF-1.3` | https://arxiv.org/pdf/1511.08060.pdf |
-| `rugamer2024functional` | `rugamer2024functional.pdf` | 1,808,692 | `%PDF-1.5` | https://arxiv.org/pdf/2205.01696.pdf |
 | `lakshminarayanan2017ensembles` | `lakshminarayanan2017ensembles.pdf` | 1,487,133 | `%PDF-1.5` | https://arxiv.org/pdf/1612.01474.pdf |
 | `xu2023multimodal` | `xu2023multimodal.pdf` | 946,657 | `%PDF-1.5` | https://arxiv.org/pdf/2206.06488.pdf |
-| `umlauf2018bayesian` | `umlauf2018bayesian.pdf` | 650,201 | `%PDF-1.5` | https://arxiv.org/pdf/1703.05954.pdf |
 | `ahmad2021cds` | `ahmad2021cds.pdf` | 563,398 | `%PDF-1.5` | https://arxiv.org/pdf/2110.12084.pdf |
 | `kopper2021pem` | `kopper2021pem.pdf` | 519,859 | `%PDF-1.5` | https://proceedings.mlr.press/v146/kopper21a/kopper21a.pdf |
 

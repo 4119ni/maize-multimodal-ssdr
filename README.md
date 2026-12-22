@@ -132,6 +132,16 @@ graph TD
 
 ---
 
+## 100% Real-Data India Applications (Executed Notebook 05 + Interactive Dashboard)
+
+- **Portable Interactive Decision Dashboard:** [Experiments/perambalur_maize_decision_dashboard.html](Experiments/perambalur_maize_decision_dashboard.html) (single self-contained HTML — 2025 block/season SVG forecast chart, searchable 60-article literature hub, live IMD GKMS bulletin, App 1 uncertainty triage, and embedded figures).
+- **Executed Notebook 05:** [Colab/05_Real_India_Maize_Application/05_real_india_maize_ssdr_application.ipynb](Colab/05_Real_India_Maize_Application/05_real_india_maize_ssdr_application.ipynb) (`8/8` code cells executed, `4` inline PNG figures, richly commented India-specific walkthrough).
+- **App 1 (Real `CD&S` Field Photos, EXIF GPS `40.472958°N, -86.993119°W` Purdue USA, 5-fold Group CV, `n=100`):** `SSDR_MM_LeafColor+ViT_PHO_TS` achieved `NLL=0.8964`, `RPS=0.3074`, `Brier=0.5370`, `ECE=0.0497`, `QWK=0.8772` (`PHO residual=1.61e-05`, all 5 grades recovered cleanly).
+- **App 2 (Real 4-API Perambalur, Tamil Nadu, `N=7,220`, 2025 test `n=1,436`):** `SSDR_MultiAPI_BetaBinomial` cut CRPS by `12.5–18.0%` (`1.1411` vs. `CatBoost 1.3058`, `RF 1.3337`, `XGB 1.3359`, `LGBM 1.3925`); `SSDR_MultiAPI_GAM_CLM_5Seed_TS` beat all 5 ML/tree baselines on NLL/RPS/Brier/ECE (`0.0603`)/MAE. Sentinel-2 L2A audit (`1,000` scenes, Jun–Dec): `70.6%` >40% cloud + `64` clear `44PKT` 10 m NDVI/EVI patches.
+- **App 3 (Real Europe PMC + Live IMD GKMS NLP, `all-MiniLM-L6-v2`):** `60` maize-disease-specific peer-reviewed articles + Bulletin No. `75/2026` (`12/12` top-3 semantic retrieval topic precision; Fall Armyworm cleanly isolated on PCA).
+
+---
+
 ## Visual Architecture and Verified Results
 
 ### 1. Multimodal SSDR Architecture (Airbnb-to-Maize Translation)

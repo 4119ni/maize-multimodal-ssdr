@@ -54,7 +54,7 @@ Scope: Maize (*Zea mays* L.) disease severity prediction using Multimodal Semi-S
    - **Core idea:** Extends semi-structured neural predictors to conditional transformation models (including ordinal cumulative link regression via monotonic basis transformations).
    - **Relevance:** Confirms proportional-odds cumulative link parameterization (`softplus`-enforced monotonic cutpoints) is well-suited to ordered disease severity grades `1–5`.
 
-5. **Rügamer, D., Liew, B. X. W., Altai, Z., & Stöcker, A. (2024). *A Functional Extension of Semi-Structured Networks.* NeurIPS 2024 (`arXiv:2410.05430`).** (`References_PDF/rugamer2024functional.pdf` — note: check downloaded arXiv version `2205.01696` vs `2410.05430` before final citation check)
+5. **Rügamer, D., Liew, B. X. W., Altai, Z., & Stöcker, A. (2024). *A Functional Extension of Semi-Structured Networks.* NeurIPS 2024 (`arXiv:2410.05430`).** (`References_PDF/rugamer2024functional.pdf` — verified 19-page `arXiv:2410.05430` PDF)
    - **Relevance:** Informs future work modeling continuous daily weather trajectories as functional covariates (scalar-on-function / distribution-on-function SSDR) instead of fixed 7/14/30-day rolling summaries.
 
 6. **Kopper, P. et al. (2021). *Semi-Structured Deep Piecewise Exponential Models.* `arXiv:2011.05824`.** (`References_PDF/kopper2021pem.pdf`)

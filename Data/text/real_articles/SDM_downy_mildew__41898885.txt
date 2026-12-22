@@ -1,0 +1,11 @@
+TITLE: Screening Methods for Downy Mildew Resistance in Maize: A Systematic Review.
+AUTHORS: Kipkoech MC, Ndeve A, Bila J, Fato P, Nanyangwe S, Oladiran KP, Lhamine CF.
+JOURNAL: Genes (2026)
+DOI: 10.3390/genes17030350
+PMCID: PMC13026945
+TOPIC: SDM_downy_mildew
+OPEN_ACCESS: Y
+SOURCE: Europe PMC REST API (fetched 2026-12-22)
+
+ABSTRACT:
+Background/Objectives: Downy mildew, caused by Peronosclerospora and Sclerophthora species, is a major constraint to maize production in tropical and subtropical regions, with yield losses of 30-100%. This systematic review synthesised evidence on methods used to screen maize for downy mildew resistance and assessed their effectiveness, reliability, and associated markers. Methods: PubMed, Google Scholar, ScienceDirect, and CAB Abstracts were searched (last searched 22 October 2025) for English-language studies (1990-2025) evaluating phenotypic or molecular screening methods. Risk of bias was assessed using the RoB 2 framework. Narrative synthesis was conducted following a protocol registered on the Open Science Framework. Results: Twelve studies met the inclusion criteria, predominantly from India and Cambodia. Spreader row systems (seven studies) and conidial spray inoculation (six studies) were the most common field methods, while the glasshouse sandwich technique generated the highest disease pressure. Cross-method correlations were strong (r = 0.92-0.99), and heritability estimates ranged from 0.50 to 0.97. QTL mapping identified resistance loci on chromosomes 2, 3, and 6, with chromosome 6 stable across multiple pathogen species. Evidence certainty was moderate for method effectiveness and low for molecular markers. Conclusions: Established phenotypic screening methods reliably discriminate resistant germplasm; however, standardised protocols, broader geographic validation, and independent molecular marker confirmation are needed.

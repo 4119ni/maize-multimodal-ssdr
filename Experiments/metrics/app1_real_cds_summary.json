@@ -1,0 +1,199 @@
+{
+  "provenance": "REAL_CDS_PURDUE_FIELD_PHOTOS (EXIF GPS: 40.472958 N, -86.993119 W; July 2020; ZERO synthetic data; ZERO Perambalur join)",
+  "cv_scheme": "5-Fold StratifiedGroupKFold (dHash64 Hamming<=4 clusters kept together)",
+  "debugging_fix_note": "Initial single-split 64-unit MLP pinched CLM cutpoints (predicted only G1/G5). Fixed via symmetric cutpoint init [-1.8,-0.6,0.6,1.8], PCA+L2 linear proportional-odds probe, real leaf-color B-splines + PHO, and 5-fold Group CV.",
+  "n_raw": 100,
+  "n_sha256_unique": 100,
+  "n_dhash_groups": 100,
+  "n_eval_oof": 100,
+  "exif_gps_present": 100,
+  "exif_gps_verified_sample": "IMG_4253.jpg -> 40.472958, -86.993119 (Purdue ACRE, Indiana, USA)",
+  "multiarch_temperature": 0.9111,
+  "temperatures": {
+    "ResNet18": 0.6119,
+    "EfficientNetB0": 0.6355,
+    "ViT_Tiny": 0.6117,
+    "Fused_R18+Eff+ViT": 0.6807,
+    "MM_LeafColor+ViT_PHO": 0.9111
+  },
+  "max_pho_residual": 1.6079364286269993e-05,
+  "max_pho_invariance_err": 1.9073486328125e-06,
+  "variance_attribution_pct": {
+    "leaf_color_bsplines": 92.61,
+    "vit_tiny_orthogonal_residual": 7.39
+  },
+  "mean_aleatoric_var": 0.9529,
+  "mean_epistemic_var": 0.1203,
+  "multiarch_metrics": {
+    "nll": 0.8964,
+    "rps": 0.3074,
+    "brier": 0.537,
+    "ece": 0.0497,
+    "qwk": 0.8772,
+    "acc": 0.57,
+    "mae": 0.45
+  },
+  "all_models": [
+    {
+      "model": "LogisticRegression (R18+Color)",
+      "nll": 1.4443,
+      "rps": 0.4788,
+      "brier": 0.7418,
+      "ece": 0.242,
+      "qwk": 0.681,
+      "acc": 0.46,
+      "mae": 0.71
+    },
+    {
+      "model": "RandomForest (R18+Color)",
+      "nll": 1.1447,
+      "rps": 0.4199,
+      "brier": 0.6151,
+      "ece": 0.1267,
+      "qwk": 0.7558,
+      "acc": 0.42,
+      "mae": 0.69
+    },
+    {
+      "model": "XGBoost (R18+Color)",
+      "nll": 1.3712,
+      "rps": 0.4482,
+      "brier": 0.7429,
+      "ece": 0.2233,
+      "qwk": 0.7723,
+      "acc": 0.46,
+      "mae": 0.66
+    },
+    {
+      "model": "LightGBM (R18+Color)",
+      "nll": 1.7475,
+      "rps": 0.5026,
+      "brier": 0.8103,
+      "ece": 0.3304,
+      "qwk": 0.7224,
+      "acc": 0.43,
+      "mae": 0.71
+    },
+    {
+      "model": "CatBoost (R18+Color)",
+      "nll": 1.1596,
+      "rps": 0.4091,
+      "brier": 0.6215,
+      "ece": 0.068,
+      "qwk": 0.8088,
+      "acc": 0.45,
+      "mae": 0.62
+    },
+    {
+      "model": "SSDR_StructColor_GAM_CLM",
+      "nll": 1.1172,
+      "rps": 0.4257,
+      "brier": 0.6134,
+      "ece": 0.0726,
+      "qwk": 0.7806,
+      "acc": 0.52,
+      "mae": 0.6
+    },
+    {
+      "model": "SSDR_CLM_ResNet18_5Seed_Raw",
+      "nll": 1.2116,
+      "rps": 0.4685,
+      "brier": 0.6355,
+      "ece": 0.2063,
+      "qwk": 0.788,
+      "acc": 0.57,
+      "mae": 0.54
+    },
+    {
+      "model": "SSDR_CLM_ResNet18_5Seed_TS",
+      "nll": 1.1354,
+      "rps": 0.4186,
+      "brier": 0.6019,
+      "ece": 0.1601,
+      "qwk": 0.7875,
+      "acc": 0.54,
+      "mae": 0.61
+    },
+    {
+      "model": "SSDR_CLM_EfficientNetB0_5Seed_Raw",
+      "nll": 1.1897,
+      "rps": 0.4469,
+      "brier": 0.6409,
+      "ece": 0.1492,
+      "qwk": 0.7936,
+      "acc": 0.5,
+      "mae": 0.59
+    },
+    {
+      "model": "SSDR_CLM_EfficientNetB0_5Seed_TS",
+      "nll": 1.1165,
+      "rps": 0.3922,
+      "brier": 0.6197,
+      "ece": 0.1346,
+      "qwk": 0.843,
+      "acc": 0.51,
+      "mae": 0.57
+    },
+    {
+      "model": "SSDR_CLM_ViT_Tiny_5Seed_Raw",
+      "nll": 1.0998,
+      "rps": 0.385,
+      "brier": 0.5996,
+      "ece": 0.2313,
+      "qwk": 0.8757,
+      "acc": 0.6,
+      "mae": 0.42
+    },
+    {
+      "model": "SSDR_CLM_ViT_Tiny_5Seed_TS",
+      "nll": 1.0006,
+      "rps": 0.3139,
+      "brier": 0.5639,
+      "ece": 0.1975,
+      "qwk": 0.897,
+      "acc": 0.64,
+      "mae": 0.4
+    },
+    {
+      "model": "SSDR_CLM_Fused_R18+Eff+ViT_5Seed_Raw",
+      "nll": 1.036,
+      "rps": 0.357,
+      "brier": 0.5692,
+      "ece": 0.2635,
+      "qwk": 0.8907,
+      "acc": 0.68,
+      "mae": 0.35
+    },
+    {
+      "model": "SSDR_CLM_Fused_R18+Eff+ViT_5Seed_TS",
+      "nll": 0.9582,
+      "rps": 0.3103,
+      "brier": 0.5427,
+      "ece": 0.1153,
+      "qwk": 0.8692,
+      "acc": 0.59,
+      "mae": 0.47
+    },
+    {
+      "model": "SSDR_MM_LeafColor+ViT_PHO_Raw",
+      "nll": 0.9048,
+      "rps": 0.3126,
+      "brier": 0.5386,
+      "ece": 0.0913,
+      "qwk": 0.8753,
+      "acc": 0.56,
+      "mae": 0.45
+    },
+    {
+      "model": "SSDR_MM_LeafColor+ViT_PHO_TS",
+      "nll": 0.8964,
+      "rps": 0.3074,
+      "brier": 0.537,
+      "ece": 0.0497,
+      "qwk": 0.8772,
+      "acc": 0.57,
+      "mae": 0.45
+    }
+  ],
+  "elapsed_sec": 39.8
+}

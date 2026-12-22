@@ -1,0 +1,11 @@
+TITLE: Molecular identification and virulence assessment of Metarhizium rileyi isolates against fall armyworm (Spodoptera frugiperda).
+AUTHORS: Gundreddy RR, Reddy BS, Jayanth BV, Shashikala M, Saw G, Udaykumar E, Kamil D, Alzahrani FA, Udavant RN, Ashraf S, Paul B.
+JOURNAL: Archives of microbiology (2025)
+DOI: 10.1007/s00203-025-04506-w
+PMCID: 
+TOPIC: fall_armyworm_india
+OPEN_ACCESS: N
+SOURCE: Europe PMC REST API (fetched 2026-12-22)
+
+ABSTRACT:
+Entomopathogenic fungi have proven to be successful biocontrol agents in reducing pest populations as a substitute for chemical pesticides. In this study, an entomopathogenic fungus was isolated from the cadavers of lepidopteran caterpillars Spodoptera frugiperda (J.E. Smith), Helicoverpa armigera (Hübner), Spodoptera litura (Fabricius), and Aproaerema modicella (Deventer) collected from the scarce rainfall zone of Andhra Pradesh. The fungus was characterized as Metarhizium rileyi (Farlow) Kepler S.A. Rehner & Humber through molecular and morphological techniques, and its pathogenicity was evaluated against S. frugiperda. According to ITS-rDNA analysis, eleven isolates are described under the category of M. rileyi in this research work. The effect of eleven M. rileyi isolates against Fall armyworm was assessed at several concentrations of (from 1 × 10 5 to 1 × 10 12 conidia/ml) based on the log-dose/probit-mortality model. Among the isolates tested, IARI-MR1 and RR demonstrated the highest levels of virulence, recording the lowest LC₅₀ values of 1.0 × 10⁶ and 5.5 × 10⁶ conidia/mL, respectively. In contrast, isolates IARI-MR3 and IARI-MR10 showed comparatively reduced pathogenicity, with higher LC₅₀ values of 3.8 × 10¹⁰ and 5.78 × 10⁹ conidia/mL, respectively. These findings highlight the variability in virulence among indigenous isolates and underscore the potential of IARI-MR1 and RR as promising biocontrol agents against fall armyworm in maize. Further field evaluation is recommended to validate their efficacy and to explore their practical application in integrated pest management programs.

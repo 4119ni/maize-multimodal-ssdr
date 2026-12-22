@@ -1,0 +1,11 @@
+TITLE: Evaluation of Maize Genotypes for Northern Leaf Blight Resistance and Yield in Ethiopian Hotspots.
+AUTHORS: Haile M, Bekeko Z, Deressa T, Getachew G, Alemu G.
+JOURNAL: Plant-environment interactions (Hoboken, N.J.) (2026)
+DOI: 10.1002/pei3.70219
+PMCID: 
+TOPIC: TLB_northern_blight
+OPEN_ACCESS: N
+SOURCE: Europe PMC REST API (fetched 2026-12-22)
+
+ABSTRACT:
+Northern leaf blight (NLB), caused by Exserohilum turcicum , is a major constraint to maize production in Ethiopia's mid-altitude and transitional-highland agro-ecologies. This study evaluated 30 maize genotypes (24 commercial hybrids released 1988-2020 and six female parent lines) at two NLB hotspot locations (Arsi Negele, 1960 m a.s.l.; Wondo Genet, 1720 m a.s.l.) during the 2022 and 2023 main cropping seasons. Artificial inoculation using ground-infected leaf tissue combined with BH543 spreader rows ensured uniform disease pressure. A randomized complete block design with three replications was used at each location. Disease parameters (NLB severity, AUDPC, apparent infection rate, lesion size) and grain yield were assessed. Combined analysis of variance revealed significant genotype × year × location interactions ( p -1 , with BH549 achieving the highest yield (6.80 t ha -1 ). Female-parent relative heterosis analysis revealed contrasting male parent effects: BH661 maintained resistance near the female-parent level (+6.7% heterosis for NLB6, indicating a marginal increase in susceptibility), while BH546 exhibited substantially increased susceptibility (+53.4%). NLB6 correlated negatively with yield ( r = -0.40, p r = 0.78) and infection rate ( r = 0.90). F-BH661 was identified as the most resistant genotype, contributing differentially to BH661 and BH546 resistance. These findings provide critical insights for breeding durable NLB resistance and developing location-specific variety recommendations for Ethiopian maize production systems.

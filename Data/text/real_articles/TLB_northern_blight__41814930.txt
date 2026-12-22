@@ -1,0 +1,11 @@
+TITLE: Developing a Profitable and Sustainable Fungicide Program to Control Northern and Southern Corn Leaf Blights on Sweet Corn in Florida.
+AUTHORS: Moura VAS, Ferreira LC, Riley SS, Dufault N, Resende MFR, Xavier KV.
+JOURNAL: Plant disease (2026)
+DOI: 10.1094/pdis-10-25-2111-re
+PMCID: 
+TOPIC: TLB_northern_blight
+OPEN_ACCESS: N
+SOURCE: Europe PMC REST API (fetched 2026-12-22)
+
+ABSTRACT:
+Northern ( Exserohilum turcicum ) and southern ( Bipolaris maydis ) corn leaf blights threaten fresh-market sweet corn in Florida, yet region-specific data on the efficacy and economics of fungicide programs are scarce. Four replicated field trials were conducted in Belle Glade, FL (spring 2023, spring 2024, fall 2024, and spring 2025), comparing eight treatments with foliar programs that contrasted early pretassel (V3/V7 growth stages; mancozeb mixed with site-specific fungicide premixes) with systemic-only programs beginning at tasseling/silking (VT/R1). Yield was collected in 2023 and 2025. Under high disease pressure (disease severity > 80%), early fungicide programs reduced relative area under disease progress curve (rAUDPC) more than VT and R1 programs. Results were consistent across independent epidemics: in southern corn leaf blight epidemics, programs initiated at V3 and V7 limited mean rAUDPC to 19 versus 47% in nontreated; in a northern corn leaf blight epidemic, V3/V7 programs averaged 6 versus 36% in nontreated. Yield responses paralleled disease control. The best programs protected yield by 2.44 t ha -1 in 2023 (two-pass V7 and R1) and by 1.93 t ha -1 in 2025 (grower standard four pass). Treated plots showed greater kernel filling, which mediated most of yield response. Economic results were favorable, with typical program costs covered by ≤0.4 t ha -1 of protected yield, and top programs demonstrated return on investment of 62 to 762%. In subtropical sweet corn, starting protection by V7 and maintaining coverage through VT/R1 maximizes blight suppression, safeguards kernel fill, and improves profitability. Streamlined two-pass programs can match three- or four-pass schedules while reducing inputs and stewardship risks.

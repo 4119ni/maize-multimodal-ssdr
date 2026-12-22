@@ -1,0 +1,11 @@
+TITLE: Resistance risk and molecular mechanism of Exserohilum turcicum to metconazole.
+AUTHORS: Wang C, Zhang L, Zhang M, Zhang S, Yang L, Liu C, Li G, Huang R, Hou Y.
+JOURNAL: Pesticide biochemistry and physiology (2027)
+DOI: 10.1016/j.pestbp.2026.107403
+PMCID: 
+TOPIC: TLB_northern_blight
+OPEN_ACCESS: N
+SOURCE: Europe PMC REST API (fetched 2026-12-22)
+
+ABSTRACT:
+Northern corn leaf blight (NCLB), caused by Exserohilum turcicum, is a major foliar disease affecting maize production worldwide. Metconazole, a demethylation inhibitor (DMI) fungicide, has shown excellent activity against various fungal pathogens; however, its efficacy and resistance risk against E. turcicum remain unclear. In this study, the sensitivity of 103 E. turcicum isolates collected from major maize-growing regions in China to metconazole was evaluated. The EC₅₀ values showed a continuous unimodal distribution, ranging from 0.0045 to 0.0946 μg/mL, with a mean value of 0.0266 ± 0.0189 μg/mL, and no resistant isolates were detected. Eight stable metconazole resistant mutants were generated through fungicide adaptation and UV mutagenesis, with a resistance mutation frequency of 7.3 × 10 -4 . These mutants exhibited significant fitness costs, including reduced growth, biomass, sporulation, germination, and virulence. Cross-resistance analysis revealed strong cross-resistance between metconazole and tebuconazole but no cross-resistance with fungicides possessing different modes of action. Sequence analysis showed no mutations in the coding or promoter regions of EtCyp51; however, EtCyp51 expression was significantly elevated in resistant mutants and further induced by metconazole treatment. These results indicate a low risk of metconazole resistance development in E. turcicum and suggest that EtCyp51 overexpression contributes to metconazole resistance, providing valuable information for the rational application and resistance management of metconazole in NCLB control.

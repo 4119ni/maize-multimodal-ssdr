@@ -1,0 +1,132 @@
+{
+  "provenance": "REAL_INDIA_PERAMBALUR_4API (NASA POWER + Open-Meteo ERA5-Land + SoilGrids 250m WCS + NASA POWER SoilWet/Cloud/PAR; ZERO synthetic data)",
+  "n_total": 7220,
+  "n_features": 31,
+  "n_train_2021_2023": 4320,
+  "n_val_2024": 1464,
+  "n_test_2025": 1436,
+  "sentinel2_summary": {
+    "n_scenes_2021_2025": 1000,
+    "pct_cloudy_gt40": 70.6,
+    "n_ndvi_evi_patches": 64,
+    "ndvi_mean": 0.283,
+    "evi_mean": 0.324
+  },
+  "ordinal_metrics": [
+    {
+      "model": "LogisticRegression",
+      "nll": 1.5843,
+      "rps": 0.6101,
+      "brier": 0.7803,
+      "ece": 0.1401,
+      "qwk": 0.4037,
+      "acc": 0.3572,
+      "mae": 0.9109
+    },
+    {
+      "model": "RandomForest",
+      "nll": 1.5674,
+      "rps": 0.6263,
+      "brier": 0.7971,
+      "ece": 0.161,
+      "qwk": 0.3392,
+      "acc": 0.2967,
+      "mae": 1.0118
+    },
+    {
+      "model": "XGBoost",
+      "nll": 1.8814,
+      "rps": 0.7166,
+      "brier": 0.9089,
+      "ece": 0.2993,
+      "qwk": 0.3521,
+      "acc": 0.3127,
+      "mae": 0.9868
+    },
+    {
+      "model": "LightGBM",
+      "nll": 2.2083,
+      "rps": 0.7492,
+      "brier": 0.975,
+      "ece": 0.3899,
+      "qwk": 0.337,
+      "acc": 0.2911,
+      "mae": 0.9972
+    },
+    {
+      "model": "CatBoost",
+      "nll": 1.6469,
+      "rps": 0.6541,
+      "brier": 0.8221,
+      "ece": 0.1944,
+      "qwk": 0.3335,
+      "acc": 0.3134,
+      "mae": 0.9854
+    },
+    {
+      "model": "SSDR_MultiAPI_GAM_CLM_1Seed_Raw",
+      "nll": 1.4632,
+      "rps": 0.5904,
+      "brier": 0.7565,
+      "ece": 0.0776,
+      "qwk": 0.3864,
+      "acc": 0.3405,
+      "mae": 0.9136
+    },
+    {
+      "model": "SSDR_MultiAPI_GAM_CLM_5Seed_TS",
+      "nll": 1.4273,
+      "rps": 0.5672,
+      "brier": 0.7409,
+      "ece": 0.0603,
+      "qwk": 0.3815,
+      "acc": 0.3454,
+      "mae": 0.8586
+    }
+  ],
+  "count_metrics": [
+    {
+      "model": "RandomForest",
+      "mae": 1.7976,
+      "rmse": 2.2227,
+      "crps_bb": 1.3337,
+      "nll": null
+    },
+    {
+      "model": "XGBoost",
+      "mae": 1.8238,
+      "rmse": 2.2461,
+      "crps_bb": 1.3359,
+      "nll": null
+    },
+    {
+      "model": "LightGBM",
+      "mae": 1.8831,
+      "rmse": 2.3026,
+      "crps_bb": 1.3925,
+      "nll": null
+    },
+    {
+      "model": "CatBoost",
+      "mae": 1.8056,
+      "rmse": 2.2017,
+      "crps_bb": 1.3058,
+      "nll": null
+    },
+    {
+      "model": "SSDR_MultiAPI_BetaBinomial_1Seed",
+      "mae": 1.6484,
+      "rmse": 1.9888,
+      "crps_bb": 1.1411,
+      "nll": 2.0176
+    },
+    {
+      "model": "SSDR_MultiAPI_BetaBinomial_5Seed",
+      "mae": 1.6515,
+      "rmse": 1.9926,
+      "crps_bb": 1.1423,
+      "nll": 2.0168
+    }
+  ],
+  "elapsed_sec": 17.8
+}

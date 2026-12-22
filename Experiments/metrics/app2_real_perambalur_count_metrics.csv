@@ -1,0 +1,7 @@
+model,mae,rmse,crps_bb,nll
+RandomForest,1.7976,2.2227,1.3337,
+XGBoost,1.8238,2.2461,1.3359,
+LightGBM,1.8831,2.3026,1.3925,
+CatBoost,1.8056,2.2017,1.3058,
+SSDR_MultiAPI_BetaBinomial_1Seed,1.6484,1.9888,1.1411,2.0176
+SSDR_MultiAPI_BetaBinomial_5Seed,1.6515,1.9926,1.1423,2.0168
