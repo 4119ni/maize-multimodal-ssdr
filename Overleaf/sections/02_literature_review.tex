@@ -9,7 +9,7 @@ Early plant disease pipelines paired hand-crafted color and texture descriptors 
 Disease management also requires severity rather than class labels alone. Two public US maize datasets provide field severity or lesion-level ground truth:
 \begin{itemize}
     \item \textbf{Cornell NLB~\cite{dechant2017nlb,wiesnerhanks2018nlb}:} 18{,}222 field images with 105{,}705 lesion annotations for \textit{Exserohilum turcicum}, extended to aerial imagery~\cite{wiesnerhanks2019aerial}. It lacks paired meteorology or agronomic text.
-    \item \textbf{CD\&S~\cite{ahmad2021cds}:} Handheld Purdue ACRE field imagery (2{,}112 original frames across NLB, GLS, and NLS). The dedicated \texttt{Dataset\_Severity} subset on OSF contains 1{,}077 Northern Leaf Spot (NLS) photographs rated 1--5 (515 images in an earlier subset reported in the paper; 1{,}074 unique after SHA-256 deduplication). All frames share one plot and two dates in July 2020.
+    \item \textbf{CD\&S~\cite{ahmad2021cds}:} Handheld Purdue ACRE field imagery (West Lafayette, IN, USA; 2{,}112 original frames across NLB, GLS, and NLS). The dedicated \texttt{Dataset\_Severity} subset on OSF contains 1{,}077 Northern Leaf Spot (NLS) photographs rated 1--5 (515 images in an earlier subset reported in the paper; 1{,}074 unique SHA-256 files and 1{,}073 dHash64 groups). All frames share one plot and two dates only (\texttt{2020-07-15} and \texttt{2020-07-19}).
 \end{itemize}
 Vision-only models on these benchmarks do not separate leaf appearance from ambient humidity, temperature, or soil effects.
 
@@ -23,14 +23,14 @@ In the Munich Airbnb price benchmark~\cite{Ruegamer2024,rugamer2023deepregressio
 \subsection{Adapting SSDR to Maize Severity}
 Moving from rental prices to foliar severity adds four practical constraints:
 \begin{enumerate}
-    \item \textbf{Bounded Ordinal and Count Targets:} Log-normal or gamma likelihoods do not match 1--5 ratings, counts in $\{0,\dots,m\}$, or leaf-area proportions in $[0,1]$. We use Cumulative Link~\cite{mccullagh1980ordinal}, Beta-Binomial, and Zero-One-Inflated Beta (ZOIB) heads.
+    \item \textbf{Support-Matched Likelihoods:} Log-normal or gamma likelihoods do not match 1--5 ratings, counts in $\{0,\dots,m\}$, or leaf-area proportions in $[0,1]$. We use Cumulative Link~\cite{mccullagh1980ordinal}, Beta-Binomial, and Zero-One-Inflated Beta (ZOIB) heads.
     \item \textbf{Small-Batch Orthogonalization:} Agricultural cohorts are much smaller than web-scale real-estate datasets. Online SVD/QR breaks when mini-batch size $b \le p$; full-training PHO~\cite{rugamer2023pho} and frozen BatchNorm adapters avoid rank collapse and running-stat drift.
-    \item \textbf{Spatial and Seasonal Structure:} Risk shifts smoothly over coordinates and monsoon cycles, modeled with thin-plate splines over $(\text{lat},\text{lon})$ and cyclic B-splines over day-of-year.
-    \item \textbf{Uncertainty and Scoring:} Spray decisions require separating aleatoric outcome variance from epistemic ensemble disagreement~\cite{lakshminarayanan2017ensembles} under proper scoring rules~\cite{gneiting2007proper}.
+    \item \textbf{Spatial and Seasonal Smoothness:} Risk shifts smoothly over coordinates and monsoon cycles, modeled with thin-plate splines over $(\text{lat},\text{lon})$ and cyclic B-splines over day-of-year.
+    \item \textbf{Uncertainty and Proper Scoring:} Spray decisions require separating aleatoric outcome variance from epistemic ensemble disagreement~\cite{lakshminarayanan2017ensembles} evaluated under proper scoring rules (NLL, RPS, Brier, CRPS, ECE, and QWK)~\cite{gneiting2007proper}.
 \end{enumerate}
 
-\subsection{Public Data Alignment Gap}
-Although multimodal Transformer fusion has matured~\cite{xu2023multimodal}, public maize repositories rarely align leaf imagery, severity ratings, GPS/UTC metadata, meteorology, and advisories on the same plots. Joining datasets across continents invalidates environmental attribution. We keep Track~1 (public US severity datasets and synthetic orthogonalization stress tests) strictly decoupled from Track~2 (Perambalur district, Tamil Nadu: $10.90^\circ\text{--}11.50^\circ\text{N}$, $78.67^\circ\text{--}79.50^\circ\text{E}$; Perambalur, Veppanthattai, and Alathur blocks~\cite{tnau2018perambalur}).
+\subsection{Multimodal Alignment and Regional Data Gap}
+Although multimodal Transformer fusion has matured~\cite{xu2023multimodal}, public maize repositories rarely align leaf imagery, severity ratings, GPS/UTC metadata, meteorology, and advisories on the same plots. Joining datasets across continents invalidates environmental attribution. We keep Track~1 (public US severity datasets and synthetic orthogonalization stress tests) strictly decoupled from Track~2 (Perambalur district, Tamil Nadu: $10.90^\circ\text{--}11.50^\circ\text{N}$, $78.67^\circ\text{--}79.50^\circ\text{E}$; focus blocks: Perambalur, Veppanthattai, and Alathur~\cite{tnau2018perambalur}).
 
 \subsection{Comparison Matrix}
 Table~\ref{tab:lit_gap_matrix} summarizes how prior work maps to the requirements above.
@@ -52,3 +52,5 @@ SSDR / PHO~\cite{Ruegamer2024,rugamer2023deepregression,rugamer2023pho} & Contin
 \bottomrule
 \end{tabular}
 \end{table*}
+
+These four gaps directly motivate our research questions (RQ1--RQ3) on support-matched probabilistic calibration, small-batch multi-modality orthogonalization, and ensemble uncertainty decomposition developed in Section~\ref{sec:methodology}.
