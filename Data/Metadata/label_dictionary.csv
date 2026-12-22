@@ -1,8 +1,10 @@
 dataset_or_target,description,target_type,is_field_severity_label,notes
-CD&S_NLS,Northern Leaf Spot severity grades 1-5,ordinal_1_to_5,True,515 field images; use CumulativeLinkHead
+CD&S_NLS,Northern Leaf Spot severity grades 1-5,ordinal_1_to_5,True,"1,077 OSF s6ru5 files (1,074 unique SHA-256; earlier paper reported 515 subset); use CumulativeLinkHead"
 CD&S_NLB_GLS,Northern Leaf Blight / Gray Leaf Spot identity,disease_class_only,False,Exclude from ordinal severity head
-Cornell_NLB,Lesion line-annotation vectors,lesion_vector_proxy,True,"105,705 annotations across 18,222 images"
-PlantVillage_Maize,4 maize disease/healthy classes,disease_class_only,False,Pretraining only; never fabricate severity
-PlantDoc_Maize,Field maize disease classes,disease_class_only,False,Domain-shift robustness only
-Track2_HighRH_Next7d,"Days in [t, t+6] with RH2M >= 75% (m=7)",overdispersed_count_0_to_7,False,Real Perambalur epidemiological risk proxy (NOT observed severity)
-Track2_RiskGrade_Next7d,Ordinalized 5-level next-7d fungal-risk grade,ordinal_0_to_4_risk_proxy,False,Real Perambalur weather risk proxy (NOT observed severity)
+Cornell_NLB,Lesion line-annotation vectors,lesion_vector_proxy,True,"105,705 annotations across 18,222 images (BMC Res Notes 11:440)"
+PlantVillage_Maize,4 maize disease/healthy classes,disease_class_only,False,"3,852 lab images downloaded locally; pretraining only, not severity"
+PlantDoc_Maize,3 field maize disease classes (train+test),disease_class_only,False,"376 field images downloaded locally; domain-shift robustness only"
+iNat_GBIF_BioAPI,Presence-only GPS+UTC observations,presence_only,False,"206 records (65 JPEGs locally); geographic gap audit only, not severity"
+Track2_HighRH_Next7d,"Days in [t, t+6] with RH2M >= 75% (m=7)",overdispersed_count_0_to_7,False,Perambalur weather risk proxy (NOT observed severity)
+Track2_LeafWet_Next7d,"Days in [t, t+6] meeting T-Tdew<=4C, RH>=80%, or rain>=3h (m=7)",overdispersed_count_0_to_7,False,Perambalur ERA5-Land leaf-wetness risk proxy (NOT observed severity)
+Track2_RiskGrade_Next7d,Ordinalized 5-level next-7d fungal-risk grade,ordinal_0_to_4_risk_proxy,False,Perambalur weather risk proxy (NOT observed severity)
