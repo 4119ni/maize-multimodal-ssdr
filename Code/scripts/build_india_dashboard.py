@@ -71,6 +71,20 @@ def main() -> None:
     s2_ndvi = pd.read_csv(s2_ndvi_path) if s2_ndvi_path.exists() else pd.DataFrame()
     imd_txt = (ROOT / "Data" / "text" / "imd_gkms_perambalur_latest.txt").read_text(encoding="utf-8")
 
+    # Optional upgraded real-data outputs (loaded automatically once downloaded/run!)
+    cds_1077_sum_p = METRICS / "app1_real_cds_1077_summary.json"
+    cds_1077_sum = json.loads(cds_1077_sum_p.read_text(encoding="utf-8")) if cds_1077_sum_p.exists() else None
+    cds_1077_models_p = METRICS / "app1_real_cds_1077_all_models.csv"
+    cds_1077_models = pd.read_csv(cds_1077_models_p) if cds_1077_models_p.exists() else None
+    sar_sum_p = METRICS / "app2_sar_fusion_summary.json"
+    sar_sum = json.loads(sar_sum_p.read_text(encoding="utf-8")) if sar_sum_p.exists() else None
+    sar_cov_p = METRICS / "app2_sar_vs_s2_monthly_coverage.csv"
+    sar_cov = pd.read_csv(sar_cov_p) if sar_cov_p.exists() else None
+    bio_audit_p = ROOT / "Data" / "Metadata" / "public_gps_photo_api_audit.csv"
+    bio_audit = pd.read_csv(bio_audit_p) if bio_audit_p.exists() else pd.DataFrame()
+    bio_rec_p = ROOT / "Data" / "Metadata" / "india_global_inat_gbif_maize_records.csv"
+    bio_rec = pd.read_csv(bio_rec_p) if bio_rec_p.exists() else pd.DataFrame()
+
     # Compact 2025 daily forecast records for client-side chart & table filtering
     p2_records = []
     for _, r in app2_preds.iterrows():
@@ -123,9 +137,51 @@ def main() -> None:
     best_app2_cnt = min(app2_sum["count_metrics"], key=lambda x: x["crps_bb"])
     s2_meta = app2_sum.get("sentinel2_summary", {})
     fig1 = img_to_data_uri(FIGS / "fig_app1_real_cds_all_models.png")
+    fig1_1077 = img_to_data_uri(FIGS / "fig_app1_real_cds_1077_nested.png")
     fig2 = img_to_data_uri(FIGS / "fig_app2_real_perambalur_multiapi.png")
+    fig2_sar = img_to_data_uri(FIGS / "fig_app2_sentinel1_sar_vs_optical.png")
     fig3 = img_to_data_uri(FIGS / "fig_app3_real_nlp_corpus.png")
     fig_grid = img_to_data_uri(ROOT / "Overleaf" / "figures" / "fig_perambalur_study_grid.png")
+
+    extra_cds_html = ""
+    if cds_1077_sum and cds_1077_models is not None:
+        m_f3 = cds_1077_sum["mm_fused3_metrics"]
+        extra_cds_html = (
+            f"<div class='card'><h3>Scaled Full Archive: All {cds_1077_sum['n_sha256_unique']} Real CD&amp;S Photos (Strict Nested 5-Fold Group CV)</h3>"
+            f"<p class='muted'>OSF <code>s6ru5</code> · EXIF GPS verified {cds_1077_sum['exif_gps_present']}/{cds_1077_sum['n_sha256_unique']} · "
+            f"MM PHO (Color+R18+Eff+ViT) Nested TS: <strong>NLL={m_f3['nll']:.4f} · RPS={m_f3['rps']:.4f} · ECE={m_f3['ece']:.4f} · QWK={m_f3['qwk']:.4f}</strong> · "
+            f"PHO residual <code>{cds_1077_sum['max_pho_residual_mm_fused3']:.2e}</code>.</p>"
+            + (f"<img class='fig' src='{fig1_1077}' alt='App 1 Full 1077 CD&S Nested CV'/>" if fig1_1077 else "")
+            + df_to_html_table(cds_1077_models, highlight_substr="Fused3_PHO_NestedTS")
+            + "</div>"
+        )
+
+    extra_sar_html = ""
+    if sar_sum:
+        ab = sar_sum["ablation"]
+        extra_sar_html = (
+            f"<div class='card'><h3>Sentinel-1 SAR (VV/VH/RVI) vs. Full-Year Sentinel-2 Optical (Tile 44PKT, Jan–Dec 2021–2025)</h3>"
+            f"<p class='muted'>Cloud-free S1-RTC scenes: <strong>{sar_sum['n_s1_rtc_scenes_2021_2025']}</strong> ({sar_sum['n_s1_sar_dates']} monthly dates sampled) vs. "
+            f"Full-year S2 <code>44PKT</code> scenes: <strong>{sar_sum['n_s2_44pkt_fullyear_scenes']}</strong> (<strong>{sar_sum['s2_44pkt_pct_cloudy_gt40']}%</strong> &gt;40% cloud; "
+            f"only <strong>{sar_sum['s2_44pkt_pct_clear_lt20']}%</strong> &lt;20% clear). "
+            f"Causal SAR fusion SSDR BB CRPS: <code>{ab['NoSAR_4API']['count_ssdr_bb_5seed']['crps_bb']:.4f}</code> → "
+            f"<code>{ab['WithSAR_5API']['count_ssdr_bb_5seed']['crps_bb']:.4f}</code> | CLM NLL: "
+            f"<code>{ab['NoSAR_4API']['ordinal_ssdr_5seed_ts']['nll']:.4f}</code> → "
+            f"<code>{ab['WithSAR_5API']['ordinal_ssdr_5seed_ts']['nll']:.4f}</code>.</p>"
+            + (f"<img class='fig' src='{fig2_sar}' alt='Sentinel-1 SAR vs Full-Year Sentinel-2 Optical'/>" if fig2_sar else "")
+            + (df_to_html_table(sar_cov.round(2)) if sar_cov is not None else "")
+            + "</div>"
+        )
+
+    extra_bio_html = ""
+    if not bio_audit.empty:
+        extra_bio_html = (
+            f"<div class='card'><h3>Public GPS+UTC Photo API Audit (iNaturalist &amp; GBIF — Honest India Open-Data Gap)</h3>"
+            f"<p class='muted'>Presence-only records (<code>is_severity_label=False</code> — never fabricated as 1–5 severity). "
+            f"Fetched <strong>{len(bio_rec)}</strong> geotagged records across India &amp; Global reference taxa.</p>"
+            + df_to_html_table(bio_audit)
+            + "</div>"
+        )
 
     p2_json = json.dumps(p2_records)
     arts_json = json.dumps(art_records)
@@ -302,8 +358,9 @@ def main() -> None:
       <div class="kpi"><div class="lbl">Test ECE / MAE</div><div class="val">{best_app1['ece']:.3f} / {best_app1['mae']:.2f}</div><div class="sub">5-class ordinal grades (1–5)</div></div>
       <div class="kpi"><div class="lbl">Aleatoric / Epistemic Var</div><div class="val">{app1_sum['mean_aleatoric_var']:.2f} / {app1_sum['mean_epistemic_var']:.3f}</div><div class="sub">Law of total variance across 15 heads</div></div>
     </div>
+    {extra_cds_html}
     <div class="card">
-      <h3>Real CD&amp;S Field Montage, All-Model QWK, Confusion Matrix &amp; Calibration</h3>
+      <h3>Real CD&amp;S Field Montage, All-Model QWK, Confusion Matrix &amp; Calibration (n = 100 Pilot)</h3>
       {f"<img class='fig' src='{fig1}' alt='App 1 Real CD&S Benchmark'/>" if fig1 else "<p class='muted'>Figure not found.</p>"}
     </div>
     <div class="card">
@@ -345,6 +402,8 @@ def main() -> None:
       <div id="p2Chart" style="width:100%; overflow-x:auto;"></div>
     </div>
 
+    {extra_sar_html}
+    {extra_bio_html}
     <div class="card">
       <h3>4-Panel Multi-API Diagnostic Figure</h3>
       <p class="muted">Note: STAC returned the latest 200 scenes/year (Jun–Dec Kharif &amp; NE monsoon), where cloud cover exceeds 40% across all sampled months. Tile <code>44PKT</code> clear patches: {s2_meta.get('n_ndvi_evi_patches', 0)} rows across 16 dates (2022–2025).</p>

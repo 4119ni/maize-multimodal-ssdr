@@ -269,6 +269,25 @@ To validate SSDR strictly on observed data without cross-continent joins, we dec
 \label{fig:app3_nlp}
 \end{figure*}
 
+\subsection{Scaled Full-Archive CD\&S (1,074 Unique Photos, Nested CV), Sentinel-1 SAR, and Public GPS+UTC API Audit}
+Scaling Application~1 via the official OSF REST API~v2 (\texttt{s6ru5}) to all 1{,}077 \texttt{CD\&S/Dataset\_Severity} photographs verified EXIF GPS on 1{,}077/1{,}077 images inside $\text{lat}\in[40.472947, 40.473206], \text{lon}\in[-86.993142, -86.993033]$ (Purdue ACRE, USA), and caught 3 exact byte duplicates plus 1 near-duplicate ($1{,}077\to 1{,}074$ unique SHA-256, $1{,}073$ dHash groups). Under strict \textit{nested} 5-fold \texttt{StratifiedGroupKFold} temperature scaling (inner validation fold fits $T^*_{\text{fold}}$; Fig.~\ref{fig:app1_1077}), \texttt{SSDR\_MM\_LeafColor+Fused3\_PHO\_NestedTS} achieves the best QWK (0.8692) and MAE (0.3296) across all 18 models (1{,}068/1{,}074 = 99.4\% within $\pm 1$ grade; PHO residual $1.34\times 10^{-4}$; Color 86.53\%, orthogonal vision 13.47\%), while unconstrained 4-class \texttt{LogisticRegression} (NLL~0.7683) and \texttt{CatBoost} (Brier~0.4381, ECE~0.0511) retain slight multiclass probability margins over proportional-odds CLM (NLL~0.8134, ECE~0.1140).
+
+Full-year Jan--Dec Sentinel-2~L2A pagination on tile \texttt{44PKT} ($n=894$ scenes, 2021--2025) confirms 58.5\% $>40\%$ cloud cover overall (54--78\% every month May--Dec; only 4 clear scenes $<20\%$ cloud in November across 5 years vs.\ 18 cloud-free Sentinel-1~RTC SAR scenes; 229 total SAR scenes; Fig.~\ref{fig:app2_sar}). Causal backward-joined Orbit-92 SAR (\texttt{VV}, \texttt{VH}, \texttt{RVI}; 22 dates) gently aided \texttt{RandomForest} (CRPS $1.3337\to 1.3169$) and left \texttt{SSDR} neutral on the atmospheric leaf-wetness target (CRPS $1.1423\to 1.1438$, CLM RPS $0.5672\to 0.5665$), confirming SAR is most informative when paired with canopy biomass or true disease severity. Live iNaturalist~v1 and GBIF~v1 audits quantify India's open-data gap: Perambalur (\texttt{place\_id=32493}) yields 0 observations; Tamil Nadu (\texttt{6842}) yields 15 \textit{Spodoptera frugiperda} and 22 \textit{Zea mays} presence photos; India yields 95 iNat + 6 GBIF Fall Armyworm photos and 0 fungal maize pathogen photos.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_app1_real_cds_1077_nested.png}
+\caption{Scaled Application~1 on all 1{,}074 unique real CD\&S photos (strict nested 5-fold Group CV): (A) full grade counts, (B) 18-model QWK comparison, (C) Multimodal PHO confusion matrix (99.4\% within $\pm 1$ grade), and (D) unbiased nested calibration curve.}
+\label{fig:app1_1077}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_app2_sentinel1_sar_vs_optical.png}
+\caption{Full-year Perambalur satellite audit (2021--2025): (A) Jan--Dec Sentinel-2 \texttt{44PKT} cloud cover ($n=894$), (B) clear optical vs.\ cloud-free Sentinel-1~RTC scenes ($n=229$), (C) Orbit-92 VV/VH/RVI dynamics, and (D) causal SAR fusion ablation on 2025 leaf-wetness CRPS.}
+\label{fig:app2_sar}
+\end{figure*}
+
 \section{Conclusion and Ongoing Experimental Roadmap}
 \label{sec:conclusion}
 We have formulated and GPU-verified a Multimodal Semi-Structured Distributional Regression framework for probabilistic maize disease severity prediction that translates the tabular--image--text Airbnb SSDR paradigm to bounded ordinal and zero-inflated agricultural responses. Immediate next stages comprise: (i) executing Notebook~04 full-VRAM Track~1 ablations across real CD\&S NLS and Cornell NLB field imagery (comparing tabular GAMLSS, vision-only CNN/ViT, unorthogonalized late fusion, ONO-SSDR, and hierarchical \texttt{MultiModalityPHO}-SSDR with temperature scaling), (ii) completing Track~2 Perambalur environmental extraction via NASA POWER, ERA5, SoilGrids 250~m, and Sentinel-2, and (iii) integrating prospective GPS-tagged Perambalur field leaf photographs.

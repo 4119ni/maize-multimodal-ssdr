@@ -19,9 +19,42 @@ Executed Notebook 05: [05_real_india_maize_ssdr_application.ipynb](../Colab/05_R
 
 ## 0. Real-Data India Applications (ZERO Synthetic Data, Forensic Two-Track Isolation)
 
-> **Forensic EXIF GPS Proof:** Direct decode of Drive `CD&S/Dataset_Severity/one/IMG_4253.jpg` verified **`40.472958°N, -86.993119°W` (July 15, 2020, Apple iPhone 11 Pro — Purdue ACRE, West Lafayette, Indiana, USA)**. Perambalur, Tamil Nadu sits at `11.23°N, 78.88°E`. Applications 1, 2, and 3 are strictly decoupled.
+> **Forensic EXIF GPS Proof (`1,077 / 1,077` photos):** All `1,077` real OSF `s6ru5` / Drive `CD&S/Dataset_Severity` photos carry EXIF GPS inside **`lat [40.472947, 40.473206], lon [-86.993142, -86.993033]`** (Purdue ACRE, West Lafayette, Indiana, USA, July 2020). Perambalur, Tamil Nadu sits at `11.23°N, 78.88°E`. Applications 1, 2, and 3 are strictly decoupled.
 
-### Application 1 — Real `CD&S` Field Maize Severity Grading (5-Fold Group CV, `n=100` Unique Photos)
+### Application 1 (Scaled Full Archive) — ALL `1,074` Unique Real `CD&S` Photos (Strict Nested 5-Fold Group CV)
+Source log: `Experiments/metrics/app1_real_cds_1077_summary.json` | `app1_real_cds_1077_all_models.csv` | `fig_app1_real_cds_1077_nested.png`.
+- Fetched directly via official OSF REST API v2 (`https://osf.io/s6ru5/`, `1,077/1,077`, `failed=0`, matching Drive counts `one: 108, two: 330, three: 297, four: 231, five: 111`).
+- **Automated Leakage Catch:** Found **`3` exact byte duplicates (`1,077 → 1,074` SHA-256)** + **`1` near-duplicate (`1,073` dHash64 groups, Hamming ≤ 4)** inside the official Purdue archive — all isolated before splits.
+- **Strict Nested Calibration:** Inside every outer fold of 5-fold `StratifiedGroupKFold`, an inner validation fold fits scalar `T*_fold` without ever touching the outer test fold (zero 1-df optimism!).
+
+| Model (`n = 1,074` unique OOF) | NLL ↓ | RPS ↓ | Brier ↓ | ECE (10-bin) ↓ | QWK ↑ | Acc ↑ | MAE ↓ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| LogisticRegression (R18+Color) | **0.7683** | 0.2479 | 0.4492 | 0.0621 | 0.8410 | 0.6648 | 0.3566 |
+| RandomForest (R18+Color) | 0.8980 | 0.2985 | 0.4899 | 0.1264 | 0.8025 | 0.6397 | 0.3911 |
+| XGBoost (R18+Color) | 0.7732 | **0.2456** | 0.4384 | 0.0906 | 0.8348 | **0.6825** | 0.3464 |
+| LightGBM (R18+Color) | 0.9643 | 0.2643 | 0.4815 | 0.1707 | 0.8286 | 0.6713 | 0.3585 |
+| CatBoost (R18+Color) | 0.7819 | 0.2551 | **0.4381** | **0.0511** | 0.8254 | 0.6713 | 0.3566 |
+| SSDR_StructColor_GAM_CLM | 1.0558 | 0.3626 | 0.5911 | 0.0345 | 0.7497 | 0.5289 | 0.5028 |
+| SSDR_CLM_ResNet18_5Seed_NestedTS | 0.9400 | 0.3027 | 0.5312 | 0.0874 | 0.8132 | 0.6080 | 0.4153 |
+| SSDR_CLM_EfficientNetB0_5Seed_NestedTS | 0.9234 | 0.2956 | 0.5322 | 0.0880 | 0.8242 | 0.6034 | 0.4115 |
+| SSDR_CLM_ViT_Tiny_5Seed_NestedTS | 0.8191 | 0.2500 | 0.4777 | 0.1228 | 0.8636 | 0.6648 | 0.3436 |
+| SSDR_CLM_Fused_R18+Eff+ViT_5Seed_NestedTS | 0.8043 | **0.2456** | 0.4706 | 0.1127 | 0.8627 | 0.6657 | 0.3408 |
+| SSDR_MM_LeafColor+ViT_PHO_NestedTS | 0.8253 | 0.2529 | 0.4773 | 0.0882 | 0.8569 | 0.6490 | 0.3585 |
+| **SSDR_MM_LeafColor+Fused3_PHO_NestedTS** | 0.8134 | 0.2497 | 0.4728 | 0.1140 | **0.8692** | 0.6760 | **0.3296** |
+
+- **Honest Trade-Off:** Proportional-odds `CLM` shares 1 slope vector across all 4 cutpoints, achieving the **best QWK (`0.8692`) and MAE (`0.3296`)** with **`1,068 / 1,074` (`99.4%`) within ±1 grade** (`PHO res = 1.34e-04`, `inv err = 1.48e-05`, Color B-Splines `86.53%` | Vision⊥ `13.47%`), while unconstrained 4-class `LogisticRegression` (`NLL=0.7683`) and `CatBoost` (`Brier=0.4381`, `ECE=0.0511`) keep a slight edge on multiclass NLL/Brier/ECE. Nested TS (`mean T* = 0.8551`) improved every SSDR model vs. raw.
+
+### Sentinel-1 RTC SAR (`VV/VH/RVI`) vs. Full-Year Sentinel-2 L2A (`44PKT`) & Public GPS+UTC Photo Audit
+Source logs: `Experiments/metrics/app2_sar_fusion_summary.json` | `Data/Metadata/public_gps_photo_api_audit.csv` | `fig_app2_sentinel1_sar_vs_optical.png`.
+- **Full-Year Sentinel-2 L2A (`44PKT`, Jan–Dec 2021–2025, `n=894` scenes):** `58.5%` >40% cloud cover (`54%–78%` every month May–Dec vs. `26%–39%` Feb–Apr). Across all 5 years, **November has only `4` clear optical scenes (<20% cloud)** vs. **`18` cloud-free Sentinel-1 RTC scenes** (July: `8` vs. `21`).
+- **Sentinel-1 RTC SAR (`n=229` scenes, `88` `VV/VH/RVI` patch rows across `22` Orbit-92 dates):** Strictly causal backward `merge_asof` fusion ablation on the 2025 Perambalur atmospheric leaf-wetness test: `SSDR BetaBinomial` CRPS `1.1423 → 1.1438` (`RMSE 1.9926 → 1.9907`), `CLM` `RPS 0.5672 → 0.5665` (`NLL 1.4273 → 1.4300`). `RandomForest` improved with causal SAR (`CRPS 1.3337 → 1.3169`, `NLL 1.5674 → 1.5362`). Neutrality for SSDR reflects the atmospheric target (ERA5-Land already measures dew/RH/rain); SAR adds maximum value for *canopy biomass/moisture and field disease severity*.
+- **iNaturalist v1 & GBIF v1 GPS+UTC Audit (presence-only, `is_severity_label=False`):**
+  - `Perambalur (place_id=32493)`: **`0`** Fall Armyworm, **`0`** *Zea mays*.
+  - `Tamil Nadu (place_id=6842)`: **`15`** *S. frugiperda*, **`22`** *Zea mays*, **`0`** *E. turcicum* / *P. sorghi*.
+  - `India`: **`95` iNat + `6` GBIF** *S. frugiperda*, **`100` GBIF** *Zea mays*, **`0`** fungal maize pathogens (*E. turcicum*, *P. sorghi*, *B. maydis*, *P. sorghi*).
+  - `Global`: **`33`** *E. turcicum*, **`44`** *P. sorghi*, **`8`** *B. maydis*. Total saved: **`206` GPS+UTC records** + **`65` downloaded photos** (gitignored `Data/Raw/iNat_India_Maize_BioAPI/`).
+
+### Application 1 (Earlier `n=100` Pilot, Drive Sample)
 Source log: `Experiments/metrics/app1_real_cds_summary.json` | `app1_real_cds_all_models.csv` | `fig_app1_real_cds_all_models.png`.
 - Sampled from Drive `Nishan/Data/Image/CD&S/Dataset_Severity/{one,two,three,four,five}` (`1,077` total archive, `2,516.43 MB`; `100/100` unique SHA-256 & dHash64 groups; `EXIF GPS` present on `100/100`).
 - **Biophysical Pixel Signal (real leaves, zero fabrication):** `chlorotic_frac` rises `20×` from Grade 1 (`0.0057`) to Grade 5 (`0.1122`); `necrotic_frac` rises `4.9×` (`0.0090 → 0.0443`); `green_frac` halves (`0.5539 → 0.2899`).

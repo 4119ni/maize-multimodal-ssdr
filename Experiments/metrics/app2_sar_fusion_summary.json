@@ -1,0 +1,202 @@
+{
+  "provenance": "REAL_SENTINEL1_RTC_SAR + FULL_YEAR_SENTINEL2_44PKT + 4API_PERAMBALUR (ZERO synthetic data)",
+  "n_s1_rtc_scenes_2021_2025": 229,
+  "n_s1_sar_patch_rows": 88,
+  "n_s1_sar_dates": 22,
+  "n_s2_44pkt_fullyear_scenes": 894,
+  "s2_44pkt_months_covered": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "s2_44pkt_pct_cloudy_gt40": 58.5,
+  "s2_44pkt_pct_clear_lt20": 26.2,
+  "n_merged_rows": 7220,
+  "n_train": 4320,
+  "n_val": 1464,
+  "n_test": 1436,
+  "ablation": {
+    "NoSAR_4API": {
+      "ordinal_ssdr_5seed_ts": {
+        "nll": 1.4273,
+        "rps": 0.5672,
+        "brier": 0.7409,
+        "ece": 0.0603,
+        "qwk": 0.3815,
+        "acc": 0.3454,
+        "mae": 0.8586
+      },
+      "ordinal_trees": {
+        "LogisticRegression": {
+          "nll": 1.5843,
+          "rps": 0.6101,
+          "brier": 0.7803,
+          "ece": 0.1401,
+          "qwk": 0.4037,
+          "acc": 0.3572,
+          "mae": 0.9109
+        },
+        "RandomForest": {
+          "nll": 1.5674,
+          "rps": 0.6263,
+          "brier": 0.7971,
+          "ece": 0.161,
+          "qwk": 0.3392,
+          "acc": 0.2967,
+          "mae": 1.0118
+        },
+        "XGBoost": {
+          "nll": 1.8814,
+          "rps": 0.7166,
+          "brier": 0.9089,
+          "ece": 0.2993,
+          "qwk": 0.3521,
+          "acc": 0.3127,
+          "mae": 0.9868
+        },
+        "LightGBM": {
+          "nll": 2.2083,
+          "rps": 0.7492,
+          "brier": 0.975,
+          "ece": 0.3899,
+          "qwk": 0.337,
+          "acc": 0.2911,
+          "mae": 0.9972
+        },
+        "CatBoost": {
+          "nll": 1.6469,
+          "rps": 0.6541,
+          "brier": 0.8221,
+          "ece": 0.1944,
+          "qwk": 0.3335,
+          "acc": 0.3134,
+          "mae": 0.9854
+        }
+      },
+      "count_ssdr_bb_5seed": {
+        "mae": 1.6515,
+        "rmse": 1.9926,
+        "crps_bb": 1.1423,
+        "nll": 2.0168
+      },
+      "count_trees": {
+        "RandomForest": {
+          "mae": 1.7976,
+          "rmse": 2.2227,
+          "crps_bb_approx": 1.3337
+        },
+        "XGBoost": {
+          "mae": 1.8238,
+          "rmse": 2.2461,
+          "crps_bb_approx": 1.3359
+        },
+        "LightGBM": {
+          "mae": 1.8831,
+          "rmse": 2.3026,
+          "crps_bb_approx": 1.3925
+        },
+        "CatBoost": {
+          "mae": 1.8056,
+          "rmse": 2.2017,
+          "crps_bb_approx": 1.3058
+        }
+      }
+    },
+    "WithSAR_5API": {
+      "ordinal_ssdr_5seed_ts": {
+        "nll": 1.43,
+        "rps": 0.5665,
+        "brier": 0.7421,
+        "ece": 0.063,
+        "qwk": 0.3727,
+        "acc": 0.3447,
+        "mae": 0.8593
+      },
+      "ordinal_trees": {
+        "LogisticRegression": {
+          "nll": 1.6401,
+          "rps": 0.6361,
+          "brier": 0.804,
+          "ece": 0.1665,
+          "qwk": 0.3704,
+          "acc": 0.3329,
+          "mae": 1.0125
+        },
+        "RandomForest": {
+          "nll": 1.5362,
+          "rps": 0.6145,
+          "brier": 0.7805,
+          "ece": 0.132,
+          "qwk": 0.3378,
+          "acc": 0.312,
+          "mae": 1.0125
+        },
+        "XGBoost": {
+          "nll": 1.7626,
+          "rps": 0.696,
+          "brier": 0.8586,
+          "ece": 0.2481,
+          "qwk": 0.3385,
+          "acc": 0.3238,
+          "mae": 1.0056
+        },
+        "LightGBM": {
+          "nll": 2.0416,
+          "rps": 0.742,
+          "brier": 0.9287,
+          "ece": 0.3313,
+          "qwk": 0.3175,
+          "acc": 0.3022,
+          "mae": 1.0181
+        },
+        "CatBoost": {
+          "nll": 1.5962,
+          "rps": 0.6471,
+          "brier": 0.8059,
+          "ece": 0.1652,
+          "qwk": 0.3153,
+          "acc": 0.3141,
+          "mae": 1.0056
+        }
+      },
+      "count_ssdr_bb_5seed": {
+        "mae": 1.6505,
+        "rmse": 1.9907,
+        "crps_bb": 1.1438,
+        "nll": 2.0224
+      },
+      "count_trees": {
+        "RandomForest": {
+          "mae": 1.7827,
+          "rmse": 2.2013,
+          "crps_bb_approx": 1.3169
+        },
+        "XGBoost": {
+          "mae": 1.8985,
+          "rmse": 2.3326,
+          "crps_bb_approx": 1.4099
+        },
+        "LightGBM": {
+          "mae": 1.9198,
+          "rmse": 2.3693,
+          "crps_bb_approx": 1.448
+        },
+        "CatBoost": {
+          "mae": 1.8509,
+          "rmse": 2.2558,
+          "crps_bb_approx": 1.3287
+        }
+      }
+    }
+  },
+  "elapsed_sec": 37.1
+}

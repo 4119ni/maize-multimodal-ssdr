@@ -1,0 +1,21 @@
+api,scope,taxon,total_with_photos,is_severity_label
+iNaturalist_v1,Perambalur_32493,Spodoptera frugiperda,0,False
+iNaturalist_v1,Perambalur_32493,Zea mays,0,False
+iNaturalist_v1,TamilNadu_6842,Spodoptera frugiperda,15,False
+iNaturalist_v1,TamilNadu_6842,Zea mays,22,False
+iNaturalist_v1,TamilNadu_6842,Exserohilum turcicum,0,False
+iNaturalist_v1,TamilNadu_6842,Puccinia sorghi,0,False
+iNaturalist_v1,India,Spodoptera frugiperda,95,False
+iNaturalist_v1,India,Exserohilum turcicum,0,False
+iNaturalist_v1,India,Puccinia sorghi,0,False
+iNaturalist_v1,India,Bipolaris maydis,0,False
+iNaturalist_v1,India,Peronosclerospora sorghi,0,False
+iNaturalist_v1,Global,Exserohilum turcicum,33,False
+iNaturalist_v1,Global,Puccinia sorghi,44,False
+iNaturalist_v1,Global,Bipolaris maydis,8,False
+GBIF_v1,India,Spodoptera frugiperda,6,False
+GBIF_v1,India,Zea mays,100,False
+GBIF_v1,India,Exserohilum turcicum,0,False
+GBIF_v1,India,Peronosclerospora sorghi,0,False
+GBIF_v1,India,Puccinia sorghi,0,False
+GBIF_v1,India,Bipolaris maydis,0,False

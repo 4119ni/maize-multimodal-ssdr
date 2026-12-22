@@ -346,7 +346,45 @@ plt.tight_layout(); plt.show()
 """),
 
         md("""
-## Section 5 · Summary of Real Indian Outcomes & Actionable Next Steps
+## Section 5 · Scaled Real API Upgrade: Sentinel-1 SAR (`VV/VH/RVI`), Full-Year Sentinel-2 (`44PKT`), iNat/GBIF Audit & Full `CD&S` 1,077 Nested CV
+
+This section pulls directly from the three live-API upgrades requested after the initial pilot:
+1. **Sentinel-1 RTC SAR (`VV`, `VH`, `VH/VV`, `RVI`, Orbit 92, 2021–2025)** paired against **full-year Jan–Dec Sentinel-2 L2A (`44PKT`)** — testing strictly causal `merge_asof(..., allow_exact_matches=False)` radar fusion in Perambalur's 2025 test year.
+2. **iNaturalist API v1 & GBIF API v1 (`place_id=6842` Tamil Nadu, `32493` Perambalur, India, Global)** — proving quantitatively what public GPS+UTC-tagged photos actually exist (`is_severity_label=False` — presence records only, never invented as 1–5 severity!).
+3. **Full OSF `s6ru5` `CD&S/Dataset_Severity` archive (`1,077` real photos)** with **strict nested temperature scaling** inside outer 5-fold `StratifiedGroupKFold` (`inner_val` fits `T*_fold` without touching outer test folds).
+        """),
+
+        code("""
+# === Cell 9: Sentinel-1 SAR vs Full-Year Sentinel-2, iNat/GBIF Audit & Full 1,077 CD&S Nested CV ===
+sar_sum_p = METRICS / "app2_sar_fusion_summary.json"
+if sar_sum_p.exists():
+    ss = json.loads(sar_sum_p.read_text())
+    ab = ss["ablation"]
+    print(f"Sentinel-1 RTC scenes (2021–2025): {ss['n_s1_rtc_scenes_2021_2025']} | sampled rows={ss['n_s1_sar_patch_rows']} ({ss['n_s1_sar_dates']} dates)")
+    print(f"Full-year S2 44PKT scenes: {ss['n_s2_44pkt_fullyear_scenes']} | months={ss['s2_44pkt_months_covered']} | >40% cloud={ss['s2_44pkt_pct_cloudy_gt40']}% | <20% clear={ss['s2_44pkt_pct_clear_lt20']}%")
+    print(f"Causal SAR Ablation (2025 test) — SSDR BB CRPS: {ab['NoSAR_4API']['count_ssdr_bb_5seed']['crps_bb']:.4f} -> {ab['WithSAR_5API']['count_ssdr_bb_5seed']['crps_bb']:.4f}")
+    print(f"Causal SAR Ablation (2025 test) — SSDR CLM NLL: {ab['NoSAR_4API']['ordinal_ssdr_5seed_ts']['nll']:.4f} -> {ab['WithSAR_5API']['ordinal_ssdr_5seed_ts']['nll']:.4f}")
+    fig_s = Image.open(FIGS / "fig_app2_sentinel1_sar_vs_optical.png")
+    plt.figure(figsize=(13.8, 8.6), dpi=130); plt.imshow(fig_s); plt.axis("off"); plt.tight_layout(); plt.show()
+
+bio_p = DATA / "Metadata" / "public_gps_photo_api_audit.csv"
+if bio_p.exists():
+    print("\\n--- Public GPS+UTC Photo API Audit (iNaturalist v1 & GBIF v1; presence-only) ---")
+    print(pd.read_csv(bio_p).to_string(index=False))
+
+c1077_p = METRICS / "app1_real_cds_1077_summary.json"
+if c1077_p.exists():
+    cs = json.loads(c1077_p.read_text())
+    print(f"\\n--- Full OSF CD&S Archive (n={cs['n_sha256_unique']} unique, {cs['n_dhash_groups']} dHash groups, EXIF GPS {cs['exif_gps_present']}/{cs['n_sha256_unique']}) ---")
+    print("EXIF lat/lon bounds:", cs["exif_lat_range"], cs["exif_lon_range"])
+    print("MM_LeafColor+Fused3_PHO_NestedTS:", cs["mm_fused3_metrics"], "| PHO res:", f"{cs['max_pho_residual_mm_fused3']:.2e}")
+    print(pd.read_csv(METRICS / "app1_real_cds_1077_all_models.csv").sort_values("qwk", ascending=False).to_string(index=False))
+    fig_c = Image.open(FIGS / "fig_app1_real_cds_1077_nested.png")
+    plt.figure(figsize=(13.8, 8.8), dpi=130); plt.imshow(fig_c); plt.axis("off"); plt.tight_layout(); plt.show()
+"""),
+
+        md("""
+## Section 6 · Summary of Real Indian Outcomes & Actionable Next Steps
 
 | Deliverable Built & Verified | Real Data Backing | Immediate Use Case in India |
 | --- | --- | --- |
