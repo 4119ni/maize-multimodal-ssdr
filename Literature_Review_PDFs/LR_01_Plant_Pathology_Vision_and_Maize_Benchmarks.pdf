@@ -2,7 +2,7 @@
 %“Œ‹ž ReportLab Generated PDF document http://www.reportlab.com
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R
+/F1 2 0 R /F2 3 0 R /F3 4 0 R /F4 5 0 R
 >>
 endobj
 2 0 obj
@@ -17,17 +17,17 @@ endobj
 endobj
 4 0 obj
 <<
-/Contents 9 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
 >>
 endobj
 5 0 obj
 <<
-/Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F4 /Subtype /Type1 /Type /Font
+>>
+endobj
+6 0 obj
+<<
+/Contents 11 0 R /MediaBox [ 0 0 612 792 ] /Parent 10 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 /Trans <<
 
@@ -35,59 +35,850 @@ endobj
   /Type /Page
 >>
 endobj
-6 0 obj
-<<
-/PageMode /UseNone /Pages 8 0 R /Type /Catalog
->>
-endobj
 7 0 obj
 <<
-/Author (\(anonymous\)) /CreationDate (D:20261221180615+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261221180615+00'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
-  /Subject (\(unspecified\)) /Title (\(anonymous\)) /Trapped /False
+/Contents 12 0 R /MediaBox [ 0 0 612 792 ] /Parent 10 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
 >>
 endobj
 8 0 obj
 <<
-/Count 2 /Kids [ 4 0 R 5 0 R ] /Type /Pages
+/PageMode /UseNone /Pages 10 0 R /Type /Catalog
 >>
 endobj
 9 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2966
+/Author (Nishan Das) /CreationDate (D:20261222141556+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261222141556+00'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
+  /Subject (\(unspecified\)) /Title (Plant Pathology Vision, Maize Severity Benchmarks, and Public Data Gaps) /Trapped /False
 >>
-stream
-Gatm=fliiW(4GpYS<qN!m]s?Q5XY,'f^a"9;_5mjh9.Gt-qV?BW>Y'$^V9HA!e_3@b3^T`[SR]<SN;+i@2"E4r&FOkO:Zi/d\!EI3A+%hjEQt\dn:TT&,pY.<-S0@CZs0]oe"q9,FH;'::!X?nnFQV"YR'E91'bfP;TTCiQrmOkPF%k/A()W,EK,6FY5>Ej1D)NQb,!.NUJO??g6k<qW@/4kk5uhhOKa!%rQk^V\eC:'0<k<])@3ckl,%3EH=kCkk8\9IWKdUp943IrC57#f\XsLq8m7'D/?YNarInZ%Qp@7B@OBq6eJ_n*01WJa)Lm&$J4EMF\X`Xd'63$9Z=7Fku*C!*QKAMUNmQ0,#Tj)MG>B6LNFi:s%8a$-^dEBHA@LYU%bj"[3:QC]F'1*mF:"6Fo28C*dh__1qr/-US74Xb]B'3'MFRbY]7rHho6ilm\;`W$[HF"SZ(J.:8D,8B52RF;rR.(VX)E$LEt<0N_d%(STg9Y1m;XX9LSTAmlJJ(jUZbJa)^D^o7+I=oXhG^<'Qt92sQ#=\;Y.mo#dQUXShfY1pl[d&06\+91bIZeh'kQ@!)l?`@@2gV8bT=.uL0\eRD8I;%?iT*8H#Y^OZF4EbbqNekfktp/gbVoKNfB=CgrjjslBZ7U[PXWQM!+<maOZ;(?Y0n-N45ZmB)e1,1HOomCdU!US'E)<HQUA0T,QN+\Kt=&d907@?`99>R6&%[=q2KrU3aRG;02KZEQN&.!?WE*JGD=(+`Ni#FW3+qd%\cHF0>bIs[-LuC%,bI&AjiB?;G8DAhQfTd^nMAY:(#f4#_dm0a*.P<`!6qfBK4O+YdB[L@](D8+:b@!mcDg7-k0Ci3j,RY6i`S7pdCmW8/apK$rXjQV['Pp:8#_FfF5nej@169ieh9#Ru(1#g0?\Yit_%Ht4Ueg?MV:&[TnX*F7.*W.:+m(7I-ni^s;VKtrVTLa>X^1S_q3G*gpEeaI8>\"\,\b`(Al.Yq4`a6K6ns'E_0M>`T@iYT.T9+]!DuZEAh"IJb1>Am_dP6*4%X$E1WRlBGq%D_X&uJ]`u:;@9H7FsfAX%*%R6Eu=HPb8Wu.X<i"(X*+JJ:4.%^Od4I-##OWRID;RK\l$A,eKa>2ua?]%0^fTgqdf'GMWiFXV]`>0SSf=[tQ[u"33bZ'^#;2B=jfkRV5U^/u&E^ClTpa&6V>LUQ94N?/8@i,q`ZrkCc-^+12KB-t4+kNHlb;C;u67u4AZGq!ET[U>VjE-OHjW#8#,dJ"q7n;K@WfgYQ`9Z0I7/;1/4"\nb$j\-o;8RcpT[rJYDQMbk0W_4c#L:CiB;I<)FgB)h_FGIkL5^DFdO\#Dp%:JKlF`,*4&^Z0kcMqpJmmX36@+APKHh\d)*`d8/=OO5+W)G5P[D/t9X!I&'Cq$kp*i:j'T]QQQ75`d"L1^"YZ-;57"E+r#dA]Zft*(`4li9L'S>SUWq`(I7Uf;K@:$/@+]OlW1ume=.$5oZ+Vu\(UaMZre1URDY3\[o-h;N(okfmDSAE7c%ppQLV_[S0M\Q&qmMY<)UFNC]>rc?;F^;"&6apn_!c3ELStfbONl=4N&#cO/2pB3]MB(BRW1>;T87fjNcc[`&>E-Zjk6P]1gSrG3gYa,6Laba<6F27;=L&gaR*(ACNd'^_5)F<B!)XVC"ZEJ;5^m(Zi-@TuG6C+\$h\O)0J@'b7n$1ej*11MFH*:&Ei5cJS?,\@h6&CY>QN#N/rQ9B);)^OS$pd;cf4Te`&pMN9LZC?e$rHo*%@`r,!o'nJ]KA*.#o&l]7\++#4M#ddiMZ[5%o@4!F2Wr.Zn"7#nOr1=EgmE=V[m<q@IKjka&TpA>Jc9.6ArV0LoEO(J'h^K1QATQ'sT\jSFVr%D"B@D_iqEBt$D)luMYE04-jK*0V##5NR0D+;2_=Pc#ouP5(FkEe/V8P6@GBRM[H).#"XZpe.snWgnWYa=5fBAE-M`R*>@EEK(s!#RZ^ndJTg\f2?1W&OjbK;ZlMC[raGW+[b0;`(hKtF_0X(n>s2^0/OX)2sC;^60UkP`rg%S4+^`PFb`]orU3VU:<l_q\\:eh.6N4%p&k7lY,Tu'j6u2,!q%!L3`e;>DD;D/^WXP]Y;1*5cJc<Bh\tjiSoojA>C@4\+Y/\Xlei0Fb^X"dri,AODsh%/lT;21&R^o2d)2b.If0Q?rTTHH77X,f]4Sgm@nDXYFG$\YA&-fs8YatJ`.">KJR-C-HI4<p?#*8(4KQ*up=C)&YCbp/OA(+5LH:4h8WuEA?Jh[DEc^jPn$A]7kBE\u&VN*!Z(ijP7bmo,:;+5']]em$OIrkVCQ3GiXEJ&(L0">6[/$KD6@]oL[EHZ2"+Hp]XNYFIe+ho-i<MYG8Yn@>W;PNlr3?@cc-siOI*(K_N&:\#)mtVZ=s..$HpNp47&DBuG#VM%!>I/X2BqheoEY.2Im;e*McL9-X4CS'm;)<ZGch0i,COcgBE,Q-GRM.tR39<JZiVdb7Sp/0TKkt$@lPuAU'?[(>uVd4lJd]`:`:@jH5!^4W5^K_hh#e1m`0lqH#:oTbAda"II5igq-+bb-ZT<%0>QE7>D0ZWnr:02Y2=n9Xkbq!*?sp6!B+69nb%&%D8TS6onIg&Rh7YA8Icfu^F!plHm<KO+R4s[KBT`bX&N&_/5XW,X^hR_maSfqGE!c#d?3Qr@8)80##MB&QI1\<BYV&EgK?#5YMb&s6BL^F3;jme\)Zi0J)=LYH?fI%IdQUEV/;?.!q`UdYtD4urD_or0jt3aG2c$CM*Q=f=nu*l2GjCa+*L)R(<.[V]1#c+"Fi_dDF-[=fD=N=h*fkeaECn,n1X]g40SpdKsl`us)fmbf0-mhYP)DdF/uK>l?:[)jnJ]GbPu=ohAWc1DJX39AJspY2cK\+"MSe$n68\]j_i(X>n<^6DME.:%g.T!(tWBPks9K+S'4meU`T:ge8sbe1\^_,s.o38RI^0(%fQ^U<`F5~>endstream
 endobj
 10 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 487
+/Count 2 /Kids [ 6 0 R 7 0 R ] /Type /Pages
+>>
+endobj
+11 0 obj
+<<
+/Length 9034
 >>
 stream
-Gar>Bd;I\m%".eNggaA1W[(5o]uORId%M<1bs.lRFQ1<+?!1L\^E9L'`INN$TG)Tp'Vup4<8-X=pep)E:-iSn/X-hOeH<Ncfh81pPu`aY?s?01%9#528n2F85a5K`iuI)WC4nt:R:3SA_TG4+)Ogj2TtSQYdc7(&V+d3O5=80[mm^Q-]emeFWW=S^6"\p/Bp<PV(.(Ss'H0;Vp!-[ZW@t]sl>%37Njp1.Sd+c5`GY=Hgkjh>]mfs6l8^_CO]p`#j6%7n5E7*^"m;A)YZ^![GZe9j5'EMopMQQ]U[MR;NdX9'?73k[#-3KIAa6n]7=lm'2I4300^d>PCXEUZ5VrC]%MOPbVRUU1kiQC<&*r:=a3`A!`FkXlPD-$pl4]4g>4sMljI+os@C[am*sWTW1YOMmQYMLM$?"M.IL4fEMan-6b2LH,EP,$G#I!;aln6c2[5B7`bcNK,IXTO_SC7^9%+fFcnN5-j11Yk8=?`Gd~>endstream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 7.8 Tf 9.36 TL ET
+.392157 .454902 .545098 rg
+BT 1 0 0 1 44.64 30.24 Tm (LR_01 | Maize Multimodal SSDR Literature Synthesis \(Commit c4a77b9 | Dec 22, 2026\)) Tj T* ET
+BT 1 0 0 1 527.463 30.24 Tm (Page 1 of 2) Tj T* ET
+Q
+q
+1 0 0 1 50.64 735.4 cm
+q
+BT 1 0 0 1 0 2.5 Tm 11 TL /F2 8.5 Tf .05098 .45098 .466667 rg (LITERATURE SYNTHESIS 01 | PLANT PATHOLOGY VISION & BENCHMARKS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 694.4 cm
+q
+.105882 .211765 .364706 rg
+BT 1 0 0 1 0 23.5 Tm /F2 15.5 Tf 19.5 TL (Plant Pathology Vision, Maize Severity Benchmarks, and Public Data) Tj T* (Gaps) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 679.9 cm
+q
+.392157 .454902 .545098 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (Maize Multimodal SSDR | Verified against GitHub commit c4a77b9 \(Notebooks 00-05\) | Dec 22, 2026) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 672.9 cm
+q
+1 w
+1 J
+.105882 .211765 .364706 RG
+n 0 0 m 510.72 0 l S
+Q
+Q
+q
+1 0 0 1 50.64 650.7 cm
+q
+.105882 .211765 .364706 rg
+BT 1 0 0 1 0 3 Tm /F2 11.2 Tf 14.2 TL (1. Domain Shift from Controlled Lab Classification to Field Severity) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 565.7 cm
+q
+BT 1 0 0 1 0 71.4 Tm .312 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (Early automated plant disease pipelines paired hand-crafted color and texture descriptors with support vector machines) Tj T* 0 Tw 2.140114 Tw (or random forests. PlantVillage \(Hughes & Salathe, 2015\) shifted the field to transfer-learned convolutional neural) Tj T* 0 Tw 1.6056 Tw (networks on detached leaves photographed against uniform backgrounds. Subsequent pipelines such as DeepCrop) Tj T* 0 Tw .5064 Tw (\(Islam et al., 2023\) report up to 98.98% classification accuracy under controlled studio imaging, yet accuracy degrades) Tj T* 0 Tw -0.093 Tw (sharply on natural-background field imagery such as PlantDoc \(Singh et al., 2020\), where solar illumination changes, soil) Tj T* 0 Tw (clutter, wind motion, and partial canopy occlusion dominate visual variance.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 519.7 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 30.9 Tm /F1 9.6 Tf 13.5 TL 1.111543 Tw (Agronomic spray thresholds depend on ordered or proportional disease severity rather than nominal presence alone.) Tj T* 0 Tw 1.6096 Tw (Two public US maize archives provide field-acquired severity or lesion-level ground truth, though neither ships with) Tj T* 0 Tw (co-located multi-date weather or agronomic text:) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 473.7 cm
+q
+BT 1 0 0 1 13 30.9 Tm -8 0 Td .4843 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (\177 ) Tj /F2 9.6 Tf (Cornell NLB \(DeChant et al., 2017; Wiesner-Hanks et al., 2018, 2019\):) Tj /F1 9.6 Tf ( 18,222 handheld and boom-mounted field) Tj T* 0 Tw 8 0 Td 3.235077 Tw (images with 105,705 expert lesion annotations for Northern Leaf Blight \() Tj /F3 9.6 Tf (Exserohilum turcicum) Tj /F1 9.6 Tf (\), extended to) Tj T* 0 Tw (millimeter-level aerial UAV imagery. It targets NLB lesion detection without paired meteorology or advisories.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 361.7 cm
+q
+BT 1 0 0 1 13 98.4 Tm -8 0 Td .834729 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (\177 ) Tj /F2 9.6 Tf (Purdue CD) Tj (&) Tj (S \(Ahmad et al., 2021\):) Tj /F1 9.6 Tf ( Handheld field imagery acquired at Purdue ACRE \(West Lafayette, IN, USA;) Tj T* 0 Tw 8 0 Td 1.183429 Tw (2,112 original frames across NLB, Gray Leaf Spot, and Northern Leaf Spot\). The dedicated ) Tj /F4 9.6 Tf (Dataset_Severity) Tj /F1 9.6 Tf  T* 0 Tw -0.096094 Tw (archive on OSF \() Tj /F4 9.6 Tf (s6ru5) Tj /F1 9.6 Tf (\) contains ) Tj /F2 9.6 Tf (Northern Leaf Spot \(NLS\)) Tj /F1 9.6 Tf (, not NLB: while the original paper reported a 515-image) Tj T* 0 Tw 1.06072 Tw (subset, the full OSF download used in App 1 contains 1,077 NLS files rated 1 to 5. EXIF inspection confirmed all) Tj T* 0 Tw .116235 Tw (1,077 frames lie inside one plot \(40.472947-40.473206 deg N, -86.993142 to -86.993033 deg W\) over two dates only) Tj T* 0 Tw .358031 Tw (\(2020-07-15: n=171; 2020-07-19: n=906\). SHA-256 and dHash64 screening removed 3 exact byte duplicates \(1,074) Tj T* 0 Tw 1.590933 Tw (unique images\) and grouped 1 near-duplicate pair \(1,073 dHash64 groups at Hamming <) Tj (= 4; G1=108, G2=329,) Tj T* 0 Tw (G3=295, G4=231, G5=111\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 339.5 cm
+q
+.105882 .211765 .364706 rg
+BT 1 0 0 1 0 3 Tm /F2 11.2 Tf 14.2 TL (2. Benchmark Inventory and Open-Access Archive Coverage) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.64 155.3 cm
+q
+.105882 .211765 .364706 rg
+n 0 180.2 522.72 -18 re f*
+1 1 1 rg
+n 0 162.2 522.72 -28.8 re f*
+.945098 .960784 .976471 rg
+n 0 133.4 522.72 -28.8 re f*
+1 1 1 rg
+n 0 104.6 522.72 -28.8 re f*
+.945098 .960784 .976471 rg
+n 0 75.8 522.72 -28.8 re f*
+1 1 1 rg
+n 0 47 522.72 -18.2 re f*
+.945098 .960784 .976471 rg
+n 0 28.8 522.72 -28.8 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4.5 166 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.2 Tf 10.4 TL (Dataset / Reference) Tj T* ET
+Q
+Q
+q
+1 0 0 1 144.9 166 cm
+q
+BT 1 0 0 1 0 2.2 Tm 10.4 TL /F2 8.2 Tf 1 1 1 rg (Target & Scope) Tj T* ET
+Q
+Q
+q
+1 0 0 1 249.3 166 cm
+q
+BT 1 0 0 1 0 2.2 Tm 10.4 TL /F2 8.2 Tf 1 1 1 rg (Scale & Provenance) Tj T* ET
+Q
+Q
+q
+1 0 0 1 407.7 166 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.2 Tf 10.4 TL (Local PDF / Status) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 137.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (PlantVillage) Tj T* (\(hughes2015plantvillage\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 144.9 147.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (Lab multi-crop class labels) Tj T* ET
+Q
+Q
+q
+1 0 0 1 249.3 147.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (Uniform-background detached leaves) Tj T* ET
+Q
+Q
+q
+1 0 0 1 407.7 137.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (hughes2015plantvillage.pdf) Tj T* (\(OA\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 119 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (DeepCrop \(islam2023deepcrop\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 144.9 119 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (CNN + web classifier) Tj T* ET
+Q
+Q
+q
+1 0 0 1 249.3 119 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (98.98% lab accuracy; no field severity) Tj T* ET
+Q
+Q
+q
+1 0 0 1 407.7 108.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (Publisher-gated \(JAFR) Tj T* (14:100764\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 90.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (PlantDoc \(singh2020plantdoc\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 144.9 79.6 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (Natural-background) Tj T* (detection) Tj T* ET
+Q
+Q
+q
+1 0 0 1 249.3 90.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (Wild web imagery; class labels only) Tj T* ET
+Q
+Q
+q
+1 0 0 1 407.7 90.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (singh2020plantdoc.pdf \(OA\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 50.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (Cornell NLB \(dechant2017nlb;) Tj T* (wiesnerhanks2018nlb/2019\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 144.9 61.4 cm
+q
+BT 1 0 0 1 0 2.6 Tm 10.6 TL /F1 8 Tf .176471 .215686 .282353 rg (NLB \() Tj /F3 8 Tf (E. turcicum) Tj /F1 8 Tf (\) lesions) Tj T* ET
+Q
+Q
+q
+1 0 0 1 249.3 61.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (18,222 images, 105,705 lesions; UAV ext.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 407.7 50.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (wiesnerhanks2019aerial.pdf) Tj T* (\(OA\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 32.6 cm
+q
+BT 1 0 0 1 0 2.6 Tm 10.6 TL /F1 8 Tf .176471 .215686 .282353 rg (Purdue CD) Tj (&) Tj (S \(ahmad2021cds\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 144.9 32.6 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (NLS ordinal severity 1-5) Tj T* ET
+Q
+Q
+q
+1 0 0 1 249.3 32.6 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (1,077 OSF files \(1,074 unique, 2 dates\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 407.7 32.6 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (ahmad2021cds.pdf \(OA\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 14.4 cm
+q
+BT 1 0 0 1 0 2.6 Tm 10.6 TL /F1 8 Tf .176471 .215686 .282353 rg (iNaturalist v1 & GBIF v1 Audit) Tj T* ET
+Q
+Q
+q
+1 0 0 1 144.9 14.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (Presence-only sightings) Tj T* ET
+Q
+Q
+q
+1 0 0 1 249.3 14.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (206 records, 65 JPEGs; 0 India fungal) Tj T* ET
+Q
+Q
+q
+1 0 0 1 407.7 3.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (public_gps_photo_api_audit.cs) Tj T* (v) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.796078 .835294 .882353 RG
+.35 w
+n 0 180.2 m 522.72 180.2 l S
+n 0 0 m 522.72 0 l S
+n 0 0 m 0 180.2 l S
+n 522.72 0 m 522.72 180.2 l S
+n 0 162.2 m 522.72 162.2 l S
+n 0 133.4 m 522.72 133.4 l S
+n 0 104.6 m 522.72 104.6 l S
+n 0 75.8 m 522.72 75.8 l S
+n 0 47 m 522.72 47 l S
+n 0 28.8 m 522.72 28.8 l S
+n 140.4 0 m 140.4 180.2 l S
+n 244.8 0 m 244.8 180.2 l S
+n 403.2 0 m 403.2 180.2 l S
+Q
+Q
+Q
+ 
+endstream
+endobj
+12 0 obj
+<<
+/Length 12229
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 7.8 Tf 9.36 TL ET
+.392157 .454902 .545098 rg
+BT 1 0 0 1 44.64 30.24 Tm (LR_01 | Maize Multimodal SSDR Literature Synthesis \(Commit c4a77b9 | Dec 22, 2026\)) Tj T* ET
+BT 1 0 0 1 527.463 30.24 Tm (Page 2 of 2) Tj T* ET
+Q
+q
+1 0 0 1 50.64 732.2 cm
+q
+.105882 .211765 .364706 rg
+BT 1 0 0 1 0 3 Tm /F2 11.2 Tf 14.2 TL (3. Real-Data Findings from App 1 \(Notebook 05, Nested 5-Fold Grouped CV\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 647.2 cm
+q
+BT 1 0 0 1 0 71.4 Tm 1.3038 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (Because all 1,074 unique Purdue CD) Tj (&) Tj (S photographs span only two dates in Indiana, attaching daily weather would) Tj T* 0 Tw 1.7076 Tw (confound date-level severity shift with meteorology, and joining US imagery to Indian weather is invalid. Under our) Tj T* 0 Tw 2.7192 Tw (decoupled Track 1 protocol \(Notebooks 00-05; ) Tj /F4 9.6 Tf (05_real_india_maize_ssdr_application.ipynb) Tj /F1 9.6 Tf (\), we fused) Tj T* 0 Tw .924343 Tw (interpretable leaf-color B-splines \(Excess Green, green, chlorotic, and necrotic pixel fractions\) with three frozen vision) Tj T* 0 Tw 7.633067 Tw (backbones \() Tj /F4 9.6 Tf (ResNet-18) Tj /F1 9.6 Tf (, ) Tj /F4 9.6 Tf (EfficientNet-B0) Tj /F1 9.6 Tf (, ) Tj /F4 9.6 Tf (ViT-Tiny) Tj /F1 9.6 Tf (\) via Post-Hoc Orthogonalization \(PHO\) and a) Tj T* 0 Tw (proportional-odds Cumulative Link head calibrated with nested out-of-fold temperature scaling \(mean T*_fold = 0.8551\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.64 504.1 cm
+q
+.105882 .211765 .364706 rg
+n 0 137.6 522.72 -28.4 re f*
+1 1 1 rg
+n 0 109.2 522.72 -18.2 re f*
+.945098 .960784 .976471 rg
+n 0 91 522.72 -18.2 re f*
+1 1 1 rg
+n 0 72.8 522.72 -18.2 re f*
+.945098 .960784 .976471 rg
+n 0 54.6 522.72 -18.2 re f*
+1 1 1 rg
+n 0 36.4 522.72 -18.2 re f*
+.945098 .960784 .976471 rg
+n 0 18.2 522.72 -18.2 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4.5 113 cm
+q
+BT 1 0 0 1 0 12.6 Tm 10.4 TL /F2 8.2 Tf 1 1 1 rg (App 1 Model \(n=1,074 Unique CD) Tj (&) Tj (S, Nested 5-Fold Group) Tj T* (CV\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 242.1 123.4 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.2 Tf 10.4 TL (QWK) Tj T* ET
+Q
+Q
+q
+1 0 0 1 289.62 123.4 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.2 Tf 10.4 TL (MAE) Tj T* ET
+Q
+Q
+q
+1 0 0 1 337.14 123.4 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.2 Tf 10.4 TL (RPS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 384.66 123.4 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.2 Tf 10.4 TL (NLL) Tj T* ET
+Q
+Q
+q
+1 0 0 1 432.18 123.4 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.2 Tf 10.4 TL (Brier) Tj T* ET
+Q
+Q
+q
+1 0 0 1 479.7 123.4 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.2 Tf 10.4 TL (ECE) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 94.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F2 8 Tf 10.6 TL (SSDR_MM_LeafColor+Fused3_PHO_NestedTS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 242.1 94.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F2 8 Tf 10.6 TL (0.8692) Tj T* ET
+Q
+Q
+q
+1 0 0 1 289.62 94.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F2 8 Tf 10.6 TL (0.3296) Tj T* ET
+Q
+Q
+q
+1 0 0 1 337.14 94.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.2497) Tj T* ET
+Q
+Q
+q
+1 0 0 1 384.66 94.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.8134) Tj T* ET
+Q
+Q
+q
+1 0 0 1 432.18 94.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.4728) Tj T* ET
+Q
+Q
+q
+1 0 0 1 479.7 94.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.1140) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 76.6 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (SSDR_CLM_Fused_R18+Eff+ViT_5Seed_NestedTS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 242.1 76.6 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.8627) Tj T* ET
+Q
+Q
+q
+1 0 0 1 289.62 76.6 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.3408) Tj T* ET
+Q
+Q
+q
+1 0 0 1 337.14 76.6 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.2456) Tj T* ET
+Q
+Q
+q
+1 0 0 1 384.66 76.6 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.8043) Tj T* ET
+Q
+Q
+q
+1 0 0 1 432.18 76.6 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (-) Tj T* ET
+Q
+Q
+q
+1 0 0 1 479.7 76.6 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (-) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 58.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (LogisticRegression \(R18+Color\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 242.1 58.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.8410) Tj T* ET
+Q
+Q
+q
+1 0 0 1 289.62 58.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.3566) Tj T* ET
+Q
+Q
+q
+1 0 0 1 337.14 58.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.2479) Tj T* ET
+Q
+Q
+q
+1 0 0 1 384.66 58.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F2 8 Tf 10.6 TL (0.7683) Tj T* ET
+Q
+Q
+q
+1 0 0 1 432.18 58.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.4492) Tj T* ET
+Q
+Q
+q
+1 0 0 1 479.7 58.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.0621) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 40.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (XGBoost \(R18+Color\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 242.1 40.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.8348) Tj T* ET
+Q
+Q
+q
+1 0 0 1 289.62 40.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.3464) Tj T* ET
+Q
+Q
+q
+1 0 0 1 337.14 40.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F2 8 Tf 10.6 TL (0.2456) Tj T* ET
+Q
+Q
+q
+1 0 0 1 384.66 40.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.7732) Tj T* ET
+Q
+Q
+q
+1 0 0 1 432.18 40.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.4384) Tj T* ET
+Q
+Q
+q
+1 0 0 1 479.7 40.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.0906) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 22 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (CatBoost \(R18+Color\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 242.1 22 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.8254) Tj T* ET
+Q
+Q
+q
+1 0 0 1 289.62 22 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.3566) Tj T* ET
+Q
+Q
+q
+1 0 0 1 337.14 22 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.2551) Tj T* ET
+Q
+Q
+q
+1 0 0 1 384.66 22 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.7819) Tj T* ET
+Q
+Q
+q
+1 0 0 1 432.18 22 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F2 8 Tf 10.6 TL (0.4381) Tj T* ET
+Q
+Q
+q
+1 0 0 1 479.7 22 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F2 8 Tf 10.6 TL (0.0511) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 3.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (SSDR_StructColor_GAM_CLM \(Color-Only\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 242.1 3.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.7497) Tj T* ET
+Q
+Q
+q
+1 0 0 1 289.62 3.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (-) Tj T* ET
+Q
+Q
+q
+1 0 0 1 337.14 3.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (-) Tj T* ET
+Q
+Q
+q
+1 0 0 1 384.66 3.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (1.0558) Tj T* ET
+Q
+Q
+q
+1 0 0 1 432.18 3.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (-) Tj T* ET
+Q
+Q
+q
+1 0 0 1 479.7 3.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (0.0345) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.796078 .835294 .882353 RG
+.35 w
+n 0 137.6 m 522.72 137.6 l S
+n 0 0 m 522.72 0 l S
+n 0 0 m 0 137.6 l S
+n 522.72 0 m 522.72 137.6 l S
+n 0 109.2 m 522.72 109.2 l S
+n 0 91 m 522.72 91 l S
+n 0 72.8 m 522.72 72.8 l S
+n 0 54.6 m 522.72 54.6 l S
+n 0 36.4 m 522.72 36.4 l S
+n 0 18.2 m 522.72 18.2 l S
+n 237.6 0 m 237.6 137.6 l S
+n 285.12 0 m 285.12 137.6 l S
+n 332.64 0 m 332.64 137.6 l S
+n 380.16 0 m 380.16 137.6 l S
+n 427.68 0 m 427.68 137.6 l S
+n 475.2 0 m 475.2 137.6 l S
+Q
+Q
+Q
+q
+1 0 0 1 50.64 499.1 cm
+Q
+q
+1 0 0 1 50.64 431.6 cm
+q
+BT 1 0 0 1 0 57.9 Tm .93184 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (The multimodal PHO model achieved top ordinal agreement \(QWK 0.8692\), lowest MAE \(0.3296 grades\), and 99.4%) Tj T* 0 Tw .686031 Tw (accuracy within +/-1 severity grade \(1,068/1,074\), attributing 86.53% of linear-predictor variance to leaf-color B-splines) Tj T* 0 Tw 1.548554 Tw (and 13.47% to orthogonal vision features \(+0.1195 QWK gain over color-only GAM-CLM\). Unconstrained multiclass) Tj T* 0 Tw 3.903709 Tw (baselines \() Tj /F4 9.6 Tf (LogisticRegression) Tj /F1 9.6 Tf ( NLL 0.7683; ) Tj /F4 9.6 Tf (CatBoost) Tj /F1 9.6 Tf ( Brier 0.4381, ECE 0.0511\) retained slight nominal) Tj T* 0 Tw (probability margins over proportional-odds CLM.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 409.4 cm
+q
+.105882 .211765 .364706 rg
+BT 1 0 0 1 0 3 Tm /F2 11.2 Tf 14.2 TL (4. Public Biodiversity Gap Audit \(iNaturalist v1 and GBIF v1\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 283.9 cm
+q
+BT 1 0 0 1 0 111.9 Tm 1.18144 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (To verify whether open citizen-science portals can supply geo-tagged Indian maize severity imagery, we audited live) Tj T* 0 Tw 2.35776 Tw (iNaturalist v1 and GBIF v1 APIs \() Tj /F4 9.6 Tf (Data/Metadata/public_gps_photo_api_audit.csv) Tj /F1 9.6 Tf (, 206 total records, 65) Tj T* 0 Tw 2.517818 Tw (downloaded JPEGs, all flagged ) Tj /F4 9.6 Tf (is_severity_label=False) Tj /F1 9.6 Tf (\). Perambalur district \(place 32493\) returned 0 Fall) Tj T* 0 Tw 1.262118 Tw (Armyworm and 0 ) Tj /F3 9.6 Tf (Zea mays) Tj /F1 9.6 Tf ( records; Tamil Nadu \(place 6842\) returned 15 ) Tj /F3 9.6 Tf (Spodoptera frugiperda) Tj /F1 9.6 Tf ( and 22 ) Tj /F3 9.6 Tf (Zea mays) Tj /F1 9.6 Tf  T* 0 Tw .427453 Tw (records with 0 fungal maize pathogens; all of India returned 95 iNaturalist and 6 GBIF Fall Armyworm records plus 100) Tj T* 0 Tw .727906 Tw (GBIF ) Tj /F3 9.6 Tf (Zea mays) Tj /F1 9.6 Tf ( records with 0 fungal maize pathogen photos. Globally, only 85 fungal maize sightings were retrieved) Tj T* 0 Tw -0.08 Tw (\(33 ) Tj /F3 9.6 Tf (E. turcicum) Tj /F1 9.6 Tf (, 44 ) Tj /F3 9.6 Tf (P. sorghi) Tj /F1 9.6 Tf (, 8 ) Tj /F3 9.6 Tf (B. maydis) Tj /F1 9.6 Tf (\). These counts empirically justify separating US vision benchmarks from Track) Tj T* 0 Tw 54.44928 Tw (2 Perambalur environmental forecasting \(summarized in) Tj T* 0 Tw /F4 9.6 Tf (Experiments/perambalur_maize_decision_dashboard.html) Tj /F1 9.6 Tf (\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 274.4 cm
+Q
+q
+1 0 0 1 44.64 211.2 cm
+q
+.909804 .956863 .952941 rg
+n 0 63.2 522.72 -63.2 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 9 6 cm
+q
+BT 1 0 0 1 0 42.1 Tm 12.8 TL /F2 9.1 Tf .105882 .211765 .364706 rg (Key Synthesis Takeaway:) Tj /F1 9.1 Tf ( Vision-only lab benchmarks fail under field shift, while public field archives \(Cornell NLB, Purdue) Tj T* (CD) Tj (&) Tj (S NLS\) lack multi-date paired meteorology and open biodiversity APIs contain zero Indian fungal maize severity labels.) Tj T* (Decoupling Track 1 vision evaluation from Track 2 regional forecasting preserves empirical validity while establishing Cornell) Tj T* (NLB as the next cross-site US generalization step.) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.05098 .45098 .466667 RG
+.75 w
+n 0 63.2 m 522.72 63.2 l S
+n 0 0 m 522.72 0 l S
+n 0 0 m 0 63.2 l S
+n 522.72 0 m 522.72 63.2 l S
+Q
+Q
+Q
+q
+1 0 0 1 50.64 205.2 cm
+Q
+q
+1 0 0 1 50.64 183 cm
+q
+.105882 .211765 .364706 rg
+BT 1 0 0 1 0 3 Tm /F2 11.2 Tf 14.2 TL (5. Verified References \(Overleaf/references.bib\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 123 cm
+q
+BT 1 0 0 1 10 47.9 Tm -10 0 Td 11.2 TL /F1 8.1 Tf .176471 .215686 .282353 rg ([1] Hughes & Salathe \(2015\), arXiv:1511.08060, doi:10.48550/arXiv.1511.08060. [2] Singh et al. \(2020\), PlantDoc, ACM CoDS-COMAD,) Tj T* 10 0 Td (doi:10.1145/3371158.3371196. [3] Islam et al. \(2023\), DeepCrop, J. Agric. Food Res. 14:100764. [4] Ahmad et al. \(2021\), CD) Tj (&) Tj (S Dataset,) Tj T* (arXiv:2110.12084, doi:10.48550/arXiv.2110.12084. [5] DeChant et al. \(2017\), Phytopathology 107\(11\):1426-1432,) Tj T* (doi:10.1094/PHYTO-11-16-0417-R. [6] Wiesner-Hanks et al. \(2018\), BMC Res. Notes 11:440, doi:10.1186/s13104-018-3548-6; \(2019\),) Tj T* (Front. Plant Sci. 10:1550, doi:10.3389/fpls.2019.01550.) Tj T* ET
+Q
+Q
+ 
+endstream
 endobj
 xref
-0 11
+0 13
 0000000000 65535 f 
 0000000073 00000 n 
-0000000114 00000 n 
-0000000221 00000 n 
-0000000333 00000 n 
-0000000526 00000 n 
-0000000720 00000 n 
-0000000788 00000 n 
-0000001071 00000 n 
-0000001136 00000 n 
-0000004193 00000 n 
+0000000134 00000 n 
+0000000241 00000 n 
+0000000353 00000 n 
+0000000468 00000 n 
+0000000573 00000 n 
+0000000768 00000 n 
+0000000963 00000 n 
+0000001032 00000 n 
+0000001370 00000 n 
+0000001436 00000 n 
+0000010522 00000 n 
 trailer
 <<
 /ID 
-[<ec12f023a8976dbad6c3e149361fefce><ec12f023a8976dbad6c3e149361fefce>]
+[<af171db94c4284e603dff195dde269a7><af171db94c4284e603dff195dde269a7>]
 % ReportLab generated PDF document -- digest (http://www.reportlab.com)
 
-/Info 7 0 R
-/Root 6 0 R
-/Size 11
+/Info 9 0 R
+/Root 8 0 R
+/Size 13
 >>
 startxref
-4771
+22804
 %%EOF

@@ -2,7 +2,7 @@
 %“Œ‹ž ReportLab Generated PDF document http://www.reportlab.com
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R
+/F1 2 0 R /F2 3 0 R /F3 4 0 R
 >>
 endobj
 2 0 obj
@@ -17,17 +17,12 @@ endobj
 endobj
 4 0 obj
 <<
-/Contents 9 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
 >>
 endobj
 5 0 obj
 <<
-/Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
+/Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 /Trans <<
 
@@ -37,57 +32,368 @@ endobj
 endobj
 6 0 obj
 <<
-/PageMode /UseNone /Pages 8 0 R /Type /Catalog
+/Contents 11 0 R /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
 >>
 endobj
 7 0 obj
 <<
-/Author (\(anonymous\)) /CreationDate (D:20261221180615+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261221180615+00'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
-  /Subject (\(unspecified\)) /Title (\(anonymous\)) /Trapped /False
+/PageMode /UseNone /Pages 9 0 R /Type /Catalog
 >>
 endobj
 8 0 obj
 <<
-/Count 2 /Kids [ 4 0 R 5 0 R ] /Type /Pages
+/Author (Nishan Das) /CreationDate (D:20261222141556+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261222141556+00'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
+  /Subject (\(unspecified\)) /Title (Multimodal SSDR, Airbnb Blueprint, Multi-Modality PHO, and Agricultural NLP) /Trapped /False
 >>
 endobj
 9 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2925
+/Count 2 /Kids [ 5 0 R 6 0 R ] /Type /Pages
 >>
-stream
-Gatm=CNJ3#(B*Z.EBe$*),S\4=&QA)N_LM5`b'bSlrLZ3X-"=a6rGgefOfU2T%ePk0fGF?LU*&=<o7ue\``\RN_M*QD"HDBLd',Jh'\\.LLpq"4j0VR2%=.FJ"50QaEH2#H.6uj<m/B2G[bf"m9\*^bB;NFT<+@5G5<7+b7i*3f*5K\9sY,S44N<6Ks>YmVq8i>?ue1&I57J;i*XC<(E2,dgg3b$`h1ALgJ?nXS^ZiOF>+UkVmFM6k</Hi/d?q_>n>4-2oD-.[l!tSZ_&*#DtlH2gN'`Im1QVOEOoJG/A'eRFaHmaHPKet_e>U,5s*6,9LUuR+\ejNP6PSK8S9N@a)h(ok&R#k3,=V3"#<65,9Enk%?3U0*^SKD[^IU?^14XaA9eGq$Y\:$]@DCgdd@i(6!C<3XU(q#;]VbM8s.%ITLGS"RcI*Rab41o,.-S%e7gr"h:kEt^t`quhU:n@FNo=T'M,_ZQO2eQ3\LEW'!]g'a3(+3Yfm^lV[K&'_Xs55m2g`pLMb5.#<`%Z=b7ue-a@q[,-Tli]&=8Q*1ki#eMI5J_Me'TQq5pHI8!VE<:Q,(cUQO8W?M!;EM+>UY;srHF2[+IB3Uo>f:MMMgG8IG3[5#EZu>USLrI`a/9&iu5c<*&:k03$[S'`:Lgutf5fbdW6p*1#$X0`UVO*-AY>WdT1-s&p-6J?P_7`H`U1DuNLQr2mjfslB!POA3-E=b[C#7qeg%+UEbbYM`i\Y=.(^t(94rXrn6t220kELgK*f>UlUjuJG!8fg-#s^:@o2,5>RWJEuU"Jk9*8CN(,^NCY?&Kt,,&GE@6Mg%W-50o9Al^H7Ml&7-c"WL)5#2W2'IHZJ4@@C<5a+6[!LdTsTh>+b?0Q=bTJps-8ei:0]EZV]Z8R/d@0gpJdnF;>=8>J,E"=bin/d$h/!\P16b\TCMK=<r/J8Wu.T?))J2^;RVJ@!15I&EG^mcRKrlRVS<Pd7lN[4i94sr+?s)Tk>&q?`5BdRapR]k=(a^>>8pQZ(UpZ5^X`+lJ%N%nC;J(l!Zje0&Sk/k<J#=&jSjKP$gf'E8pD4ZqsqLnJi"$W:4*!UrGhSAC7G^B,83i3YHXgR`o2!e=8JTV561T"f_AFCrA6=b]5*!-p5''`7aA#-4:ol>*VY35MeE">N`+)-K<?<Oj4Ti]r4*QA:.P"s%eiM.CMWsWs;jh^)IpbE^1B.<bs>3$p/!kFVi#<B'I6sN<^7k\F)FcM7HH:rMEIJSCOLFWNU)N0ETo/K+VE%]5pA^/gf#uiH2/gGG5'3bZQR)CMS'IdYt7Q(V0.b#TWJrYrB>D7-\8rGf8Bp:8LThl!l7'/JK;N#GaA2!tV^k1$-KCVm43c)tTAU83\,Esa:R*GAj1UZ>6Zfr?eDnc]-n"s9BQ`0R+h2B58%>`"Z&^aj:0KpFOpYBsRm:IIPK8gBaFE.1"8c^C'B9)"8iWh3)@:1R)D,Ne(,oQmf-WXfHhT2eODH/_9N\9PdC4p_ARHRaCR+Xkp7WXE$&hh^Db44iL.k/NHkf[^.+%>=qR`!dr--d"-2Y7Sm4f)TB1h-hDg_#XNgO:`fg^$[A#fV!o(f):-V9->6"_S@:b:r"5!u=LQRWD?&Q!1<r.q>66M?W1J03K];,XU!lSkKpmHCd[tD(?=)&B^jn'!ol55nQM2RnAYXk0b&k.ZK89M>eu!>qC\sZ2oE;nM4rt=Pn7/%F]i99"]O)[p<%C&fHZPO61*B+7Sjh'MP`\`PPU<+i\O3/]^.s1C3.3@>Fpe>R<B)]Vs4%LWa;sB*CYKC)PWh,D#O[Oi/I(GKW8]?IVl07=pGtc=!JRjc#b)ViWXOkOXK2No$L"k*XL6c;\$^E-DYB$Gm*mQ9q$cn"J]1??]D2_\U[u-_%4Jb0DXuh5C2$!UpYCgpO^GT(S,I1/?HSG)F>hd-JDB[*Nk;hkc20/kpuZSc53&CQ0P5J<2m*>`d,S6D9Yg1)`JDA<^(#MsoJApOd:HiEjF8;Q*5n%!d+`[?E&+O'RqhEmk#_bN%[A:k)PD;TWum1'A1^E/K%u.Jm[*gG><CND),@niM;pe!-R.XYM2>kPaO-W=T=fN&gkQoD]"L[nlK.)2Y=.)j17/:en@m7uBK0_+^uPXn@rMjAA6,n!.)VM6$hCh8BjuWj"*^aUM7^X2-$Vi,ep@G</&u9p\RfZAq4m4!hhYB/\Z6\X%R^4`?#?2XdX"XWDD7RZ<@lYUD,Q_M%id7c@c5L@a)WYkl=VdP;J^pbk]N^=)I7I:I3@:?SfUM.'3:BGnPm.X!_ScBC&>%\2aK]>P&r*ds(!h4?24WoRj[EVM(2[bHRhs*kF>)X\$=ot!(+J(BYGT[<TG3u9C*c&^P0Kgi[FO310odAM#;riC*mcu*?fV]/FPlC337BnhI0+8`phoC1&)5#"!Pk:MW7W4""^*Dgl<b$MSokC,=Sk%@V)?496D6L2ZBIW5d>(rX3@C$fM4]<IhXO+=[`B`OU1h58IC2ou1&obim;Ro)CWg,d`)?70Uqc[(V5p0+nc[k:0qle2S!\0C.W;j_P)`\%TdjNWn-pI!20eSE[j8#'rVb5TBP*A8#gp0K',%NXP[`Xg!lq&8]4WmU.I:/1NOm,?47)2%R(\k+[q4b";NE;N8t!I\Rd3o8*-GHTlI,HZ\"N>n"SWMKibXgU=;0OHHWfh/JuBXEpHG[[M(-1Fq(Q3Smo0Um@C'<&CB*7_=9Yl`[**D5WRT/YXJll;_hFeWn"UZ*P^2tmN2Bpqt#SG6NJ[F%'Qkp<cB.=+FKk8H#EM1FIMAHNrmIs[!s?h*a\`9J,OQ.7Daqnb\[jgJGYF9]mCSVAYp3gnu'5(TksV-A<@b$hE=hPeIo2n<5KNlOrg!)6UE+4o%[Zsr]F>Z\BHmeSiEMqb]+=p:MWC);ng]]khs`RX\8DrsD7rrY&V+<1~>endstream
 endobj
 10 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 927
+/Length 4771
 >>
 stream
-Gatm8gN&c;&:O:Sm%]b&MN@g*hpTM]d]%;-Qqe_cj,pU&Q#L_/`,WQ+MhJ?VCYDIa_$FcLm*TRo3^@[Ek!.,k5"9Mdf`?joP^qd,(SYh%N-[^8:2B)S,]LR1)"CjQ_&_N30*iC+k-KX)!HCGu%K\&^HTAZ^0(H`P!T=FsR"HKWKOc/*S'`-ohO3<O)Gh(Z%5t#\+iU$Lnpq%38r&6U:3SNa"qY@%_&skO!GQ3i9ReT,=irjmHP#!u[,1jjin/iE4=':\!Bq6CR+"/NmY"V0raH_i(j`nVbcrX/X<B&^?DSt]W#X+K&k54dP&PPd4FT#n%uu]1p+i+ao\>PfS"&:k1dXjQ5oT_))F%tu)FR2*dV"g7aW?r^LI6kMN^fqMV"fFZ(tGTd=YU_l9h/*GR4P&3b<*7`-3&Hj^hVnT"t/\^OlE,d==r*#kAcVc\eHW\F26PHlE71Y@d(k,Y%.]LQ5"I*=8=_TP[5'3L5V7:ndOcdptYM_^ab<Hggd%9msoD=_tZk8fr_^Rb;SW@?R]5s7$haA2J^eniJq2Wh2LGoLj"Ji2`jO@]1O0"Hu/+f:>-P.\eB[*=Tioo:3ZE51%!aW5\iqQT6B8cd@GUde&hm%D.T&0gDjNUh6a`>ok90'2EAfgLSd<p?-_?lEouC(Ri$%Minp^k(D"klRDWlU2:<#)B`]r3h6%]eB$4.c1=rrX7,h7)PurMip!f(;U&&_/BK7T#>JS-OqUD&C<R10g[$8a5`F>9YR[R:-]UW`'W9$(4TtZG]/.K<aZ-cNV:$[M55i)n0EFckX"TtI'r_ldo`)[&($fAup,H,(68dmls3aR@*_BHuG_.0E*M>7M8_cTrP;BL,thLV!e)IEl+_97(SY\=p,1k8Fj<p;L,B<q7Z"gqLoNS]4_.jPf?DtRTD@;^0k6dY]>4\)u^~>endstream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 7.8 Tf 9.36 TL ET
+.392157 .454902 .545098 rg
+BT 1 0 0 1 44.64 30.24 Tm (LR_03 | Maize Multimodal SSDR Literature Synthesis \(Commit c4a77b9 | Dec 22, 2026\)) Tj T* ET
+BT 1 0 0 1 527.463 30.24 Tm (Page 1 of 2) Tj T* ET
+Q
+q
+1 0 0 1 50.64 735.4 cm
+q
+BT 1 0 0 1 0 2.5 Tm 11 TL /F2 8.5 Tf .05098 .45098 .466667 rg (LITERATURE SYNTHESIS 03 | MULTIMODAL SSDR & PHO) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 694.4 cm
+q
+.105882 .211765 .364706 rg
+BT 1 0 0 1 0 23.5 Tm /F2 15.5 Tf 19.5 TL (Multimodal SSDR, Airbnb Blueprint, Multi-Modality PHO, and) Tj T* (Agricultural NLP) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 679.9 cm
+q
+.392157 .454902 .545098 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (Maize Multimodal SSDR | Verified against GitHub commit c4a77b9 \(Notebooks 00-05\) | Dec 22, 2026) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 672.9 cm
+q
+1 w
+1 J
+.105882 .211765 .364706 RG
+n 0 0 m 510.72 0 l S
+Q
+Q
+q
+1 0 0 1 50.64 650.7 cm
+q
+.105882 .211765 .364706 rg
+BT 1 0 0 1 0 3 Tm /F2 11.2 Tf 14.2 TL (1. Multimodal SSDR Architecture and the Munich Airbnb Origin) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 579.2 cm
+q
+BT 1 0 0 1 0 57.9 Tm .695314 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (Standard GAMLSS cannot ingest raw images or unstructured text, whereas black-box multimodal Transformers \(Xu et) Tj T* 0 Tw 4.037236 Tw (al., 2023\) sacrifice tabular identifiability and rarely output calibrated distributional parameters. Semi-Structured) Tj T* 0 Tw 1.642971 Tw (Distributional Regression \(SSDR; Rugamer et al., 2024\) and its software suite \() Tj /F3 9.6 Tf (deepregression) Tj /F1 9.6 Tf (, Rugamer et al.,) Tj T* 0 Tw .1386 Tw (2023; piecewise exponential survival models, Kopper et al., 2021; functional SSDR, Rugamer et al., 2024\) unify additive) Tj T* 0 Tw (splines with deep neural networks inside a single differentiable predictor.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 492.7 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 71.4 Tm /F1 9.6 Tf 13.5 TL .6396 Tw (In the Munich Airbnb price benchmark \(Rugamer et al., 2024\), structured listing attributes and spatial coordinates feed) Tj T* 0 Tw 2.1732 Tw (an additive branch while listing photos and text descriptions feed CNN and NLP trunks. Naive concatenation lets) Tj T* 0 Tw .188 Tw (overparameterized neural layers absorb structured covariate effects, breaking partial-effect identifiability. Rugamer et al.) Tj T* 0 Tw 2.448686 Tw (\(2024\) addressed this with an in-network orthogonalization cell \(ONO\), and Rugamer \(2023, ICML\) followed with) Tj T* 0 Tw -0.033231 Tw (Post-Hoc Orthogonalization \(PHO\), projecting unstructured predictors onto the orthogonal complement of the full training) Tj T* 0 Tw (design matrix after unconstrained training. This stabilizes optimization and guarantees test-time batch-size invariance.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 470.5 cm
+q
+.105882 .211765 .364706 rg
+BT 1 0 0 1 0 3 Tm /F2 11.2 Tf 14.2 TL (2. Strict Track Separation vs. Small-Batch Multi-Modality PHO) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 385.5 cm
+q
+BT 1 0 0 1 0 71.4 Tm 1.4336 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (Translating the Airbnb tabular-image-text architecture to maize pathology introduces two constraints: smaller sample) Tj T* 0 Tw 1.5712 Tw (sizes where mini-batch online orthogonalization fails, and the absence of a public co-located 5-modality Indian field) Tj T* 0 Tw -0.0992 Tw (dataset. We therefore separate Track 1 \(Airbnb-replica 3-modality architecture stress tests on synthetic data plus Purdue) Tj T* 0 Tw .4416 Tw (CD) Tj (&) Tj (S field vision in Notebooks 00-05\) from Track 2 \(Perambalur 4-API weather, soil, and Sentinel-1/2 forecasting plus) Tj T* 0 Tw .3072 Tw (separate agricultural NLP retrieval and bulletin auditing\). The five modalities are never joined onto real Perambalur field) Tj T* 0 Tw (photographs.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 299 cm
+q
+BT 1 0 0 1 0 71.4 Tm 1.184188 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (When mini-batch size b <) Tj (= p + 1 structured basis columns, per-batch ONO-SVD loses column rank and suppresses) Tj T* 0 Tw 1.10784 Tw (neural signal. Our ) Tj /F3 9.6 Tf (MultiModalityPHO) Tj /F1 9.6 Tf ( layer accumulates H = X_aug^T X_aug and s_m = X_aug^T eta_raw^\(m\) in) Tj T* 0 Tw 2.180716 Tw /F3 9.6 Tf (float64) Tj /F1 9.6 Tf ( across the entire training split, solves alpha_m = \(H + K\)^+ s_m, and shifts X_aug * alpha_m into the) Tj T* 0 Tw .010473 Tw (structured branch while leaving total predictions unchanged. Frozen-BatchNorm vision adapters prevent running-statistic) Tj T* 0 Tw .11648 Tw (drift under small batches. In hierarchical mode, lower-priority trunks \(text\) are also projected orthogonal to higher-priority) Tj T* 0 Tw (residuals \(image\) so variance shares sum cleanly without double counting.) Tj T* ET
+Q
+Q
+ 
+endstream
+endobj
+11 0 obj
+<<
+/Length 8251
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 7.8 Tf 9.36 TL ET
+.392157 .454902 .545098 rg
+BT 1 0 0 1 44.64 30.24 Tm (LR_03 | Maize Multimodal SSDR Literature Synthesis \(Commit c4a77b9 | Dec 22, 2026\)) Tj T* ET
+BT 1 0 0 1 527.463 30.24 Tm (Page 2 of 2) Tj T* ET
+Q
+q
+1 0 0 1 50.64 732.2 cm
+q
+BT 1 0 0 1 0 3 Tm 14.2 TL /F2 11.2 Tf .105882 .211765 .364706 rg (3. Experiment-Specific Orthogonalization & Collapse Diagnostics) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 701.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 17.4 Tm /F1 9.6 Tf 13.5 TL .5406 Tw (To avoid conflating numerical precision across runs of different scale and precision, Table 1 reports PHO orthogonality) Tj T* 0 Tw (residuals, batch-invariance deltas, and variance attribution separately for each verified experiment in the repository:) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.64 549.1 cm
+q
+.105882 .211765 .364706 rg
+n 0 146.6 522.72 -28.4 re f*
+1 1 1 rg
+n 0 118.2 522.72 -28.8 re f*
+.945098 .960784 .976471 rg
+n 0 89.4 522.72 -50 re f*
+1 1 1 rg
+n 0 39.4 522.72 -39.4 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4.5 132.4 cm
+q
+BT 1 0 0 1 0 2.2 Tm 10.4 TL /F2 8.2 Tf 1 1 1 rg (Experiment & Scope) Tj T* ET
+Q
+Q
+q
+1 0 0 1 130.5 132.4 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.2 Tf 10.4 TL (Batch Regime) Tj T* ET
+Q
+Q
+q
+1 0 0 1 213.3 122 cm
+q
+BT 1 0 0 1 0 12.6 Tm 10.4 TL /F2 8.2 Tf 1 1 1 rg (Orthogonality &) Tj T* (Invariance) Tj T* ET
+Q
+Q
+q
+1 0 0 1 324.9 132.4 cm
+q
+BT 1 0 0 1 0 2.2 Tm 10.4 TL /F2 8.2 Tf 1 1 1 rg (Predictive & Attribution Result) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 93.2 cm
+q
+BT 1 0 0 1 0 13.2 Tm 10.6 TL /F2 8 Tf .176471 .215686 .282353 rg (T4 Smoke Prototype) Tj /F1 8 Tf ( \(NB03,) Tj T* (synthetic n=160, AMP bf16\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 130.5 93.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (b=16, 3 seeds, 6) Tj T* (epochs) Tj T* ET
+Q
+Q
+q
+1 0 0 1 213.3 93.2 cm
+q
+BT 1 0 0 1 0 13.2 Tm 10.6 TL /F1 8 Tf .176471 .215686 .282353 rg (Max PHO res: ) Tj /F2 8 Tf (5.68e-06) Tj /F1 8 Tf ( b=1) Tj T* (vs. b=16 delta: ) Tj /F2 8 Tf (3.73e-08) Tj T* ET
+Q
+Q
+q
+1 0 0 1 324.9 93.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL -0.0112 Tw (Peak VRAM 340.77 MB; 12/12 core unit tests in 2.95 s) Tj T* 0 Tw (\(15/15 total\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 53.8 cm
+q
+BT 1 0 0 1 0 23.8 Tm 10.6 TL /F2 8 Tf .176471 .215686 .282353 rg (Track 1 Synthetic Stress Test) Tj /F1 8 Tf  T* (\(N=1,200, 3-modality,) Tj T* (n_test=240\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 130.5 64.4 cm
+q
+BT 1 0 0 1 0 13.2 Tm 10.6 TL /F1 8 Tf .176471 .215686 .282353 rg (b=32 <) Tj (= p+1=41) Tj T* (\(Rank-deficient\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 213.3 64.4 cm
+q
+BT 1 0 0 1 0 13.2 Tm 10.6 TL /F1 8 Tf .176471 .215686 .282353 rg (Max PHO res: ) Tj /F2 8 Tf (1.44e-04) Tj /F1 8 Tf ( b=1) Tj T* (vs. b=32 delta: ) Tj /F2 8 Tf (1.19e-07) Tj T* ET
+Q
+Q
+q
+1 0 0 1 324.9 43.2 cm
+q
+BT 1 0 0 1 0 34.4 Tm 10.6 TL /F1 8 Tf .176471 .215686 .282353 rg (ONO-SVD collapsed \(QWK ) Tj /F2 8 Tf (0.5490) Tj /F1 8 Tf (, RPS 0.5887\);) Tj T* (PHO reached QWK ) Tj /F2 8 Tf (0.7146) Tj /F1 8 Tf ( \(RPS 0.4239\); 5-seed+TS) Tj T* (QWK 0.7504. Shares: Struct 36.02%, Img 41.93%, Txt) Tj T* (22.05%.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 3.8 cm
+q
+BT 1 0 0 1 0 23.8 Tm 10.6 TL /F2 8 Tf .176471 .215686 .282353 rg (App 1 Full CD) Tj (&) Tj (S Real Archive) Tj /F1 8 Tf  T* (\(NB05, n=1,074 unique, nested) Tj T* (5-fold\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 130.5 14.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (Frozen R18+Eff+ViT) Tj T* (+ Leaf-Color Splines) Tj T* ET
+Q
+Q
+q
+1 0 0 1 213.3 14.4 cm
+q
+BT 1 0 0 1 0 13.2 Tm 10.6 TL /F1 8 Tf .176471 .215686 .282353 rg (Max PHO res: ) Tj /F2 8 Tf (1.34e-04) Tj /F1 8 Tf  T* (Inversion err: ) Tj /F2 8 Tf (1.48e-05) Tj T* ET
+Q
+Q
+q
+1 0 0 1 324.9 3.8 cm
+q
+BT 1 0 0 1 0 23.8 Tm 10.6 TL /F1 8 Tf .176471 .215686 .282353 rg (QWK ) Tj /F2 8 Tf (0.8692) Tj /F1 8 Tf (, MAE 0.3296, 99.4% +/-1 grade. Parallel) Tj T* (PHO variance shares: Color B-splines ) Tj /F2 8 Tf (86.53%) Tj /F1 8 Tf (,) Tj T* (Orthogonal Vision ) Tj /F2 8 Tf (13.47%) Tj /F1 8 Tf (.) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.796078 .835294 .882353 RG
+.35 w
+n 0 146.6 m 522.72 146.6 l S
+n 0 0 m 522.72 0 l S
+n 0 0 m 0 146.6 l S
+n 522.72 0 m 522.72 146.6 l S
+n 0 118.2 m 522.72 118.2 l S
+n 0 89.4 m 522.72 89.4 l S
+n 0 39.4 m 522.72 39.4 l S
+n 126 0 m 126 146.6 l S
+n 208.8 0 m 208.8 146.6 l S
+n 320.4 0 m 320.4 146.6 l S
+Q
+Q
+Q
+q
+1 0 0 1 50.64 544.1 cm
+Q
+q
+1 0 0 1 50.64 521.9 cm
+q
+BT 1 0 0 1 0 3 Tm 14.2 TL /F2 11.2 Tf .105882 .211765 .364706 rg (4. App 3 Real Agricultural NLP Corpus & Crop-Entity Gating Audit) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 450.4 cm
+q
+BT 1 0 0 1 0 57.9 Tm 8.298092 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (Rather than synthesizing fake scouting notes for Perambalur, App 3 \(Notebook 05; summary in) Tj T* 0 Tw 163.7088 Tw /F3 9.6 Tf (Experiments/perambalur_maize_decision_dashboard.html) Tj /F1 9.6 Tf (\) evaluated) Tj T* 0 Tw .90624 Tw /F3 9.6 Tf (sentence-transformers/all-MiniLM-L6-v2) Tj /F1 9.6 Tf ( \(384-d\) on 60 real Europe PMC maize-disease abstracts \(12 each) Tj T* 0 Tw 1.46752 Tw (across sorghum downy mildew, northern leaf blight, southern leaf blight, common rust/BLSB, and Fall Armyworm in) Tj T* 0 Tw (India\) alongside live IMD GKMS Perambalur Bulletin No. 75/2026 \(dated 18.12.2026\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 404.4 cm
+q
+BT 1 0 0 1 13 30.9 Tm -8 0 Td 1.514347 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (\177 ) Tj /F2 9.6 Tf (Topic Retrieval & Embedding Geometry:) Tj /F1 9.6 Tf ( Zero-shot top-3 retrieval matched the query pathology class in 12/12) Tj T* 0 Tw 8 0 Td 3.0704 Tw (evaluations \(100%, cosine similarity 0.531-0.670\). PCA on the 384-d embeddings separated insect pest Fall) Tj T* 0 Tw (Armyworm \(PC1 > 0.35\) from fungal/oomycete diseases \(PC1 < 0.20\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 346.4 cm
+q
+BT 1 0 0 1 13 44.4 Tm -8 0 Td 3.8527 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (\177 ) Tj /F2 9.6 Tf (Leakage Screening & Live Bulletin Gating:) Tj /F1 9.6 Tf ( A keyword leakage filter partitioned the 60 papers into 44) Tj T* 0 Tw 8 0 Td 4.0066 Tw /F3 9.6 Tf (RESEARCH_LITERATURE_CONTEXT) Tj /F1 9.6 Tf ( and 16 ) Tj /F3 9.6 Tf (STATIC_RESEARCH_KB_ONLY) Tj /F1 9.6 Tf ( records. Auditing live IMD GKMS) Tj T* 0 Tw .671893 Tw (Bulletin No. 75/2026 revealed advisories solely for Rice and Cattle \(zero maize content in mid-December\), showing) Tj T* 0 Tw (why crop-entity gating is mandatory before fusing weekly agromet text into a maize severity model.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 338.4 cm
+Q
+q
+1 0 0 1 44.64 288 cm
+q
+.909804 .956863 .952941 rg
+n 0 50.4 522.72 -50.4 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 9 6 cm
+q
+BT 1 0 0 1 0 29.3 Tm 12.8 TL /F2 9.1 Tf .105882 .211765 .364706 rg (Key Synthesis Takeaway:) Tj /F1 9.1 Tf ( Reporting PHO diagnostics per experiment confirms that ) Tj /F3 9.1 Tf (MultiModalityPHO) Tj /F1 9.1 Tf ( resolves) Tj T* (small-batch ONO-SVD rank collapse \(QWK 0.5490 to 0.7146\), preserves 10^-5 to 10^-4 orthogonality on real Purdue) Tj T* (imagery, and pairs cleanly with gated 384-d NLP representations without fabricating cross-continent multimodal joins.) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.05098 .45098 .466667 RG
+.75 w
+n 0 50.4 m 522.72 50.4 l S
+n 0 0 m 522.72 0 l S
+n 0 0 m 0 50.4 l S
+n 522.72 0 m 522.72 50.4 l S
+Q
+Q
+Q
+q
+1 0 0 1 50.64 282 cm
+Q
+q
+1 0 0 1 50.64 259.8 cm
+q
+.105882 .211765 .364706 rg
+BT 1 0 0 1 0 3 Tm /F2 11.2 Tf 14.2 TL (5. Verified References \(Overleaf/references.bib\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 199.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 10 47.9 Tm /F1 8.1 Tf 11.2 TL -10 0 Td ([1] Rugamer et al. \(2024\), SSDR, Am. Stat. 78\(1\):88-99, doi:10.1080/00031305.2022.2164054 \(OA: rugamer2024ssdr.pdf\). [2] Rugamer) Tj T* 10 0 Td (\(2023\), PHO, ICML PMLR 202:29291-29305 \(OA: rugamer2023pho.pdf\). [3] Rugamer et al. \(2023\), deepregression, JSS 105\(2\):1-31,) Tj T* -0.056007 Tw (doi:10.18637/jss.v105.i02. [4] Kopper et al. \(2021\), PEM, arXiv:2011.05824 \(OA: kopper2021pem.pdf\). [5] Rugamer et al. \(2024\), Functional) Tj T* 0 Tw (SSDR, NeurIPS, arXiv:2410.05430 \(OA: rugamer2024functional.pdf\). [6] Xu et al. \(2023\), Multimodal Transformers Survey, IEEE TPAMI) Tj T* (45\(10\):12113-12132, doi:10.1109/TPAMI.2023.3275156 \(OA: xu2023multimodal.pdf\).) Tj T* ET
+Q
+Q
+ 
+endstream
 endobj
 xref
-0 11
+0 12
 0000000000 65535 f 
 0000000073 00000 n 
-0000000114 00000 n 
-0000000221 00000 n 
-0000000333 00000 n 
-0000000526 00000 n 
-0000000720 00000 n 
-0000000788 00000 n 
-0000001071 00000 n 
-0000001136 00000 n 
-0000004152 00000 n 
+0000000124 00000 n 
+0000000231 00000 n 
+0000000343 00000 n 
+0000000448 00000 n 
+0000000642 00000 n 
+0000000836 00000 n 
+0000000904 00000 n 
+0000001246 00000 n 
+0000001311 00000 n 
+0000006134 00000 n 
 trailer
 <<
 /ID 
-[<cfc7c080eddd8135956062357ecfa61c><cfc7c080eddd8135956062357ecfa61c>]
+[<93e22f7b8a62063486a16c8b2ad63a89><93e22f7b8a62063486a16c8b2ad63a89>]
 % ReportLab generated PDF document -- digest (http://www.reportlab.com)
 
-/Info 7 0 R
-/Root 6 0 R
-/Size 11
+/Info 8 0 R
+/Root 7 0 R
+/Size 12
 >>
 startxref
-5170
+14437
 %%EOF

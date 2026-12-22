@@ -2,7 +2,7 @@
 %“Œ‹ž ReportLab Generated PDF document http://www.reportlab.com
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R
+/F1 2 0 R /F2 3 0 R /F3 4 0 R
 >>
 endobj
 2 0 obj
@@ -17,7 +17,12 @@ endobj
 endobj
 4 0 obj
 <<
-/Contents 8 0 R /MediaBox [ 0 0 612 792 ] /Parent 7 0 R /Resources <<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+5 0 obj
+<<
+/Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 /Trans <<
 
@@ -25,50 +30,459 @@ endobj
   /Type /Page
 >>
 endobj
-5 0 obj
-<<
-/PageMode /UseNone /Pages 7 0 R /Type /Catalog
->>
-endobj
 6 0 obj
 <<
-/Author (\(anonymous\)) /CreationDate (D:20261221180615+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261221180615+00'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
-  /Subject (\(unspecified\)) /Title (\(anonymous\)) /Trapped /False
+/Contents 11 0 R /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
 >>
 endobj
 7 0 obj
 <<
-/Count 1 /Kids [ 4 0 R ] /Type /Pages
+/PageMode /UseNone /Pages 9 0 R /Type /Catalog
 >>
 endobj
 8 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2937
+/Author (Nishan Das) /CreationDate (D:20261222141556+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261222141556+00'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
+  /Subject (\(unspecified\)) /Title (Proper Scoring Rules, Calibration, Uncertainty Decomposition, and Perambalur Grounding) /Trapped /False
+>>
+endobj
+9 0 obj
+<<
+/Count 2 /Kids [ 5 0 R 6 0 R ] /Type /Pages
+>>
+endobj
+10 0 obj
+<<
+/Length 6680
 >>
 stream
-Gatm=8TPeC'#+6EjCpr0"0GmDY[\/F`j0D`$QqNC6C1SK5ZtcSe_QDY@=J*$=hT>r@J%DL+jjRg<pocpaWVTFa8Co0U3BNsr8<[sdWA6EDtu4QV:"qcIpY5/arn(f5)!l^ffliP#()l+N+W;N9alSOOE.>H"*:b746ZEEZ91)8#@uLoi!t._$T^71R?#;)l.(#Hj3cJBd5UoBIWg0&*aX4>T?][ZcaDL8C%QOmH8V4aS=arfBR"joDJWYC+4taqLZ'[VVH<6drL0V@C&/XPI>Q9[epDhSA_hBAY2#Tfq>jaETP'%.Yk:gBf4UdZ*2gj*\2K7hE1sV'e23";XjRB4b?3mIH8"B[4%aR^gr,AYdR`XiW3fZN8>NSH]7UKj7<0X4;U_nrb&dh#qcN=_:M\djkP1=f@6WGEg`*au&<c-Bj#2Q!r4jBG/"OjGcdJ=m.<I%P1tPksa/N#A$Nc<FGp2jLXq+dl%^05`kZ$@"b=&0nMmZ)E9!TQO>@rS!<^8X5Sdhm'U&O`NIF86NIi2r?bGBR0J(eV"naW[0Cer+oo\`2`N+qi>A_1iL5M*gm$Wk("1DY-bRM8po7D,LqXDNX)aRZ)&0oP6d`9KgM6=oC&fn6MI\IF><>\t\2r;=F%#>J4r3AfYa':^Dh%U,nf.hD$uThiSJnG5#EFERm>(J@V%'T5(TEtoQV8OQFT7C4u-^J%*2M)<Ha>*Q75>"FL$8h.CA?-p1q2_%jRTd#q<>"0\hEf86%c12?>>nPCU<Id?#XNCUe3nJ=k&_#FtBa:`:\)?MF+]YV'C*e*H?VK+GOtnXhfC7Odr(\cp+QnG!)Z<d[#^gJ>Sjlmr)FR%bUW+f;9/5J[LqZHg=RqKu@^QhNFntFrokS?8[@G&'T5Q;Ggh!OMPVQoc$AIAHku?fMTW-92.C*Er@c>dc3BauA*p$;FOA:*I=';oS=VtgQbpkHa3,'h9-%rP*cuo6<$cN`FWSd#-^DE)7CUW?tI>h1[Z`Tg;#>FT8WK<jI.Cp<U`n^YN%#o8"2D.uiba*8c@RUIu,$tX.;iZ_\/(>S$#Dq,W$9OWt"Q:P^;TfA;8@HW;2Nrp,NXkZ.V@R[f10\;Y#kcZ.[oVg`X(Y)XW_eQKaY=!HMcf1[nV[j!RaR`>mCB.NG9;hm<+JhOXGeEOS+-P)V@e'LAM3Wr9.5:GW1^589Ls?M09RQ-T3(gdE8q[_P\"*1)$u90U\#^mEe,2Dd0CuX)4b=gQW8b]XUoJ-_:09718aeKGuO'>drGDJoCb-Ymr71)25#Tc<Q.`O=(1eT7MV,,>h=W=S]Od%E%I3s$ZUf@Z#$_mQS,m/btoo^f!R7lGtQ=lCWh'$lYc8(Ju@gEoBm#jd-@JbSks;3/DVh$<*@"6Znd(3Rj-4%p-U-kh]NHpV%b_DNj<[?K-p'GW,*"#VN1Vf)IZ`!-#2@$ATO;P"ie=J))rRTC.u[.g03pIRCkuqkm*nV3.!a6hiQ:+58=<>O,c4^_$:I<Su.`(&+(7hbLZAk`,4F`d!<5\R?U,HmSo(F>g&'pNc2[D\"B@YWB1EO(T:s3p0br3H6Gnh73B@_(-*d1/@:WJG0i>eM]<(rMZa>*!P*nmk/LJ(9?<H@7A+4[!$u#oQ=^HEJYemc295M6QUS3+Tucf+D'"I?VL'!r?\gV=b;erE7BIHNmhLWM?KI;Q`@@/MG]c0Fdheql>C9Hm(_n'[ZDQk[bY%RSgD\^Ma0>]8J:R_EH=8`PnE]9idKJ!4pDY;NlL^4;s2e.F-]-q*rQk!s9&=I61aBF9YE@gLRu$O;Sjkui&KQ]n$Dna[(PJ<NVQ?pP:;IY8L$-'*6iB3QVl@:8,mnJ2Z&[J<ep1S0\*)?.m@[d(C_2M6fhchH<m:Q9>"(Ai(>T%(>ZTcN)0TK"@/Rm)dr@8Z*$0k[E*!*d<1+cCfcJ?BBfRhf@sQQa5Tti;M0,'Hh'cd=m-H,W+pZ3fT##D,8"nET6^:2P'm/^n[$W$7,DG5QV5d;k1Ah"(*<[=Rq'5n\bIL"a7P:(0Tkp-tr!e(?CMEkKkQf8<_+</_?P&(PH*noI00"/QgaX']bW.fK!006qI>7&_&5Zd/)6S0h3%d$`o=mPO5Kt+-S&T'*n$f@!6.N2AL89lK'3b(;rnsb=%k*q;-PkB)S4^\gI];U8+#LSm0ZOW=eY=ss+1?o)fN>"X7l8Eb^c4Dum<A_$s.>f9g48QX!4PBsZVZrd:1(V/p0;JaroE.D!(f`XkW(C`.[:q=%lDTMFQ]o*W"VAB^q/+4['2E-2@?aZl!g:-WEWZSYJ'3bD)Vkc,?rc9D6_QIhmS6>W\)H\[SV$L\4>q=kLU)#fZaI">K.J<pGmp/nJb$7=J+J$[*KsShJ[HX6X_$K][&+=RG`:,,EQO;\JrKU:2N-$h8Yl^9XXc#)YP$CV:a^Q*#c6;o]gIX<W0bk3VPIUodXd*83uo&RCjUt1[U`2%U`0KgWe:RGrC0dB"Z<rJ6[^A2sNJ<E9-J(MRN'Z<;F1BTuqa9F5ds)H!d<q`^D:+A(*5?`+&H]9kDY;1$10LQC6%aT&4r)X:1b9/TSPDpEKsoC![G#CMqk7g3^muHch/:nGE0L'ilX6l;r24!,8SPG^Q8uq/kNFl(fbnr5)NNc$`eZCd/cD\!FE0Sg71`pW\qJD'i-!gDN+4_kpPF'BZEcin`-Ve^NY'cfr8Z4B"C#1RCns)oo@1igVXW^mj4J&0U3Q?$Li8>@=3*9-j^N@=<dr25SZr6%+O&'5Jao.?1o3-OGYopM(EgR#5)sm`#$^EK7'b0Vf3*`%E;8UGeYph_4K<<72mW^=Zu2-$dP-FTu6a8F[FoSE[%3FrjrRT]aW.H';gK3SAT-p+'Os[*M#E=_^\ZUX=ndO:VJ-R7CG_MRIL@`3:41Y"TY/4[Z#5Yu&R2h##4n/ASm2g:8_XKnVGQ5d1.t]-jF5~>endstream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 7.8 Tf 9.36 TL ET
+.392157 .454902 .545098 rg
+BT 1 0 0 1 44.64 30.24 Tm (LR_04 | Maize Multimodal SSDR Literature Synthesis \(Commit c4a77b9 | Dec 22, 2026\)) Tj T* ET
+BT 1 0 0 1 527.463 30.24 Tm (Page 1 of 2) Tj T* ET
+Q
+q
+1 0 0 1 50.64 735.4 cm
+q
+BT 1 0 0 1 0 2.5 Tm 11 TL /F2 8.5 Tf .05098 .45098 .466667 rg (LITERATURE SYNTHESIS 04 | CALIBRATION, UQ & PERAMBALUR GROUNDING) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 694.4 cm
+q
+.105882 .211765 .364706 rg
+BT 1 0 0 1 0 23.5 Tm /F2 15.5 Tf 19.5 TL (Proper Scoring Rules, Calibration, Uncertainty Decomposition, and) Tj T* (Perambalur Grounding) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 679.9 cm
+q
+.392157 .454902 .545098 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (Maize Multimodal SSDR | Verified against GitHub commit c4a77b9 \(Notebooks 00-05\) | Dec 22, 2026) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 672.9 cm
+q
+1 w
+1 J
+.105882 .211765 .364706 RG
+n 0 0 m 510.72 0 l S
+Q
+Q
+q
+1 0 0 1 50.64 650.7 cm
+q
+.105882 .211765 .364706 rg
+BT 1 0 0 1 0 3 Tm /F2 11.2 Tf 14.2 TL (1. Proper Scoring Rules, Calibration, and Variance Decomposition) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 565.7 cm
+q
+BT 1 0 0 1 0 71.4 Tm 2.21312 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (Point accuracy and MSE fail to penalize overconfident errors or assess tail-risk probabilities needed for fungicide) Tj T* 0 Tw 2.143543 Tw (scheduling. Gneiting & Raftery \(2007\) formalize strictly proper scoring rules where the true conditional distribution) Tj T* 0 Tw .831508 Tw (uniquely minimizes expected loss: Negative Log-Likelihood \(NLL\), Ranked Probability Score \(RPS\) for ordinal grades,) Tj T* 0 Tw .122057 Tw (Brier score, and Continuous Ranked Probability Score \(CRPS\) for count and continuous forecasts. Expected Calibration) Tj T* 0 Tw .624 Tw (Error \(ECE\) audits alignment between predicted confidence and empirical frequency, while Quadratic Weighted Kappa) Tj T* 0 Tw (\(QWK\) measures ordinal agreement under quadratic distance weighting.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 506.2 cm
+q
+BT 1 0 0 1 0 44.4 Tm 3.3888 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (To separate irreducible observation noise \(aleatoric variance: E_m[Var\(Y | x, theta_m\)]\) from model ignorance) Tj T* 0 Tw .55296 Tw (\(epistemic variance: Var_m\(E[Y | x, theta_m]\)\), we train M-seed deep ensembles \(Lakshminarayanan et al., 2017\) and) Tj T* 0 Tw 1.266667 Tw (apply post-hoc temperature scaling \(eta_i / T, T > 0\) strictly inside validation folds so calibration never alters ordinal) Tj T* 0 Tw (ranking or leaks test labels.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 484 cm
+q
+BT 1 0 0 1 0 3 Tm 14.2 TL /F2 11.2 Tf .105882 .211765 .364706 rg (2. Consolidated Uncertainty & Calibration Results Across All Runs) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 439.5 cm
+q
+BT 1 0 0 1 0 30.9 Tm 1.3408 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (Each benchmark below is labeled by its exact experimental scope so early smoke checks, real US vision runs, and) Tj T* 0 Tw 14.59413 Tw (Perambalur environmental forecasts are never conflated \(Notebooks 00-05; dashboard at) Tj T* 0 Tw /F3 9.6 Tf (Experiments/perambalur_maize_decision_dashboard.html) Tj /F1 9.6 Tf (\):) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.64 300.8 cm
+q
+.105882 .211765 .364706 rg
+n 0 133.2 522.72 -18 re f*
+1 1 1 rg
+n 0 115.2 522.72 -28.8 re f*
+.945098 .960784 .976471 rg
+n 0 86.4 522.72 -28.8 re f*
+1 1 1 rg
+n 0 57.6 522.72 -28.8 re f*
+.945098 .960784 .976471 rg
+n 0 28.8 522.72 -28.8 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4.5 119 cm
+q
+BT 1 0 0 1 0 2.2 Tm 10.4 TL /F2 8.2 Tf 1 1 1 rg (Run & Explicit Scope) Tj T* ET
+Q
+Q
+q
+1 0 0 1 159.3 119 cm
+q
+BT 1 0 0 1 0 2.2 Tm 10.4 TL /F2 8.2 Tf 1 1 1 rg (Headline Proper Scores & QWK) Tj T* ET
+Q
+Q
+q
+1 0 0 1 342.9 119 cm
+q
+BT 1 0 0 1 0 2.2 Tm 10.4 TL /F2 8.2 Tf 1 1 1 rg (Calibration & Variance Decomposition) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 90.2 cm
+q
+BT 1 0 0 1 0 13.2 Tm 10.6 TL /F2 8 Tf .176471 .215686 .282353 rg (Early T4 Smoke Test) Tj /F1 8 Tf ( \(NB03, synthetic) Tj T* (n=160, 3 seeds, 6 ep\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 159.3 90.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (QWK 0.7228 | NLL 1.2866 RPS 0.3846 | Brier) Tj T* (0.6405) Tj T* ET
+Q
+Q
+q
+1 0 0 1 342.9 90.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (ECE 0.2964 \(uncalibrated smoke\) Aleatoric) Tj T* (1.8570 | Epistemic 0.0471) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 61.4 cm
+q
+BT 1 0 0 1 0 13.2 Tm 10.6 TL /F2 8 Tf .176471 .215686 .282353 rg (App 1 Real CD) Tj (&) Tj (S Full Archive) Tj /F1 8 Tf ( \(NB05,) Tj T* (n=1,074 unique, nested 5-fold\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 159.3 61.4 cm
+q
+BT 1 0 0 1 0 13.2 Tm 10.6 TL /F1 8 Tf .176471 .215686 .282353 rg (QWK ) Tj /F2 8 Tf (0.8692) Tj /F1 8 Tf ( | MAE ) Tj /F2 8 Tf (0.3296) Tj /F1 8 Tf ( NLL 0.8134 | RPS) Tj T* (0.2497 | Brier 0.4728) Tj T* ET
+Q
+Q
+q
+1 0 0 1 342.9 61.4 cm
+q
+BT 1 0 0 1 0 13.2 Tm 10.6 TL /F1 8 Tf .176471 .215686 .282353 rg (Nested TS mean T*=0.8551 | ECE 0.1140) Tj T* (15-member ens: Aleat. ) Tj /F2 8 Tf (0.5340) Tj /F1 8 Tf (, Epist. ) Tj /F2 8 Tf (0.0653) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 32.6 cm
+q
+BT 1 0 0 1 0 13.2 Tm 10.6 TL /F2 8 Tf .176471 .215686 .282353 rg (App 2 Perambalur 4-API Ordinal) Tj /F1 8 Tf ( \(2025) Tj T* (test n=1,436, ) Tj /F2 8 Tf (weather proxy) Tj /F1 8 Tf (\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 159.3 32.6 cm
+q
+BT 1 0 0 1 0 13.2 Tm 10.6 TL /F1 8 Tf .176471 .215686 .282353 rg (GAM_CLM_5Seed_TS: NLL ) Tj /F2 8 Tf (1.4273) Tj /F1 8 Tf ( RPS ) Tj /F2 8 Tf (0.5672) Tj /F1 8 Tf  T* (| Brier ) Tj /F2 8 Tf (0.7409) Tj /F1 8 Tf ( | MAE 0.8586) Tj T* ET
+Q
+Q
+q
+1 0 0 1 342.9 32.6 cm
+q
+BT 1 0 0 1 0 13.2 Tm 10.6 TL /F1 8 Tf .176471 .215686 .282353 rg (ECE ) Tj /F2 8 Tf (0.0603) Tj /F1 8 Tf ( \(57-85% lower than tree baselines;) Tj T* (LightGBM ECE 0.3899, NLL 2.2083\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 3.8 cm
+q
+BT 1 0 0 1 0 13.2 Tm 10.6 TL /F2 8 Tf .176471 .215686 .282353 rg (App 2 Perambalur 4-API Count) Tj /F1 8 Tf ( \(2025) Tj T* (test n=1,436, 0..7 wet days\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 159.3 3.8 cm
+q
+BT 1 0 0 1 0 13.2 Tm 10.6 TL /F1 8 Tf .176471 .215686 .282353 rg (BetaBinomial_1Seed CRPS ) Tj /F2 8 Tf (1.1411) Tj /F1 8 Tf ( 5Seed) Tj T* (CRPS 1.1423 \(vs. trees 1.3058-1.3925\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 342.9 3.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (12.5-18.0% CRPS reduction over CatBoost,) Tj T* (RandomForest, XGBoost, and LightGBM) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.796078 .835294 .882353 RG
+.35 w
+n 0 133.2 m 522.72 133.2 l S
+n 0 0 m 522.72 0 l S
+n 0 0 m 0 133.2 l S
+n 522.72 0 m 522.72 133.2 l S
+n 0 115.2 m 522.72 115.2 l S
+n 0 86.4 m 522.72 86.4 l S
+n 0 57.6 m 522.72 57.6 l S
+n 0 28.8 m 522.72 28.8 l S
+n 154.8 0 m 154.8 133.2 l S
+n 338.4 0 m 338.4 133.2 l S
+Q
+Q
+Q
+ 
+endstream
+endobj
+11 0 obj
+<<
+/Length 7414
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 7.8 Tf 9.36 TL ET
+.392157 .454902 .545098 rg
+BT 1 0 0 1 44.64 30.24 Tm (LR_04 | Maize Multimodal SSDR Literature Synthesis \(Commit c4a77b9 | Dec 22, 2026\)) Tj T* ET
+BT 1 0 0 1 527.463 30.24 Tm (Page 2 of 2) Tj T* ET
+Q
+q
+1 0 0 1 50.64 732.2 cm
+q
+BT 1 0 0 1 0 3 Tm 14.2 TL /F2 11.2 Tf .105882 .211765 .364706 rg (3. Perambalur Regional Grounding & Geographic Forensics) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 660.7 cm
+q
+BT 1 0 0 1 0 57.9 Tm 3.401143 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (Track 2 anchors agro-climatic modeling in Perambalur district, Tamil Nadu \(bounding box 10.90-11.50 deg N,) Tj T* 0 Tw 1.896369 Tw (78.67-79.50 deg E; TNAU District Agriculture Plan, 2018\), focusing on three maize-producing blocks: ) Tj /F2 9.6 Tf (Perambalur) Tj /F1 9.6 Tf (,) Tj T* 0 Tw .405 Tw /F2 9.6 Tf (Veppanthattai) Tj /F1 9.6 Tf (, and ) Tj /F2 9.6 Tf (Alathur) Tj /F1 9.6 Tf ( \(note: Veppur appears only as the northeast bounding-box corner label, not a fourth focus) Tj T* 0 Tw .9888 Tw (block\). Legacy Drive CSVs \() Tj /F3 9.6 Tf (locations.csv) Tj /F1 9.6 Tf ( and early NASA POWER extracts\) fell in West Godavari/Eluru, Andhra) Tj T* 0 Tw (Pradesh \(15-18 deg N, 79-83 deg E\) and were quarantined so wrong-state meteorology never enters Track 2.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 587.7 cm
+q
+BT 1 0 0 1 0 57.9 Tm .913477 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (The verified 4-API Perambalur dataset merges NASA POWER AG, Open-Meteo ERA5-Land, NASA POWER satellite) Tj T* 0 Tw 3.662769 Tw (wetness/cloud/PAR, and ISRIC SoilGrids 250 m WCS \(0-30 cm texture closure 99.93-100.05% after masking) Tj T* 0 Tw 1.17952 Tw (zero-valued urban/water pixels\) into N=7,220 daily rows \(31 features, 0 missing; Train 2021-2023 n=4,320, Val 2024) Tj T* 0 Tw .212267 Tw (n=1,464, Test 2025 n=1,436\). All targets in App 2 are explicitly labeled an ) Tj /F2 9.6 Tf (environmental leaf-wetness risk proxy) Tj /F1 9.6 Tf ( \(T -) Tj T* 0 Tw (T_dew <) Tj (= 4 deg C or RH >) Tj (= 80% or rain >) Tj (= 3 h\), not field-measured lesion severity.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 565.5 cm
+q
+.105882 .211765 .364706 rg
+BT 1 0 0 1 0 3 Tm /F2 11.2 Tf 14.2 TL (4. Full-Year Sentinel-2 Cloud Bottleneck vs. Sentinel-1 SAR Audit) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 453.5 cm
+q
+BT 1 0 0 1 0 98.4 Tm .976941 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (Paginating all 12 months of Sentinel-2 L2A tile ) Tj /F3 9.6 Tf (44PKT) Tj /F1 9.6 Tf ( across 2021-2025 \(894 total scenes\) showed 58.5% of annual) Tj T* 0 Tw 1.533257 Tw (scenes exceed 40% cloud cover, rising to 54-78% during May-December. In November \(peak Northeast monsoon\),) Tj T* 0 Tw -0.122274 Tw (77.9% of optical scenes were cloudy, leaving only ) Tj /F2 9.6 Tf (4 clear \() Tj (<) Tj (20% cloud\) Sentinel-2 scenes across 5 years) Tj /F1 9.6 Tf ( \(64 clear 10) Tj T* 0 Tw .1734 Tw (m COG patches: mean NDVI 0.283, EVI 0.324\). By contrast, cloud-penetrating Sentinel-1 RTC SAR delivered ) Tj /F2 9.6 Tf (229 total) Tj T* 0 Tw 1.611323 Tw (scenes) Tj /F1 9.6 Tf ( including ) Tj /F2 9.6 Tf (18 cloud-free November acquisitions) Tj /F1 9.6 Tf (. In a causal backward ) Tj /F3 9.6 Tf (merge_asof) Tj /F1 9.6 Tf ( Orbit-92 ablation \(22) Tj T* 0 Tw -0.0128 Tw (dates, 88 rows\), adding VV/VH/RVI improved ) Tj /F3 9.6 Tf (RandomForest) Tj /F1 9.6 Tf ( \(CRPS 1.3337 to 1.3169\) and remained neutral for SSDR) Tj T* 0 Tw 2.635886 Tw (\(Beta-Binomial CRPS 1.1423 to 1.1438; CLM RPS 0.5672 to 0.5665\), consistent with predicting an atmospheric) Tj T* 0 Tw (leaf-wetness target already well observed by ERA5-Land.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.64 343.6 cm
+q
+.105882 .211765 .364706 rg
+n 0 104.4 522.72 -18 re f*
+1 1 1 rg
+n 0 86.4 522.72 -28.8 re f*
+.945098 .960784 .976471 rg
+n 0 57.6 522.72 -28.8 re f*
+1 1 1 rg
+n 0 28.8 522.72 -28.8 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4.5 90.2 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.2 Tf 10.4 TL (Satellite / Forensics Dimension) Tj T* ET
+Q
+Q
+q
+1 0 0 1 152.1 90.2 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.2 Tf 10.4 TL (Verified Metric \(2021-2025, Tile 44PKT\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 342.9 90.2 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.2 Tf 10.4 TL (Operational Implication) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 72 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (Sentinel-2 L2A Full-Year Optical) Tj T* ET
+Q
+Q
+q
+1 0 0 1 152.1 61.4 cm
+q
+BT 1 0 0 1 0 13.2 Tm 10.6 TL /F1 8 Tf .176471 .215686 .282353 rg (894 scenes; 58.5% >) Tj (40% cloud \(Nov 77.9%, 4) Tj T* (clear\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 342.9 61.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (Optical NDVI alone misses peak monsoon) Tj T* (canopy shifts.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 43.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (Sentinel-1 RTC Cloud-Free SAR) Tj T* ET
+Q
+Q
+q
+1 0 0 1 152.1 32.6 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (229 scenes total; 18 cloud-free in Nov \(Orbit 92: 22) Tj T* (dates\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 342.9 32.6 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (Maintains uninterrupted monsoon revisit) Tj T* (cadence.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 3.8 cm
+q
+BT 1 0 0 1 0 13.2 Tm 10.6 TL /F1 8 Tf .176471 .215686 .282353 rg (SoilGrids 250 m WCS & Legacy) Tj T* (Quarantine) Tj T* ET
+Q
+Q
+q
+1 0 0 1 152.1 3.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (Texture closure 99.93-100.05%; AP CSVs) Tj T* (quarantined) Tj T* ET
+Q
+Q
+q
+1 0 0 1 342.9 3.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (Removes urban zero artifacts and wrong-state) Tj T* (data.) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.796078 .835294 .882353 RG
+.35 w
+n 0 104.4 m 522.72 104.4 l S
+n 0 0 m 522.72 0 l S
+n 0 0 m 0 104.4 l S
+n 522.72 0 m 522.72 104.4 l S
+n 0 86.4 m 522.72 86.4 l S
+n 0 57.6 m 522.72 57.6 l S
+n 0 28.8 m 522.72 28.8 l S
+n 147.6 0 m 147.6 104.4 l S
+n 338.4 0 m 338.4 104.4 l S
+Q
+Q
+Q
+q
+1 0 0 1 50.64 338.6 cm
+Q
+q
+1 0 0 1 44.64 275.4 cm
+q
+.909804 .956863 .952941 rg
+n 0 63.2 522.72 -63.2 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 9 6 cm
+q
+BT 1 0 0 1 0 42.1 Tm 12.8 TL /F2 9.1 Tf .105882 .211765 .364706 rg (Key Synthesis Takeaway:) Tj /F1 9.1 Tf ( Deep ensembles and nested temperature scaling confirm that App 1 errors stem mostly from) Tj T* (natural grade-boundary noise \(aleatoric 0.5340 vs. epistemic 0.0653\), while Track 2 SSDR cuts Perambalur 2025 ECE by) Tj T* (57-85% and documents the exact monsoon cloud gap motivating Sentinel-1 SAR for future ground-truthed canopy) Tj T* (monitoring.) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.05098 .45098 .466667 RG
+.75 w
+n 0 63.2 m 522.72 63.2 l S
+n 0 0 m 522.72 0 l S
+n 0 0 m 0 63.2 l S
+n 522.72 0 m 522.72 63.2 l S
+Q
+Q
+Q
+q
+1 0 0 1 50.64 269.4 cm
+Q
+q
+1 0 0 1 50.64 247.2 cm
+q
+.105882 .211765 .364706 rg
+BT 1 0 0 1 0 3 Tm /F2 11.2 Tf 14.2 TL (5. Verified References \(Overleaf/references.bib\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 209.6 cm
+q
+BT 1 0 0 1 10 25.5 Tm -10 0 Td 11.2 TL /F1 8.1 Tf .176471 .215686 .282353 rg ([1] Gneiting & Raftery \(2007\), Strictly Proper Scoring Rules, JASA 102\(477\):359-378, doi:10.1198/016214506000001437. [2]) Tj T* 10 0 Td (Lakshminarayanan et al. \(2017\), Deep Ensembles, NeurIPS 30 \(OA: lakshminarayanan2017ensembles.pdf\). [3] Centre for Agricultural and) Tj T* (Rural Development Studies, TNAU \(2018\), District Agriculture Plan: Perambalur District, Coimbatore, India.) Tj T* ET
+Q
+Q
+ 
+endstream
 endobj
 xref
-0 9
+0 12
 0000000000 65535 f 
 0000000073 00000 n 
-0000000114 00000 n 
-0000000221 00000 n 
-0000000333 00000 n 
-0000000526 00000 n 
-0000000594 00000 n 
-0000000877 00000 n 
-0000000936 00000 n 
+0000000124 00000 n 
+0000000231 00000 n 
+0000000343 00000 n 
+0000000448 00000 n 
+0000000642 00000 n 
+0000000836 00000 n 
+0000000904 00000 n 
+0000001257 00000 n 
+0000001322 00000 n 
+0000008054 00000 n 
 trailer
 <<
 /ID 
-[<73e0fdb1d8de220e7c58e8a74b4494f3><73e0fdb1d8de220e7c58e8a74b4494f3>]
+[<c582f5328f048f4589f379f8a0864a87><c582f5328f048f4589f379f8a0864a87>]
 % ReportLab generated PDF document -- digest (http://www.reportlab.com)
 
-/Info 6 0 R
-/Root 5 0 R
-/Size 9
+/Info 8 0 R
+/Root 7 0 R
+/Size 12
 >>
 startxref
-3964
+15520
 %%EOF

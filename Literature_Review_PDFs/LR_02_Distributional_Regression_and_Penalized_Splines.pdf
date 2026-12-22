@@ -2,7 +2,7 @@
 %“Œ‹ž ReportLab Generated PDF document http://www.reportlab.com
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R
+/F1 2 0 R /F2 3 0 R /F3 4 0 R
 >>
 endobj
 2 0 obj
@@ -17,17 +17,12 @@ endobj
 endobj
 4 0 obj
 <<
-/Contents 9 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
 >>
 endobj
 5 0 obj
 <<
-/Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
+/Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 /Trans <<
 
@@ -37,57 +32,713 @@ endobj
 endobj
 6 0 obj
 <<
-/PageMode /UseNone /Pages 8 0 R /Type /Catalog
+/Contents 11 0 R /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
 >>
 endobj
 7 0 obj
 <<
-/Author (\(anonymous\)) /CreationDate (D:20261221180615+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261221180615+00'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
-  /Subject (\(unspecified\)) /Title (\(anonymous\)) /Trapped /False
+/PageMode /UseNone /Pages 9 0 R /Type /Catalog
 >>
 endobj
 8 0 obj
 <<
-/Count 2 /Kids [ 4 0 R 5 0 R ] /Type /Pages
+/Author (Nishan Das) /CreationDate (D:20261222141556+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261222141556+00'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
+  /Subject (\(unspecified\)) /Title (Distributional Regression, Penalized Splines, and Severity-Matched Heads) /Trapped /False
 >>
 endobj
 9 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2851
+/Count 2 /Kids [ 5 0 R 6 0 R ] /Type /Pages
 >>
-stream
-Gatm=CNn5u')eD/;.#VD1UbZJnmbccj95Z!!k)5A1R[@3V7,2J;B*$.@*\cH^"n"f`5Z=7j<U&AXmYJc\#O<PLMZlJk&1eE*DPb>F,(a%-8T\R<gP/rF?2GWEo<0<rOt/Q;W%.!]8K05@eFSf0Q>/)>e`?GbP$=-fVN\=JCU09"4-OP&n?3R#5W@PFucJOq:XhNF?"P13i16gJ'LeRd)G+9b86qk[kGk"bNIBO/%=-.n`4Y02P-EZ+.gsQbP,pMnFc@spb>K,e)XSIjZEBfDeX.J2O6D#V/FWHGC?ce@F+?Pm[39_.ncG)2Uo-oTdN0<WL2h9O9phY`9/RN$=DNZQK+##`^:Xt,EZrq-C0=,R>(bFQ&2VaEQo`5O>9f4bkCGDCiAMuI\3\or+j2t^['Xl]4O-W_JJ.C(\eaEKon,f'QKEcY],oNQsLb=S<(^-3asVB"A@q`L\h'uIo/%J3uSpU\d4>f-t;ee0D.&'a*F1F//'t4c:)cems*\SJ!f7VQ:n\(J$fr^d>NXq4<@FFfE9H=):<^+b)Tc2r3LW,E#61U)8A0I?-!S%-$+Bmo?sm;6;dSlh-Gnup^1Mq/N@$TQL$WEn+jAJ)g:k\.pr\cc\.%-EbGoh9pRt3$,:-Pi=sc[B>B.r+XK6H@917O>FAeJ>,FCr5t3Vd<lAZ#7?S8_]&Z/s[*<^hkK!UNrJP1n6n(n5d!(qa%/`qBQGr2@h-dBZgEbp<9]:XCl35LY.TO8OVD8a>Ct0kTc#5oFP4qnCCU7('^+iQD.uQl+5$aQ_YZlrP/nH(q79;(m[f*8IKZU2%F0&UY[,)M*j$=)]L!?N@7P(jh,0g1Hkk/^pLRYYGCKb6Iq`&'\N#pC4KSsQ6MW`_.Q`)iihf,+I];:fEA[1r^L-9%=Y3AD0_N[1(Ed43YW7ccI.'\j_@M#6L2,R8>cPP4_OdSm2!5m;!9]G`:1LO\5AaNukm9&2%nCq(9I?Lg\<LP>H<RIpkQ2iCF0q9h"a@OTXNAG7F6QfJ=JT)h:O8u0j=/5ui!*I?SNgnrs>jtJ59)<7VBnpHWe>L8h9:cp`7cVP(16D5LB\!d;/1Qsq!qTNY/QOoth-dEjOY+ZR(VUeU=j#FJj*gplp:\IQs!U1C(:(V3XY\r+;X4#ra&6LW*=29<`lU?<_fRB6<!U<VJ5'r,(@[\=ffh4J?B`G'_s4e`?l,m\#1K!!"A:UeS1-ftV8-$@@B%V`)9[0.#S>_t+Um8R\X]R6\H"o]oTY3NTVGRB'EEWJK]dtf!"<Vg[rfS;U=sD3X3l1I3SKG[8D\MfQ<_mL+d*=_P4>rC;\`.\To4qk8T6@Q.Es[_<Bg?i,3dHp:Zr^'XZ'9Ci^(C>:lI5NZ973fl:<8ninNie7+qb67YH(RjGAJ-?ZHo+$0lcbnS)rIlI)9+BSmr4mtA^C@NW_)mdNF(<Jc2EHI#<C:3*i`a=N\3i54Ag3ao(LS97#iZIb`lY)lAlj9!V[nYqU@5'2`2n8Zrl>[*071\,i'F21;fg5dU$,b;f)Sn!0BMST9hfHIXfR#qZj@"G$QqF#Vfh]P^5Qqi&F+d'i.7DTE.'9rbtPR>keWn?!.Y&mR`,Mn*'5sB_&3iaH+Z?R9C*S%MtSTL#XiGfk-Znp\c;8E<&%&#R<L]:DO$72Gdr[CP&Vd^Zp5,>5%McTMZR$_ScS+J&&:jYWDVO>4hi;+C\nYqc)A@oTDik_oL:7FQVN@CC6F,oA:mE3dg"Nffum&-,T:G+jIdl]dqhR/sC=fu9/p1Gr&FWO*%G`Xa5$]Lu&/P7\+K[0[;-L#K@U+!u7Ip?T")T2N$T3ufX@=+KBl1XQnBkhVo0V%+;?:uCsRDu)I%N;mWCT=6fJceCp[AbCg:uQu5EfXkLPE>+Q*.UV%BUW='RNkf;n,cS3BnEmH8Mh`%f'5(A2cgC)Q&Ogs*;[/?FN[I`r9P>n/u:$3J<j0X#R+'N6#*]T,Fmp&/='fd0o9!F)b7f6VJI^ndlKq`,93>C#@!8/:C4!\`,2F4\'(#5KC07U1bTO!3AZ@&a#uc+JqO'44?Il2=a9VL;0%Is?*mJ[O]ca2ZHHG*GZ,PUIf]i;YC/f]4n%7@eomdJp^B\>!N5H;J\G#KrD'QlMQ1:NoID-;Ll&1`"jeu8MVR?1]1f:Ff8VKu@"!_"Id;,(iqU*Sp$I=u761]M+&o#gY?4X$<3n8\c-bT11TY$4]NJj_/j;u4P`H6.GG!MiZe)hXP*gFU$/:u^J7>WfFRO>K4WL2'[V;!ES#s!HDn>e>E+s6,@(6j_`u?3/r;@YU\sH8_*P1/0fIU"7F#VFq)X6_Zp/9bq=baSgV'f_]Zb#PZ(,"C2(Q5aQEP9*+_.`G2RB^Ft*pmX4T%6beG?jl"qbV6Zf^Z;"`O1Gc?7B`oh,H4KUq6WSBpp:Q#%c685()^DoJ36N\!\tR)mR;d%sqNg@;'\IVA7Rcl*j-8(k"_,DFBH3`UNQGVXFb,=cWc)jiVF8qg#t9)q:KKZJ#2K!P,t#h?.?HGn;6.j?f3D7[pHUaXY6>l!Leg$#;4ld82VS<*GN)djLl<&=oe$5P4+9r($6B]0D)Rf=IWgTKUer5O><Ai8kCh">=VDZ(TbB#g#UPmF[k\`qYar@8Q9i(!`DQbNWYnR/W4/7V;$NN7YeqSGTYS")V;W+K"VaSe`t#pV=0g`SA5,1ct#_[6?.ZV3\cZGce5Se%iRAkr.1#iV2qpeM":o2(8I!^k0r(Hr%N=L%2Wf!\:F<9CZ#snu^aNQNQs$9m^AZ4_;Yh>+RT=poO`C_Wq$.Y&6UQe[KO(h1d$;gUJkR4&Ef5f#?29c5t%_0Or(%1\P_`$bg$u9A^c:_>aPhDtIW~>endstream
 endobj
 10 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 467
+/Length 6922
 >>
 stream
-Gar>BbAQ)X']&X:c>ji"(bj1dh<!$`W@Cn>r<(Qh,A/]RJ4VSIT5-429neOR\G&+q#]Nrkn(e-%[O<4#KL@me.&PAj_Y:K`/]>1u$W\coCX0:2$<:3'1iI-5B$5Bt,M[6pYV/*noTj3)?F*8`CBhUa\12aSUS`qqc^+,d6RpTX7au]D<2]rR$)/V0@[%B9c2'MP$*NStK#t.M.8;eb+tIKta'cN4a(]O:Z9F[5c5s)J=S$E*hnGb3a^NIm)r*E.R)6+$a'a84c8Zd&2<*UbDfP8f,%Q(^qrcj=X>_c&0UWWpc:3aV9=@pSgs*MaA*D&PqbVb4,?mnslTE1O<r&#Hg^+ZE"Z-#&mkN%h-]]S+2bL`S`.`4NLH-J\'5'(SZfYZh(4Y^*PG#D*@,+!<i>CgRm"/rc:UJ[js.o+[@(Z$S.]HDM`[`V[L$'OHL%kM(*7O"(*WBUG;h<p1GA*FB~>endstream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 7.8 Tf 9.36 TL ET
+.392157 .454902 .545098 rg
+BT 1 0 0 1 44.64 30.24 Tm (LR_02 | Maize Multimodal SSDR Literature Synthesis \(Commit c4a77b9 | Dec 22, 2026\)) Tj T* ET
+BT 1 0 0 1 527.463 30.24 Tm (Page 1 of 2) Tj T* ET
+Q
+q
+1 0 0 1 50.64 735.4 cm
+q
+BT 1 0 0 1 0 2.5 Tm 11 TL /F2 8.5 Tf .05098 .45098 .466667 rg (LITERATURE SYNTHESIS 02 | DISTRIBUTIONAL REGRESSION & SPLINES) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 694.4 cm
+q
+.105882 .211765 .364706 rg
+BT 1 0 0 1 0 23.5 Tm /F2 15.5 Tf 19.5 TL (Distributional Regression, Penalized Splines, and Severity-Matched) Tj T* (Heads) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 679.9 cm
+q
+.392157 .454902 .545098 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (Maize Multimodal SSDR | Verified against GitHub commit c4a77b9 \(Notebooks 00-05\) | Dec 22, 2026) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 672.9 cm
+q
+1 w
+1 J
+.105882 .211765 .364706 RG
+n 0 0 m 510.72 0 l S
+Q
+Q
+q
+1 0 0 1 50.64 650.7 cm
+q
+.105882 .211765 .364706 rg
+BT 1 0 0 1 0 3 Tm /F2 11.2 Tf 14.2 TL (1. From Conditional Mean Regression to Full Distributional Modeling) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 552.2 cm
+q
+BT 1 0 0 1 0 84.9 Tm 1.732431 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (Conventional regression and classification models estimate a single conditional mean or unordered softmax vector,) Tj T* 0 Tw .768686 Tw (overlooking heteroscedasticity, ordinal threshold geometry, overdispersed counts, and exact boundary mass at 0 or 1.) Tj T* 0 Tw .730971 Tw (Generalized Additive Models \(Wood, 2017\) express the mean through penalized smooth functions of covariates, while) Tj T* 0 Tw .462171 Tw (Generalized Additive Models for Location, Scale and Shape \(GAMLSS; Rigby & Stasinopoulos, 2005; Stasinopoulos et) Tj T* 0 Tw 1.03872 Tw (al., 2018\) and Bayesian distributional regression \(Umlauf & Kneib, 2018\) generalize this structure to every parameter) Tj T* 0 Tw 1.067657 Tw (theta_k of a parametric distribution. Transformation-based neural extensions such as ) Tj /F3 9.6 Tf (deeptrafo) Tj /F1 9.6 Tf ( \(Kook et al., 2024\)) Tj T* 0 Tw (similarly estimate full conditional distributions with monotonic link constraints.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 479.2 cm
+q
+BT 1 0 0 1 0 57.9 Tm .353506 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (For ordinal plant pathology scales \(Grades 1 to 5\), McCullagh \(1980\) introduced cumulative link models \(CLM\) where a) Tj T* 0 Tw 1.0068 Tw (latent linear predictor eta_i maps to cumulative class probabilities via strictly ordered thresholds alpha_1 < alpha_2 <) Tj T* 0 Tw .3984 Tw (alpha_3 < alpha_4, ensuring P\(Y_i <) Tj (= c | eta_i\) = sigma\(alpha_c - eta_i\) for c in {1, 2, 3, 4}. Unlike unordered softmax,) Tj T* 0 Tw .18432 Tw (CLM respects severity distance and avoids assigning high probability to non-adjacent grades when uncertainty sits near) Tj T* 0 Tw (a grade boundary.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 457 cm
+q
+.105882 .211765 .364706 rg
+BT 1 0 0 1 0 3 Tm /F2 11.2 Tf 14.2 TL (2. Support-Matched Distributional Heads in PyTorch 2.x) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 412.5 cm
+q
+BT 1 0 0 1 0 30.9 Tm 3.125908 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (Following CRAN archival of R ) Tj /F3 9.6 Tf (deepregression) Tj /F1 9.6 Tf (, our PyTorch 2.x library \(Notebooks 00-05\) implements three) Tj T* 0 Tw 2.8304 Tw (support-matched distributional heads in ) Tj /F3 9.6 Tf (float32) Tj /F1 9.6 Tf ( \(with mixed precision disabled inside likelihood evaluations for) Tj T* 0 Tw (numerical stability\):) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.64 249.6 cm
+q
+.105882 .211765 .364706 rg
+n 0 157.4 522.72 -18 re f*
+1 1 1 rg
+n 0 139.4 522.72 -50 re f*
+.945098 .960784 .976471 rg
+n 0 89.4 522.72 -50 re f*
+1 1 1 rg
+n 0 39.4 522.72 -39.4 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4.5 143.2 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.2 Tf 10.4 TL (Distributional Head) Tj T* ET
+Q
+Q
+q
+1 0 0 1 108.9 143.2 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.2 Tf 10.4 TL (Target Support) Tj T* ET
+Q
+Q
+q
+1 0 0 1 189.54 143.2 cm
+q
+BT 1 0 0 1 0 2.2 Tm 10.4 TL /F2 8.2 Tf 1 1 1 rg (Parameterization & Stability Controls) Tj T* ET
+Q
+Q
+q
+1 0 0 1 373.14 143.2 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.2 Tf 10.4 TL (Primary Validation Run) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 114.4 cm
+q
+BT 1 0 0 1 0 13.2 Tm 10.6 TL /F2 8 Tf .176471 .215686 .282353 rg (CumulativeLinkHead) Tj /F1 8 Tf  T* (\(Proportional Odds CLM\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 108.9 114.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (Ordinal grades c in) Tj T* ({1..5} or {0..4}) Tj T* ET
+Q
+Q
+q
+1 0 0 1 189.54 93.2 cm
+q
+BT 1 0 0 1 0 34.4 Tm 10.6 TL /F1 8 Tf .176471 .215686 .282353 rg (Ordered cutpoints alpha_1 < alpha_2 < alpha_3) Tj T* (< alpha_4 via positive softplus increments) Tj T* (\(alpha_c = alpha_{c-1} + softplus\(delta_c\)\);) Tj T* (prevents G1/G5 collapse.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 373.14 103.8 cm
+q
+BT 1 0 0 1 0 23.8 Tm 10.6 TL /F1 8 Tf .176471 .215686 .282353 rg (App 1 CD) Tj (&) Tj (S \(n=1,074\): QWK 0.8692,) Tj T* (99.4% +/-1 grade; App 2 ordinal: ECE) Tj T* (0.0603.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 64.4 cm
+q
+BT 1 0 0 1 0 13.2 Tm 10.6 TL /F2 8 Tf .176471 .215686 .282353 rg (BetaBinomialHead) Tj /F1 8 Tf  T* (\(Overdispersed Count\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 108.9 64.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (Bounded counts Y) Tj T* (in {0..m} \(m=7\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 189.54 43.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 34.4 Tm /F1 8 Tf 10.6 TL (Jointly models mean rate mu = sigmoid\(eta_mu\)) Tj T* (and concentration/dispersion phi =) Tj T* (softplus\(eta_phi\) via exact lgamma log-PMF;) Tj T* (captures weather streaks.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 373.14 64.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (App 2B Perambalur 2025 test \(n=1,436\):) Tj T* (CRPS 1.1411 \(12.5-18.0% below trees\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 14.4 cm
+q
+BT 1 0 0 1 0 13.2 Tm 10.6 TL /F2 8 Tf .176471 .215686 .282353 rg (ZOIBHead) Tj /F1 8 Tf  T* (\(Zero-One-Inflated Beta\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 108.9 14.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (Leaf-area) Tj T* -0.1 Tw (proportion Y in [0, 1]) Tj T* 0 Tw ET
+Q
+Q
+q
+1 0 0 1 189.54 3.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 23.8 Tm /F1 8 Tf 10.6 TL (4-parameter mixture: p_0 \(healthy mass\), p_1) Tj T* (\(total necrosis mass\), and Beta\(mu, phi\) on \(0,) Tj T* (1\); avoids log\(0\) singularities.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 373.14 14.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 13.2 Tm /F1 8 Tf 10.6 TL (Verified in 15/15 unit tests \(12/12 core in) Tj T* (2.95 s\); ready for pixel-mask cohorts.) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.796078 .835294 .882353 RG
+.35 w
+n 0 157.4 m 522.72 157.4 l S
+n 0 0 m 522.72 0 l S
+n 0 0 m 0 157.4 l S
+n 522.72 0 m 522.72 157.4 l S
+n 0 139.4 m 522.72 139.4 l S
+n 0 89.4 m 522.72 89.4 l S
+n 0 39.4 m 522.72 39.4 l S
+n 104.4 0 m 104.4 157.4 l S
+n 185.04 0 m 185.04 157.4 l S
+n 368.64 0 m 368.64 157.4 l S
+Q
+Q
+Q
+ 
+endstream
+endobj
+11 0 obj
+<<
+/Length 10953
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 7.8 Tf 9.36 TL ET
+.392157 .454902 .545098 rg
+BT 1 0 0 1 44.64 30.24 Tm (LR_02 | Maize Multimodal SSDR Literature Synthesis \(Commit c4a77b9 | Dec 22, 2026\)) Tj T* ET
+BT 1 0 0 1 527.463 30.24 Tm (Page 2 of 2) Tj T* ET
+Q
+q
+1 0 0 1 50.64 732.2 cm
+q
+.105882 .211765 .364706 rg
+BT 1 0 0 1 0 3 Tm /F2 11.2 Tf 14.2 TL (3. Penalized Spline Bases and Train-Only DRO Penalty Calibration) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 687.7 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 30.9 Tm /F1 9.6 Tf 13.5 TL .377354 Tw (In agricultural epidemiology, temperature, humidity, dew-point depression, and leaf color exert smooth nonlinear effects) Tj T* 0 Tw .006857 Tw (while spatial location and monsoon seasonality vary continuously across space and calendar boundaries. Our structured) Tj T* 0 Tw (design matrix X_aug combines four basis families:) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 655.2 cm
+q
+BT 1 0 0 1 13 17.4 Tm -8 0 Td 1.0537 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (\177 ) Tj /F2 9.6 Tf (Linear & Cubic B-Splines:) Tj /F1 9.6 Tf ( Z-scored linear covariates paired with cubic B-splines orthogonalized against [1, x] so) Tj T* 0 Tw 8 0 Td (linear and nonlinear components remain identifiable.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 624.2 cm
+q
+BT 1 0 0 1 13 17.4 Tm -8 0 Td 3.596431 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (\177 ) Tj /F2 9.6 Tf (Thin-Plate Regression Splines \(Wood, 2003\):) Tj /F1 9.6 Tf ( Smooth 2D spatial surfaces f_sp\(lat, lon\) over Perambalur) Tj T* 0 Tw 8 0 Td (coordinates without arbitrary knot grids.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 593.2 cm
+q
+BT 1 0 0 1 13 17.4 Tm -8 0 Td -0.124706 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (\177 ) Tj /F2 9.6 Tf (Cyclic B-Splines \(DOY period = 365\):) Tj /F1 9.6 Tf ( Enforces value and derivative continuity between December 31 and January 1) Tj T* 0 Tw 8 0 Td (across multi-year monsoon records.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 535.2 cm
+q
+BT 1 0 0 1 13 44.4 Tm -8 0 Td -0.052 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (\177 ) Tj /F2 9.6 Tf (Demmler-Reinsch Orthogonalization \(DRO\):) Tj /F1 9.6 Tf ( Smoothing penalties lambda_j are solved strictly on the training fold to) Tj T* 0 Tw 8 0 Td .324047 Tw (match target effective degrees of freedom, adding \(1/2\) beta^T S_full beta to mean training NLL. On the Perambalur) Tj T* 0 Tw .295573 Tw (Track 2 training split \(2021-2023, n=4,320\), DRO calibrated spatial TPS at df=1.50 \(lambda=0.0160\) and cyclic DOY) Tj T* 0 Tw (at df=3.50 \(lambda=3.2106\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 513 cm
+q
+.105882 .211765 .364706 rg
+BT 1 0 0 1 0 3 Tm /F2 11.2 Tf 14.2 TL (4. Empirical Verification: App 2B Count Forecasting \(2025 Perambalur Test\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 441.5 cm
+q
+BT 1 0 0 1 0 57.9 Tm 1.8528 Tw 13.5 TL /F1 9.6 Tf .176471 .215686 .282353 rg (In Notebook 05 \() Tj /F3 9.6 Tf (05_real_india_maize_ssdr_application.ipynb) Tj /F1 9.6 Tf (\), we evaluated forward 7-day leaf-wetness) Tj T* 0 Tw .622464 Tw (day counts \(0 to 7 days satisfying T - T_dew <) Tj (= 4 deg C or RH >) Tj (= 80% or rain >) Tj (= 3 h; an environmental weather-risk) Tj T* 0 Tw .25856 Tw (proxy, not observed disease severity\) across 4 live APIs \(NASA POWER AG, Open-Meteo ERA5-Land, NASA POWER) Tj T* 0 Tw .367624 Tw (satellite wetness, ISRIC SoilGrids 250 m WCS; N=7,220 rows, 31 features, 0 missing; Train 2021-2023, Val 2024, Test) Tj T* 0 Tw (2025 n=1,436; visualized in ) Tj /F3 9.6 Tf (Experiments/perambalur_maize_decision_dashboard.html) Tj /F1 9.6 Tf (\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44.64 298.4 cm
+q
+.105882 .211765 .364706 rg
+n 0 137.6 522.72 -28.4 re f*
+1 1 1 rg
+n 0 109.2 522.72 -18.2 re f*
+.945098 .960784 .976471 rg
+n 0 91 522.72 -18.2 re f*
+1 1 1 rg
+n 0 72.8 522.72 -18.2 re f*
+.945098 .960784 .976471 rg
+n 0 54.6 522.72 -18.2 re f*
+1 1 1 rg
+n 0 36.4 522.72 -18.2 re f*
+.945098 .960784 .976471 rg
+n 0 18.2 522.72 -18.2 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4.5 113 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 12.6 Tm /F2 8.2 Tf 10.4 TL (App 2B Count Model \(2025 Test, n=1,436, 0..7) Tj T* (Wet Days\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 202.5 113 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 12.6 Tm /F2 8.2 Tf 10.4 TL (CRPS \(Lower) Tj T* (Better\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 278.1 123.4 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.2 Tf 10.4 TL (RMSE) Tj T* ET
+Q
+Q
+q
+1 0 0 1 329.94 123.4 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.2 Tf 10.4 TL (MAE) Tj T* ET
+Q
+Q
+q
+1 0 0 1 381.78 123.4 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.2 Tf 10.4 TL (NLL) Tj T* ET
+Q
+Q
+q
+1 0 0 1 433.62 113 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 12.6 Tm /F2 8.2 Tf 10.4 TL (CRPS Gain vs.) Tj T* (Baseline) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 94.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F2 8 Tf 10.6 TL (SSDR_MultiAPI_BetaBinomial_1Seed) Tj T* ET
+Q
+Q
+q
+1 0 0 1 202.5 94.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F2 8 Tf 10.6 TL (1.1411) Tj T* ET
+Q
+Q
+q
+1 0 0 1 278.1 94.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F2 8 Tf 10.6 TL (1.9888) Tj T* ET
+Q
+Q
+q
+1 0 0 1 329.94 94.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F2 8 Tf 10.6 TL (1.6484) Tj T* ET
+Q
+Q
+q
+1 0 0 1 381.78 94.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (2.0176) Tj T* ET
+Q
+Q
+q
+1 0 0 1 433.62 94.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (Reference \(Best\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 76.6 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (SSDR_MultiAPI_BetaBinomial_5Seed) Tj T* ET
+Q
+Q
+q
+1 0 0 1 202.5 76.6 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (1.1423) Tj T* ET
+Q
+Q
+q
+1 0 0 1 278.1 76.6 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (1.9926) Tj T* ET
+Q
+Q
+q
+1 0 0 1 329.94 76.6 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (-) Tj T* ET
+Q
+Q
+q
+1 0 0 1 381.78 76.6 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F2 8 Tf 10.6 TL (2.0168) Tj T* ET
+Q
+Q
+q
+1 0 0 1 433.62 76.6 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (+0.1% vs. 1-Seed) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 58.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (CatBoost Regressor) Tj T* ET
+Q
+Q
+q
+1 0 0 1 202.5 58.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (1.3058) Tj T* ET
+Q
+Q
+q
+1 0 0 1 278.1 58.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (2.2017) Tj T* ET
+Q
+Q
+q
+1 0 0 1 329.94 58.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (-) Tj T* ET
+Q
+Q
+q
+1 0 0 1 381.78 58.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (-) Tj T* ET
+Q
+Q
+q
+1 0 0 1 433.62 58.4 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (SSDR 12.6% lower) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 40.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (RandomForest Regressor) Tj T* ET
+Q
+Q
+q
+1 0 0 1 202.5 40.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (1.3337) Tj T* ET
+Q
+Q
+q
+1 0 0 1 278.1 40.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (-) Tj T* ET
+Q
+Q
+q
+1 0 0 1 329.94 40.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (-) Tj T* ET
+Q
+Q
+q
+1 0 0 1 381.78 40.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (-) Tj T* ET
+Q
+Q
+q
+1 0 0 1 433.62 40.2 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (SSDR 14.4% lower) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 22 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (XGBoost Regressor) Tj T* ET
+Q
+Q
+q
+1 0 0 1 202.5 22 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (1.3359) Tj T* ET
+Q
+Q
+q
+1 0 0 1 278.1 22 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (-) Tj T* ET
+Q
+Q
+q
+1 0 0 1 329.94 22 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (-) Tj T* ET
+Q
+Q
+q
+1 0 0 1 381.78 22 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (-) Tj T* ET
+Q
+Q
+q
+1 0 0 1 433.62 22 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (SSDR 14.6% lower) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4.5 3.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (LightGBM Regressor) Tj T* ET
+Q
+Q
+q
+1 0 0 1 202.5 3.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (1.3925) Tj T* ET
+Q
+Q
+q
+1 0 0 1 278.1 3.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (2.3026) Tj T* ET
+Q
+Q
+q
+1 0 0 1 329.94 3.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (-) Tj T* ET
+Q
+Q
+q
+1 0 0 1 381.78 3.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (-) Tj T* ET
+Q
+Q
+q
+1 0 0 1 433.62 3.8 cm
+q
+.176471 .215686 .282353 rg
+BT 1 0 0 1 0 2.6 Tm /F1 8 Tf 10.6 TL (SSDR 18.0% lower) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.796078 .835294 .882353 RG
+.35 w
+n 0 137.6 m 522.72 137.6 l S
+n 0 0 m 522.72 0 l S
+n 0 0 m 0 137.6 l S
+n 522.72 0 m 522.72 137.6 l S
+n 0 109.2 m 522.72 109.2 l S
+n 0 91 m 522.72 91 l S
+n 0 72.8 m 522.72 72.8 l S
+n 0 54.6 m 522.72 54.6 l S
+n 0 36.4 m 522.72 36.4 l S
+n 0 18.2 m 522.72 18.2 l S
+n 198 0 m 198 137.6 l S
+n 273.6 0 m 273.6 137.6 l S
+n 325.44 0 m 325.44 137.6 l S
+n 377.28 0 m 377.28 137.6 l S
+n 429.12 0 m 429.12 137.6 l S
+Q
+Q
+Q
+q
+1 0 0 1 50.64 293.4 cm
+Q
+q
+1 0 0 1 44.64 243 cm
+q
+.909804 .956863 .952941 rg
+n 0 50.4 522.72 -50.4 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 9 6 cm
+q
+BT 1 0 0 1 0 29.3 Tm 12.8 TL /F2 9.1 Tf .105882 .211765 .364706 rg (Key Synthesis Takeaway:) Tj /F1 9.1 Tf ( Modeling overdispersion directly via ) Tj /F3 9.1 Tf (BetaBinomialHead) Tj /F1 9.1 Tf ( reduced 2025 Perambalur count) Tj T* (CRPS by 12.5-18.0% relative to gradient-boosted trees, while softplus-constrained ) Tj /F3 9.1 Tf (CumulativeLinkHead) Tj /F1 9.1 Tf ( \(alpha_1 < ... <) Tj T* (alpha_4\) eliminated extreme-grade collapse and delivered the best ordinal NLL, RPS, Brier, and ECE on Track 2.) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.05098 .45098 .466667 RG
+.75 w
+n 0 50.4 m 522.72 50.4 l S
+n 0 0 m 522.72 0 l S
+n 0 0 m 0 50.4 l S
+n 522.72 0 m 522.72 50.4 l S
+Q
+Q
+Q
+q
+1 0 0 1 50.64 237 cm
+Q
+q
+1 0 0 1 50.64 214.8 cm
+q
+.105882 .211765 .364706 rg
+BT 1 0 0 1 0 3 Tm /F2 11.2 Tf 14.2 TL (5. Verified References \(Overleaf/references.bib\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 50.64 154.8 cm
+q
+BT 1 0 0 1 10 47.9 Tm -10 0 Td 11.2 TL /F1 8.1 Tf .176471 .215686 .282353 rg ([1] Rigby & Stasinopoulos \(2005\), GAMLSS, JRSS-C 54\(3\):507-554, doi:10.1111/j.1467-9876.2005.00510.x. [2] Stasinopoulos et al. \(2018\),) Tj T* 10 0 Td (Stat. Modelling 18\(3-4\):248-273, doi:10.1177/1471082X18759144. [3] Umlauf & Kneib \(2018\), Stat. Modelling 18\(3-4\):219-247,) Tj T* (doi:10.1177/1471082X18759140 \(OA: umlauf2018bayesian.pdf\). [4] Wood \(2003\), Thin Plate Regression Splines, JRSS-B 65\(1\):95-114,) Tj T* (doi:10.1111/1467-9868.00374; Wood \(2017\), GAMs \(2nd ed., CRC Press\). [5] McCullagh \(1980\), JRSS-B 42\(2\):109-127. [6] Kook et al.) Tj T* (\(2024\), deeptrafo, JSS 111\(10\):1-36, doi:10.18637/jss.v111.i10.) Tj T* ET
+Q
+Q
+ 
+endstream
 endobj
 xref
-0 11
+0 12
 0000000000 65535 f 
 0000000073 00000 n 
-0000000114 00000 n 
-0000000221 00000 n 
-0000000333 00000 n 
-0000000526 00000 n 
-0000000720 00000 n 
-0000000788 00000 n 
-0000001071 00000 n 
-0000001136 00000 n 
-0000004078 00000 n 
+0000000124 00000 n 
+0000000231 00000 n 
+0000000343 00000 n 
+0000000448 00000 n 
+0000000642 00000 n 
+0000000836 00000 n 
+0000000904 00000 n 
+0000001243 00000 n 
+0000001308 00000 n 
+0000008282 00000 n 
 trailer
 <<
 /ID 
-[<27af8fac29dcadd49403f03365273bcb><27af8fac29dcadd49403f03365273bcb>]
+[<dc56b60592b07cdca8f796ee3ddecaec><dc56b60592b07cdca8f796ee3ddecaec>]
 % ReportLab generated PDF document -- digest (http://www.reportlab.com)
 
-/Info 7 0 R
-/Root 6 0 R
-/Size 11
+/Info 8 0 R
+/Root 7 0 R
+/Size 12
 >>
 startxref
-4636
+19288
 %%EOF
