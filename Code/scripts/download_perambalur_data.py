@@ -1,11 +1,7 @@
-"""Download REAL Track 2 Perambalur environmental data (weather, soil, advisory text) and metadata registries.
+"""Download Track 2 Perambalur weather (NASA POWER), soil (ISRIC SoilGrids WCS), and IMD GKMS bulletin.
 
-Strictly enforces Two-Track scientific integrity:
-- Every coordinate is asserted inside Perambalur district (10.90-11.50 N, 78.67-79.50 E).
-- Legacy Andhra Pradesh (West Godavari, 16.75-17.02 N, 81.25-81.61 E) coordinates are quarantined.
-- Uses ISRIC SoilGrids 250m WCS (EPSG:152160 / +proj=igh), NOT the paused REST API.
-- Computes strictly causal weather rolling lag features ending at t-1 via .shift(1).
-- Never joins Perambalur environmental data to US/lab Track 1 leaf images.
+Asserts coordinates stay inside 10.90-11.50 N, 78.67-79.50 E and uses .shift(1)
+for all rolling weather lags. Raw SoilGrids GeoTIFFs are cached under Data/Raw/.
 """
 
 from __future__ import annotations
@@ -67,11 +63,11 @@ def load_verified_perambalur_grid(cfg: dict) -> tuple[pd.DataFrame, pd.DataFrame
     grid_path = META_DIR / "perambalur_grid.csv"
     grid_df = pd.read_csv(grid_path)
 
-    assert grid_df["latitude"].between(bbox["lat_min"], bbox["lat_max"]).all(), "Lat outside Perambalur bbox!"
-    assert grid_df["longitude"].between(bbox["lon_min"], bbox["lon_max"]).all(), "Lon outside Perambalur bbox!"
+    assert grid_df["latitude"].between(bbox["lat_min"], bbox["lat_max"]).all(), "Lat outside Perambalur bbox"
+    assert grid_df["longitude"].between(bbox["lon_min"], bbox["lon_max"]).all(), "Lon outside Perambalur bbox"
     assert not (
         grid_df["latitude"].between(16.50, 17.50) & grid_df["longitude"].between(81.00, 82.00)
-    ).any(), "Legacy AP coordinate leaked into Perambalur grid!"
+    ).any(), "Legacy AP coordinate leaked into Perambalur grid"
 
     focus_points = grid_df[grid_df["type"].isin(["district_center", "block_focus"])].reset_index(drop=True)
     return grid_df, focus_points

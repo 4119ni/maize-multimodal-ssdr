@@ -1,13 +1,8 @@
-"""Download ALL 1,077 real CD&S/Dataset_Severity field maize photos via OSF REST API v2 (https://osf.io/s6ru5/).
+"""Download real OSF CD&S Dataset_Severity imagery (s6ru5; Ahmad et al., 2021).
 
-Why OSF API instead of Drive CLI:
-- Zero Drive shared-project rate-limit throttling.
-- Same official Purdue CD&S archive (Ahmad et al. 2021, arXiv:2110.12084; 1,077 NLS severity photos).
-- Streams each original JPEG in memory, extracts exact EXIF GPS (lat, lon) + DateTime + Make/Model,
-  computes exact SHA-256 of the raw bytes and perceptual dHash64 for leakage-free deduplication,
-  saves ONLY the 224x224 RGB JPEG to gitignored Data/Raw/CD&S_Severity_All_224/ (~20 MB total!),
-  and writes the complete tracked manifest to Data/Metadata/cds_all_1077_manifest.csv.
-- Resumable: skips any image already saved cleanly locally.
+Streams each JPEG in memory, extracts EXIF GPS/DateTime, computes SHA-256 and
+dHash64, saves 224x224 RGB JPEGs under gitignored Data/Raw/CD&S_Severity_All_224/,
+and writes Data/Metadata/cds_all_1077_manifest.csv. Resumable via existing CSV.
 """
 
 from __future__ import annotations
@@ -179,7 +174,7 @@ def main() -> None:
     df = pd.DataFrame(rows).sort_values(["grade_1_5", "orig_filename"]).reset_index(drop=True)
     df.to_csv(META_CSV, index=False)
     print(
-        f"\nDONE in {time.time()-t0:.1f}s! Saved {len(df)} photos -> {META_CSV}\n"
+        f"\nDone in {time.time()-t0:.1f}s: {len(df)} photos -> {META_CSV}\n"
         f"  Unique SHA-256: {df['sha256_orig'].nunique()} | Unique dHash64: {df['dhash64_hex'].nunique()}\n"
         f"  EXIF GPS present: {int(df['has_exif_gps'].sum())}/{len(df)}\n"
         f"  Lat range: [{df['exif_lat'].min()}, {df['exif_lat'].max()}] | Lon range: [{df['exif_lon'].min()}, {df['exif_lon'].max()}]\n"

@@ -1,11 +1,7 @@
-"""Application 2B: Real Sentinel-1 SAR (VV/VH/RVI) vs. Full-Year Sentinel-2 Optical + Causal SAR Fusion.
+"""Sentinel-1 RTC (VV/VH/RVI) vs. full-year Sentinel-2 44PKT comparison and causal SAR ablation.
 
-Directly answers the NE monsoon cloud-cover gap in Perambalur, Tamil Nadu:
-1. Compares FULL-YEAR (Jan-Dec 2021-2025) Sentinel-2 L2A tile 44PKT optical cloud cover
-   against cloud-penetrating Sentinel-1 RTC (C-band VV/VH radar, orbit 92) coverage.
-2. Tests strictly CAUSAL Sentinel-1 SAR fusion (backward merge_asof with allow_exact_matches=False
-   so ONLY past radar passes <= t-1 are ever visible at day t!) inside Application 2's
-   2025 Perambalur temporal test (Beta-Binomial CRPS + Cumulative Link NLL/RPS/ECE vs trees).
+Uses backward merge_asof(..., allow_exact_matches=False) so only SAR acquisitions
+strictly prior to day t enter the 2025 Perambalur leaf-wetness risk forecast.
 """
 
 from __future__ import annotations
@@ -56,7 +52,7 @@ def main() -> None:
     s1_cat = pd.read_csv(SAT / "perambalur_sentinel1_rtc_scenes.csv", parse_dates=["date"])
     s2_full = pd.read_csv(SAT / "perambalur_sentinel2_44pkt_fullyear_scenes.csv", parse_dates=["date"])
 
-    # Strictly causal backward join per point_id (allow_exact_matches=False -> only passes strictly before date t!)
+    # Backward merge_asof ensures only passes strictly before date t are joined.
     sar_cols = ["vv_db_50m", "vh_db_50m", "vh_vv_db_ratio", "rvi_50m"]
     sar_clean = sar_ts[["date", "point_id", *sar_cols]].rename(columns={"date": "sar_date"}).sort_values("sar_date")
     df = df.sort_values("date").reset_index(drop=True)
@@ -138,7 +134,7 @@ def main() -> None:
     comp_m.to_csv(METRICS / "app2_sar_vs_s2_monthly_coverage.csv", index=False)
 
     summary = {
-        "provenance": "REAL_SENTINEL1_RTC_SAR + FULL_YEAR_SENTINEL2_44PKT + 4API_PERAMBALUR (ZERO synthetic data)",
+        "provenance": "REAL_SENTINEL1_RTC_SAR + FULL_YEAR_SENTINEL2_44PKT + 4API_PERAMBALUR (no synthetic data)",
         "n_s1_rtc_scenes_2021_2025": int(len(s1_cat)),
         "n_s1_sar_patch_rows": int(len(sar_ts)),
         "n_s1_sar_dates": int(sar_ts["date"].nunique()),
@@ -156,7 +152,7 @@ def main() -> None:
     # 4-panel Publication Figure: SAR vs Full-Year Optical + Real VV/VH/RVI Dynamics + Fusion Ablation
     fig, axes = plt.subplots(2, 2, figsize=(14.4, 9.2), dpi=200)
 
-    # A: Full-Year Sentinel-2 Cloud Cover vs Clear % (Jan-Dec!)
+    # A: Full-year Sentinel-2 cloud cover vs clear % (Jan-Dec).
     axes[0, 0].bar(comp_m["month"], comp_m["s2_cloud_mean"], color="#737373", alpha=0.82, label="Mean S2 Cloud %")
     axes[0, 0].axhline(40, color="#cb181d", ls="--", lw=1.3, label="40% Optical Mask Limit")
     axes[0, 0].set_xticks(range(1, 13)); axes[0, 0].set_xlabel("Month (Full Year 2021–2025, Tile 44PKT)")
@@ -170,7 +166,7 @@ def main() -> None:
     w = 0.38
     xm = np.arange(1, 13)
     axes[0, 1].bar(xm - w/2, s2_clear_cnt.values, width=w, color="#fdae6b", label="Clear S2 Optical (<20% cloud)")
-    axes[0, 1].bar(xm + w/2, s1_all_cnt.values, width=w, color="#1b7837", label="All S1-RTC SAR (Cloud-Free!)")
+    axes[0, 1].bar(xm + w/2, s1_all_cnt.values, width=w, color="#1b7837", label="All S1-RTC SAR")
     axes[0, 1].set_xticks(xm); axes[0, 1].set_xlabel("Month (2021–2025 Total)")
     axes[0, 1].set_ylabel("Usable Scene Count")
     axes[0, 1].set_title(f"B. Cloud-Free Acquisitions: SAR (n={len(s1_cat)}) vs Clear Optical (n={int(s2_clear_cnt.sum())})")

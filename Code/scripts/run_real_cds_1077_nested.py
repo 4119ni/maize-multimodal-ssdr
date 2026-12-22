@@ -1,16 +1,7 @@
-"""Application 1 (Scaled to ALL 1,077 Real CD&S Photos + True Nested Temperature Scaling).
+"""App 1 full archive: OSF CD&S Dataset_Severity (1,077 files -> 1,074 unique) with nested 5-fold Group CV.
 
-100% REAL DATA from OSF s6ru5 (Ahmad et al. 2021, arXiv:2110.12084; Purdue ACRE, USA):
-- Scales from 100-photo sample -> ALL ~1,077 real Dataset_Severity/{one..five} field photos!
-- Runs on Apple Silicon MPS (or CUDA T4 / CPU automatically).
-- Eliminates even 1-df optimism via STRICT NESTED TEMPERATURE SCALING:
-  Inside every outer fold of 5-fold StratifiedGroupKFold (grouped by dHash64 Hamming <= 4),
-  an inner validation split fits the scalar T*_fold strictly without touching outer test folds.
-- Saves:
-    * Experiments/metrics/app1_real_cds_1077_all_models.csv
-    * Experiments/metrics/app1_real_cds_1077_summary.json
-    * Experiments/predictions/app1_real_cds_1077_oof_predictions.csv
-    * Experiments/figures/fig_app1_real_cds_1077_nested.png (+ copied to Overleaf/figures/)
+Inside each outer fold of StratifiedGroupKFold (dHash64 Hamming <= 4), an inner
+validation split fits the temperature scalar T* without touching the outer test fold.
 """
 
 from __future__ import annotations
@@ -282,13 +273,13 @@ def main() -> None:
     seeds = [42, 101, 202, 303, 404]
 
     for fi, (tr_full, te) in enumerate(outer_cv.split(np.zeros(len(df)), y, groups)):
-        # STRICT NESTED inner split inside tr_full (never touches outer te!)
+        # Inner split inside tr_full so temperature scaling never sees outer te.
         inner_cv = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=100 + fi)
         itr_rel, iva_rel = next(inner_cv.split(np.zeros(len(tr_full)), y[tr_full], groups[tr_full]))
         tr, va = tr_full[itr_rel], tr_full[iva_rel]
         print(f"  Outer Fold {fi+1}/5: tr={len(tr)}, inner_val={len(va)}, te={len(te)}")
 
-        # 1. Tree + Logistic baselines trained on FULL outer tr_full (fair comparison!)
+        # 1. Tree and logistic baselines on full outer tr_full
         pca_t = PCA(n_components=32, random_state=42)
         Xt_tr = np.hstack([pca_t.fit_transform(feats["ResNet18"][tr_full]), X_color[tr_full]]).astype(np.float32)
         Xt_te = np.hstack([pca_t.transform(feats["ResNet18"][te]), X_color[te]]).astype(np.float32)
@@ -336,7 +327,7 @@ def main() -> None:
         oof_p["SSDR_CLM_Fused_R18+Eff+ViT_5Seed_Raw"][te] = np.mean([probs_from_eta_and_cuts(et_s[si], cm, 1.0) for si in range(5)], axis=0)
         oof_p["SSDR_CLM_Fused_R18+Eff+ViT_5Seed_NestedTS"][te] = np.mean([probs_from_eta_and_cuts(et_s[si], cm, t_fold) for si in range(5)], axis=0)
 
-        # 5. TRUE Multimodal PHO: Leaf-Color B-Splines + ViT-Tiny (strict nested TS)
+        # 5. Leaf-color B-splines + ViT-Tiny via PHO
         ev_m, et_m, cm_m = [], [], []
         for s in seeds:
             ev_i, et_i, c_i, r_i, inv_i, sv_i, iv_i = fit_mm_pho_fold(Xc_tr, Xc_va, Xc_te, S_pen, pcs_tr["ViT_Tiny"], pcs_va["ViT_Tiny"], pcs_te["ViT_Tiny"], y[tr], l2_img=0.04, seed=s + fi * 19)
@@ -348,7 +339,7 @@ def main() -> None:
         oof_p["SSDR_MM_LeafColor+ViT_PHO_Raw"][te] = np.mean([probs_from_eta_and_cuts(et_m[si], cm, 1.0) for si in range(5)], axis=0)
         oof_p["SSDR_MM_LeafColor+ViT_PHO_NestedTS"][te] = np.mean([probs_from_eta_and_cuts(et_m[si], cm, t_fold) for si in range(5)], axis=0)
 
-        # 6. TRUE Multimodal PHO: Leaf-Color B-Splines + Fused 3-Backbone (ResNet18+EffNetB0+ViT)
+        # 6. Leaf-color B-splines + fused 3-backbone embeddings via PHO
         ev_m, et_m, cm_m = [], [], []
         for s in seeds:
             ev_i, et_i, c_i, r_i, inv_i, sv_i, iv_i = fit_mm_pho_fold(Xc_tr, Xc_va, Xc_te, S_pen, Zf_tr, Zf_va, Zf_te, y[tr], l2_img=0.10, seed=s + fi * 19)
@@ -393,7 +384,7 @@ def main() -> None:
     pred_df.to_csv(PREDS / "app1_real_cds_1077_oof_predictions.csv", index=False)
 
     summary = {
-        "provenance": "OSF_s6ru5_CDS_FULL_ARCHIVE (Ahmad et al. 2021, arXiv:2110.12084; Purdue ACRE USA; ZERO synthetic data; ZERO Perambalur join)",
+        "provenance": "OSF_s6ru5_CDS_FULL_ARCHIVE (Ahmad et al. 2021, arXiv:2110.12084; Purdue ACRE USA; no synthetic data; no Perambalur join)",
         "cv_scheme": "Nested 5-Fold StratifiedGroupKFold (dHash64 Hamming<=4 grouped; inner val fold fits T*_fold strictly without touching outer test fold)",
         "n_raw": int(n_raw),
         "n_sha256_unique": int(len(df)),

@@ -1,8 +1,7 @@
-"""Execute full Phase 6 & 7 Multimodal SSDR benchmark suite (Track 2 Real + Track 1 3-Modality) and generate all figures.
+"""Run Track 2 (NASA POWER-only) and Track 1 (synthetic 3-modality stress test) benchmark suite.
 
-Saves every metric strictly to Experiments/metrics/, test predictions to Experiments/predictions/,
-and 300-DPI publication figures to Experiments/figures/ (and copies key figures to Overleaf/figures/).
-Never overwrites Overleaf/sections/02_literature_review.tex or Literature_Review_PDFs/.
+Writes metrics to Experiments/metrics/, predictions to Experiments/predictions/,
+and figures to Experiments/figures/ (copying manuscript figures to Overleaf/figures/).
 """
 
 from __future__ import annotations
@@ -59,8 +58,8 @@ for d in [METRICS_DIR, PRED_DIR, FIG_DIR, OVERLEAF_FIG_DIR]:
 
 
 def run_track2_real_perambalur_experiments() -> dict:
-    """Track 2: 100% REAL Perambalur NASA POWER (2021-2025) + SoilGrids 250m WCS."""
-    print("\n================ TRACK 2: REAL PERAMBALUR DATA ================")
+    """Track 2: Perambalur NASA POWER (2021-2025) + SoilGrids 250m WCS."""
+    print("\n--- Track 2: Perambalur data ---")
     data = load_track2_perambalur_dataset(PROJECT_ROOT)
     tr, va, te = data["train_idx"], data["val_idx"], data["test_idx"]
     print(f"Rows: total={len(data['y_ord'])} | train(2021-23)={len(tr)} | val(2024)={len(va)} | test(2025)={len(te)}")

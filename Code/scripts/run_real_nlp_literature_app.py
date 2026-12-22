@@ -1,16 +1,4 @@
-"""Application 3: REAL Published India Maize Disease & Advisory NLP Pipeline (Transformers + Retrieval).
-
-Zero fake text, zero random projections:
-- Corpus: REAL peer-reviewed published abstracts/metadata fetched from Europe PMC REST API
-  (Data/text/india_maize_published_articles.csv) + LIVE IMD GKMS Perambalur Bulletin No. 75/2026!
-- Encoder: REAL pretrained HuggingFace Sentence-Transformer ('sentence-transformers/all-MiniLM-L6-v2'
-  via transformers, 384-d mean-pooled normalized embeddings, loaded ONCE for docs + queries).
-- Outputs:
-    * Real semantic retrieval top-5 published articles for Perambalur field queries
-    * Real disease/pest topic clustering & publication timeline
-    * Automated leakage-risk tag separating pre-observation weather advisories from static KB papers
-    * Saved CSV/JSON logs + publication figure Experiments/figures/fig_app3_real_nlp_corpus.png
-"""
+"""Europe PMC maize-disease corpus indexing and IMD bulletin audit using all-MiniLM-L6-v2."""
 
 from __future__ import annotations
 
@@ -77,7 +65,7 @@ def main() -> None:
     if imd_text:
         docs.append("IMD GKMS Perambalur Agromet Advisory Bulletin No 75 2026: " + imd_text[:2000])
 
-    # Leakage risk audit per Challenge 7
+    # Flag treatment-heavy abstracts as static KB to avoid label leakage.
     treatment_re = re.compile(r"\b(fungicide|spray|mancozeb|carbendazim|metalaxyl|fipronil|insecticide|resistance gene|qtl|control)\b", re.IGNORECASE)
     df["treatment_term_hits"] = [len(treatment_re.findall(t)) for t in (df["title"].fillna("") + " " + df["abstract"].fillna(""))]
     df["leakage_class"] = np.where(df["treatment_term_hits"] >= 2, "STATIC_RESEARCH_KB_ONLY", "RESEARCH_LITERATURE_CONTEXT")
@@ -89,7 +77,7 @@ def main() -> None:
         "Fall armyworm Spodoptera frugiperda whorl damage South India Tamil Nadu",
         "Maydis southern leaf blight Bipolaris maydis warm moist monsoon maize",
     ]
-    print(f"Encoding {len(docs)} real documents + {len(queries)} field queries in one pass...")
+    print(f"Encoding {len(docs)} documents + {len(queries)} queries...")
     all_embs, encoder_name = encode_texts_with_transformer(docs + queries)
     embs = all_embs[: len(docs)]
     q_embs = all_embs[len(docs) :]

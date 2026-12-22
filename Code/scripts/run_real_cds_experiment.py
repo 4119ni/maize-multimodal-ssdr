@@ -1,19 +1,8 @@
-"""Application 1 (Upgraded): REAL CD&S Field Maize Leaf Severity — 5-Fold Group CV + True Multimodal PHO.
+"""App 1 pilot: 100 CD&S Dataset_Severity photos, 5-fold StratifiedGroupKFold with color B-splines and PHO.
 
-100% REAL DATA, zero synthetic images, zero cross-continent Perambalur join:
-- Images: 100 unique DSLR field maize photos sampled from Drive
-  Nishan/Data/Image/CD&S/Dataset_Severity/{one,two,three,four,five}
-  (EXIF GPS verified: 40.472958 N, -86.993119 W -> Purdue ACRE, West Lafayette, USA, July 2020).
-- Why upgraded from our first single-split run (honest debugging log):
-  1. Single 60/20/20 split with an unregularized 64-unit MLP caused CumulativeLinkHead
-     cutpoint pinch (confusion matrix predicted ONLY G1 and G5 despite QWK=0.667).
-  2. Fix: 5-fold Group-Stratified CV over ALL 100 unique photos (dHash clusters kept together),
-     L2-regularized PCA+linear proportional-odds head (true SSDR link), faster cutpoint lr,
-     and symmetric initial cutpoint spacing [-1.8, -0.6, 0.6, 1.8].
-  3. Consistent ECE bin count (n_bins=10) everywhere across tables and calibration plots.
-  4. Added interpretable real pixel-level agronomic leaf traits (Excess Green ExG,
-     chlorotic-yellow fraction, necrotic-brown fraction, brightness/saturation) so we can run
-     TRUE Multimodal SSDR (Color B-Splines + ViT-Tiny via exact PHO!) on 100% REAL photos!
+Note: replaced an initial 60/20/20 MLP run that collapsed predictions to G1 and G5 by
+widening initial CLM cutpoints to [-1.8, -0.6, 0.6, 1.8], using an L2-regularized linear
+proportional-odds probe, and switching to grouped 5-fold CV.
 """
 
 from __future__ import annotations
@@ -254,7 +243,7 @@ def fit_mm_ssdr_pho_fold(
     y_tr: np.ndarray,
     seed: int = 42,
 ):
-    """TRUE real-data Multimodal SSDR: Color B-Splines + Deep ViT residual via exact PHO."""
+    """Leaf-color B-splines plus ViT-Tiny residual with post-hoc orthogonalization."""
     torch.manual_seed(seed)
     sc = StandardScaler()
     Zi_tr = sc.fit_transform(Z_img_tr).astype(np.float32)
@@ -400,7 +389,7 @@ def main() -> None:
             c_list.append(hd.cutpoints().detach().numpy())
         oof_cuts["Fused_R18+Eff+ViT"].append(np.mean(c_list, axis=0))
 
-        # 5. TRUE Real Multimodal SSDR: Interpretable Leaf-Color B-Splines + ViT-Tiny via EXACT PHO
+        # 5. Leaf-color B-splines + ViT-Tiny via PHO
         mm_etas_f, mm_cuts_f = [], []
         for s in seeds:
             et_m, ct_m, pr_m, ie_m, vs_m, vi_m = fit_mm_ssdr_pho_fold(
@@ -415,7 +404,7 @@ def main() -> None:
         oof_mm_eta[te] = np.mean(mm_etas_f, axis=0)
         oof_mm_cuts.append(np.mean(mm_cuts_f, axis=0))
 
-    # Evaluate all models across FULL 100-photo OOF predictions (consistent n_bins=10 ECE!)
+    # Evaluate all models across 100-photo OOF predictions (n_bins=10 ECE).
     rows = []
     for k, pr in oof_probs.items():
         rows.append({"model": k, **evaluate_ordinal_probs(pr, y)})
@@ -484,7 +473,7 @@ def main() -> None:
     pred_df.to_csv(PRED_DIR / "app1_real_cds_test_predictions.csv", index=False)
 
     summary = {
-        "provenance": "REAL_CDS_PURDUE_FIELD_PHOTOS (EXIF GPS: 40.472958 N, -86.993119 W; July 2020; ZERO synthetic data; ZERO Perambalur join)",
+        "provenance": "REAL_CDS_PURDUE_FIELD_PHOTOS (EXIF GPS: 40.472958 N, -86.993119 W; July 2020; no synthetic data; no Perambalur join)",
         "cv_scheme": "5-Fold StratifiedGroupKFold (dHash64 Hamming<=4 clusters kept together)",
         "debugging_fix_note": "Initial single-split 64-unit MLP pinched CLM cutpoints (predicted only G1/G5). Fixed via symmetric cutpoint init [-1.8,-0.6,0.6,1.8], PCA+L2 linear proportional-odds probe, real leaf-color B-splines + PHO, and 5-fold Group CV.",
         "n_raw": int(n_raw),
@@ -506,7 +495,7 @@ def main() -> None:
     }
     (METRICS_DIR / "app1_real_cds_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
-    # 4-panel Publication Figure (all labels match JSON identically!)
+    # 4-panel summary figure (labels match JSON values).
     fig, axes = plt.subplots(2, 2, figsize=(14.4, 9.4), dpi=200)
 
     montage = np.ones((224, 224 * 5, 3), dtype=np.uint8) * 255

@@ -1,19 +1,4 @@
-"""Fetch REAL India (Perambalur) multi-API environmental, satellite, and published article datasets.
-
-Zero fake data, zero API keys required:
-1. Open-Meteo ERA5-Land Historical API (2021-2025, 4 Perambalur blocks):
-   temperature, dew point, RH, rain, rain hours, ET0, cloud cover, VPD max,
-   and root-zone soil moisture (0-7 cm, 7-28 cm) -> causal .shift(1) lags.
-2. Microsoft Planetary Computer STAC (Sentinel-2 L2A catalog over Perambalur 2021-2025):
-   real scene metadata (acquisition timestamp, cloud cover, tile, solar zenith,
-   asset URLs) + real NDVI/EVI pixel extraction for sample clear scenes via COG range read!
-3. NASA POWER Satellite Surface & Soil-Wetness indicators (GWETTOP, GWETROOT, CLOUD_AMT,
-   ALLSKY_SFC_PAR_TOT) across 2021-2025.
-4. Europe PMC Open-Access REST API: real published peer-reviewed articles on Indian /
-   Tamil Nadu maize diseases (Downy Mildew, Turcicum/Northern Leaf Blight, Maydis/Southern
-   Leaf Blight, Common Rust, Fall Armyworm) stored with real DOIs, journals, years,
-   authors, PMCIDs, and full abstracts in Data/text/real_articles/.
-"""
+"""Fetch Open-Meteo ERA5-Land, NASA POWER soil wetness, Sentinel-2 L2A STAC, and Europe PMC abstracts."""
 
 from __future__ import annotations
 
@@ -281,14 +266,14 @@ def fetch_sentinel2_stac_and_ndvi(focus: pd.DataFrame) -> pd.DataFrame:
             if ndvi_rows:
                 ndf = pd.DataFrame(ndvi_rows)
                 ndf.to_csv(SAT_DIR / "perambalur_sentinel2_ndvi_evi_samples.csv", index=False)
-                print(f"[Sentinel-2 NDVI] Saved {len(ndf)} real 10m-COG pixel-patch samples!")
+                print(f"[Sentinel-2 NDVI] Saved {len(ndf)} 10m COG samples")
         except Exception as exc:
             print(f"[Sentinel-2 NDVI WARNING] Sample COG read skipped: {exc}")
     return df
 
 
 def fetch_europepmc_india_maize_articles(max_articles: int = 60) -> pd.DataFrame:
-    """Fetch REAL peer-reviewed published articles on Indian/Tamil Nadu maize diseases from Europe PMC."""
+    """Fetch peer-reviewed maize disease and pest abstracts from Europe PMC."""
     queries = [
         ("SDM_downy_mildew", '(maize OR corn) ("downy mildew" OR "Peronosclerospora sorghi") AND (India OR "Tamil Nadu")'),
         ("TLB_northern_blight", '(maize OR corn) ("northern leaf blight" OR "turcicum" OR "Exserohilum turcicum") AND India'),
@@ -337,7 +322,7 @@ def fetch_europepmc_india_maize_articles(max_articles: int = 60) -> pd.DataFrame
                 "leakage_role": "KB_AND_NLP_INDEX_ONLY_DO_NOT_JOIN_BY_LABEL",
             }
             rows.append(row)
-            # Save individual real article text file for transparent inspection
+            # Write individual article files for quick inspection.
             safe_id = re.sub(r"[^A-Za-z0-9_-]", "_", str(pid))[:40]
             (ARTICLES_DIR / f"{topic}__{safe_id}.txt").write_text(
                 f"TITLE: {title}\nAUTHORS: {row['authors']}\nJOURNAL: {row['journal']} ({row['pub_year']})\n"
@@ -364,7 +349,7 @@ def main() -> None:
     fetch_nasa_power_satellite_soil(focus)
     fetch_sentinel2_stac_and_ndvi(focus)
     fetch_europepmc_india_maize_articles(max_articles=60)
-    print("DONE: All real ERA5/Open-Meteo, satellite/Sentinel-2, and published article datasets downloaded.")
+    print("Done.")
 
 
 if __name__ == "__main__":

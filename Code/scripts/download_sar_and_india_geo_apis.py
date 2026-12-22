@@ -1,16 +1,4 @@
-"""Fetch REAL Sentinel-1 SAR (VV/VH), full-year paginated Sentinel-2 L2A (44PKT), and iNaturalist/GBIF GPS+UTC records.
-
-100% zero-auth live public APIs — ZERO fake data, ZERO fabricated severity grades:
-1. Microsoft Planetary Computer STAC `sentinel-1-rtc` (2021-2025, Perambalur bbox, full pagination):
-   - Cloud-penetrating C-band VV/VH radar backscatter (dB), VH/VV cross-ratio, and Radar Vegetation Index (RVI).
-   - Directly covers Perambalur's cloudy NE monsoon (Oct-Dec) when optical Sentinel-2 is blocked.
-2. Microsoft Planetary Computer STAC `sentinel-2-l2a` (2021-2025, tile 44PKT, full 12-month pagination):
-   - Fixes the earlier 200-scene/year Jun-Dec cap for a true Jan-Dec optical-vs-SAR comparison.
-3. iNaturalist API v1 + GBIF API v1 (real GPS+UTC-tagged observations & CC photos):
-   - Audits exact public counts for Perambalur, Tamil Nadu, India, and Global maize pathogens & FAW.
-   - Downloads real Indian Fall Armyworm + real global TLB/Rust reference photos to gitignored Data/Raw/
-     with `is_severity_label=False` (presence records only — NEVER inventing 1-5 severity grades).
-"""
+"""Fetch Sentinel-1 RTC (VV/VH), paginated Sentinel-2 L2A (44PKT), and iNaturalist/GBIF presence records."""
 
 from __future__ import annotations
 
@@ -108,8 +96,7 @@ def fetch_sentinel1_sar(focus: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame
     cat.to_csv(SAT / "perambalur_sentinel1_rtc_scenes.csv", index=False)
     print(f"Saved {len(cat)} Sentinel-1 RTC scenes -> Data/satellite/perambalur_sentinel1_rtc_scenes.csv")
 
-    # Sample consistent orbit track (most common relative orbit covering all 4 blocks) across 2021-2025
-    # Pick 1 scene per month from 2021-01 to 2025-12 (~60 scenes) so VV/VH curves are uniform & fast!
+    # Sample one scene per month on the dominant relative orbit for consistent geometry.
     valid_cat = cat[cat["has_vv"] & cat["has_vh"]].copy()
     if not valid_cat.empty:
         dom_orbit = valid_cat["relative_orbit"].value_counts().index[0]
@@ -179,7 +166,7 @@ def fetch_sentinel1_sar(focus: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame
     if not sar_df.empty:
         sar_df = sar_df.sort_values(["date", "point_id"]).reset_index(drop=True)
         sar_df.to_csv(SAT / "perambalur_sentinel1_sar_vv_vh_timeseries.csv", index=False)
-        print(f"Saved {len(sar_df)} real Sentinel-1 VV/VH/RVI rows across {sar_df['date'].nunique()} dates!")
+        print(f"Saved {len(sar_df)} Sentinel-1 VV/VH/RVI rows across {sar_df['date'].nunique()} dates")
     return cat, sar_df
 
 
@@ -364,7 +351,7 @@ def main() -> None:
     fetch_sentinel1_sar(focus)
     fetch_sentinel2_fullyear_44pkt()
     fetch_inat_and_gbif()
-    print(f"\nDONE in {time.time() - t0:.1f}s!")
+    print(f"\nDone in {time.time() - t0:.1f}s")
 
 
 if __name__ == "__main__":

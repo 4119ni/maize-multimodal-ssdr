@@ -49,8 +49,7 @@ TRACK2_SOIL_COLS = [
     "soil_cec_0_30cm",
 ]
 
-# Pre-observation advisory vocabulary templates derived strictly from causal lagged weather states
-# (Zero target leakage: uses only [t-7, t-1] weather regime, never [t, t+6] future target!)
+# Pre-observation advisory vocabulary derived from causal lagged weather [t-7, t-1].
 ADVISORY_KEYWORDS = [
     "dry", "warm", "humid", "monsoon", "rainfall", "shower", "cloudy", "dew",
     "morning", "moisture", "stress", "irrigation", "drainage", "scouting",
@@ -310,10 +309,10 @@ def build_track1_controlled_multimodal_dataset(
 ) -> dict[str, Any]:
     """Build synchronized 3-modality Track 1 benchmark (image + weather/soil/spatial/DOY + text).
 
-    Uses empirical marginal distributions from the downloaded REAL Perambalur NASA POWER
-    weather and SoilGrids 250m soil tables when present so covariates are physically realistic,
-    while explicitly labeling the target & images as a controlled Track 1 benchmark
-    (NEVER claiming real Perambalur field ground-truth severity labels!).
+    Uses empirical marginal distributions from the Perambalur NASA POWER weather and
+    SoilGrids 250m soil tables when present so covariates stay physically realistic.
+    Targets and images are explicitly labeled as a controlled Track 1 benchmark
+    (not Perambalur field ground-truth severity labels).
     """
     root = Path(project_root)
     rng = np.random.default_rng(seed)

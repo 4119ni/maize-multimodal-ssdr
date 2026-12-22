@@ -1,16 +1,9 @@
-"""Application 2: REAL India (Perambalur, TN) Multi-API Agro-Climatic Disease-Risk Forecasting (2021-2025).
+"""Perambalur 4-API leaf-wetness risk benchmark (2021-2025).
 
-100% REAL OBSERVED DATA — zero synthetic features, zero fake labels:
-- NASA POWER AG daily weather (2021-2025, 4 Perambalur points)
-- Open-Meteo ERA5-Land historical daily reanalysis (soil moisture 0-7 & 7-28 cm, dew point, ET0, cloud, rain hours, VPD max)
-- NASA POWER satellite surface/root-zone soil wetness, cloud amount, PAR
-- ISRIC SoilGrids 250m WCS depth-weighted 0-30 cm (clay, silt, sand, soc, phh2o, bdod, cec)
-- Sentinel-2 L2A Planetary Computer STAC scene catalog & NDVI/EVI samples (visualized & summarized separately — never naively imputed across cloudy monsoon months!)
-
-Targets (strictly physical observed future atmospheric outcomes [t, t+6] predicted from causal lags <= t-1):
-- Count target (m=7): nocturnal leaf-wetness / fungal-conducive days (T - Tdew <= 4 C OR RH >= 80% OR rain >= 3 h)
-- Ordinal risk tier (0..4): 0d -> 0, 1-2d -> 1, 3-4d -> 2, 5-6d -> 3, 7d -> 4.
-Explicitly labeled as agro-epidemiological environmental risk proxy (NOT observed Perambalur disease severity).
+Merges NASA POWER AG, Open-Meteo ERA5-Land, NASA POWER soil wetness/cloud/PAR,
+and ISRIC SoilGrids 250 m WCS (0-30 cm). Predicts forward 7-day days with
+T - Tdew <= 4 C, RH >= 80%, or rain >= 3 h from .shift(1) causal lags.
+This is an environmental risk proxy, not observed disease severity.
 """
 
 from __future__ import annotations
@@ -104,7 +97,7 @@ def main() -> None:
     tr = np.where((df["year"] <= 2023).to_numpy())[0]
     va = np.where((df["year"] == 2024).to_numpy())[0]
     te = np.where((df["year"] == 2025).to_numpy())[0]
-    print(f"REAL MULTI-API PERAMBALUR DATASET: N={len(df)} | features={len(feat_cols)} | tr={len(tr)} va={len(va)} te={len(te)}")
+    print(f"Perambalur multi-API dataset: N={len(df)} | features={len(feat_cols)} | tr={len(tr)} va={len(va)} te={len(te)}")
     print("2025 test leaf-wetness ordinal counts:", {k: int((y_ord[te] == k).sum()) for k in range(5)})
 
     tab_raw = df[feat_cols].to_numpy(dtype=np.float32)
@@ -138,7 +131,7 @@ def main() -> None:
     ord_rows.append({"model": "SSDR_MultiAPI_GAM_CLM_5Seed_TS", **evaluate_ordinal_probs(p_ens, y_ord[te])})
     ord_df = pd.DataFrame(ord_rows)
     ord_df.to_csv(METRICS_DIR / "app2_real_perambalur_ordinal_metrics.csv", index=False)
-    print("\n=== APPLICATION 2A: REAL PERAMBALUR LEAF-WETNESS ORDINAL RISK (2025 TEST) ===")
+    print("\n--- App 2A: Perambalur leaf-wetness ordinal risk (2025 test) ---")
     print(ord_df.to_string(index=False))
 
     # 2. Overdispersed Count Target (0..7 leaf-wet days) — Trees vs 5-Seed SSDR Beta-Binomial
@@ -170,7 +163,7 @@ def main() -> None:
     cnt_rows.append({"model": "SSDR_MultiAPI_BetaBinomial_5Seed", **bb_metrics})
     cnt_df = pd.DataFrame(cnt_rows)
     cnt_df.to_csv(METRICS_DIR / "app2_real_perambalur_count_metrics.csv", index=False)
-    print("\n=== APPLICATION 2B: REAL PERAMBALUR LEAF-WETNESS COUNT 0..7 (2025 TEST) ===")
+    print("\n--- App 2B: Perambalur leaf-wetness count 0..7 (2025 test) ---")
     print(cnt_df.to_string(index=False))
 
     # Save 2025 predictions + uncertainty
@@ -198,7 +191,7 @@ def main() -> None:
         s2_meta["evi_mean"] = round(float(ndf["evi_50m_mean"].mean()), 3)
 
     summary = {
-        "provenance": "REAL_INDIA_PERAMBALUR_4API (NASA POWER + Open-Meteo ERA5-Land + SoilGrids 250m WCS + NASA POWER SoilWet/Cloud/PAR; ZERO synthetic data)",
+        "provenance": "PERAMBALUR_4API (NASA POWER + Open-Meteo ERA5-Land + SoilGrids 250m WCS + NASA POWER SoilWet/Cloud/PAR)",
         "n_total": int(len(df)),
         "n_features": int(len(feat_cols)),
         "n_train_2021_2023": int(len(tr)),
@@ -267,7 +260,7 @@ def main() -> None:
     else:
         axes[1, 1].text(0.5, 0.5, "Sentinel-2 catalog unavailable", ha="center", va="center")
 
-    fig.suptitle("Application 2: Real India (Perambalur) Multi-API Agro-Climatic & Satellite Risk Forecasting (2021–2025)", y=1.01, fontsize=12)
+    fig.suptitle("App 2: Perambalur 4-API Leaf-Wetness Risk Forecasting (2021–2025)", y=1.01, fontsize=12)
     fig.tight_layout()
     out_fig = FIG_DIR / "fig_app2_real_perambalur_multiapi.png"
     fig.savefig(out_fig, dpi=220, bbox_inches="tight")
