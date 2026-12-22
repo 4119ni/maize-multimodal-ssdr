@@ -1,0 +1,4 @@
+source_id,name,url,cadence,causal_rule,allowed_role,local_file,fetch_status
+IMD_GKMS_PBL,IMD GKMS Twice-Weekly Agromet Advisory Bulletin (Perambalur),https://imdagrimet.gov.in/Services/DistrictBulletin.php?state=Tamil+Nadu&district=Perambalur&language=English,twice_weekly,published_at_utc < observation_at_utc,predictive_pre_observation_text,Data/text/imd_gkms_perambalur_latest.txt,OK_PDF_DOWNLOADED
+TNAU_PEST_FORECAST,TNAU Monthly Pest Forecast / Surveillance Reports,https://agritech.tnau.ac.in/,monthly,published_at_utc < observation_at_utc,predictive_pre_observation_text,,INDEXED_MANUAL_CHECK
+TNAU_CPG_STATIC,TNAU Crop Production Guide & Agritech Maize Disease Pages,https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_cereals_maize.html,static,KB_ONLY_DO_NOT_JOIN_BY_LABEL,static_knowledge_base_only,Data/text/static_kb_notes.md,KB_ONLY

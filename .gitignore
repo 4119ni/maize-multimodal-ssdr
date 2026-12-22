@@ -35,3 +35,6 @@ Data/Processed/
 *.ckpt
 *.zip
 *.tar.gz
+
+# CatBoost training logs
+catboost_info/

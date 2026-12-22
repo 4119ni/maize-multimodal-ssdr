@@ -1,0 +1,7 @@
+artifact,rows,lat_range,lon_range,linkage_class,status,notes
+Data/Metadata/perambalur_grid.csv,8,10.9000..11.5000,78.6700..79.5000,Regional Contextual (Perambalur Verified),APPROVED_PERAMBALUR,"Verified Perambalur bbox (10.90-11.50 N, 78.67-79.50 E)."
+Data/Weather/Perambalur_NASA_POWER_daily.csv,7304,11.1250..11.3350,78.8050..78.8950,Spatial-Temporal (Perambalur Blocks 2021-2025),APPROVED_TRACK2_REAL,NASA POWER AG community daily series; causal lags shifted by 1 day.
+Data/Soil/perambalur_soilgrids_wcs_points.csv,168,10.9000..11.5000,78.6700..79.5000,Spatial (Perambalur SoilGrids 250m WCS),APPROVED_TRACK2_REAL,ISRIC WCS 2.0.1 EPSG:152160 bypassing paused REST API.
+Data/text/imd_gkms_perambalur_latest.txt,1,district-level,district-level,Regional Contextual (Time-Stamped Advisory),OK_PDF_DOWNLOADED,Live IMD GKMS Perambalur bulletin; causal rule published_at < observation_at.
+Legacy_Drive: Data/Metadata/locations.csv & Data/satellite/locations.csv,-1,16.7500..17.0200,81.2500..81.6100,Unlinked (Wrong State - West Godavari AP),QUARANTINED_WRONG_REGION,Blocked per Decision D001; never used in Perambalur pipeline.
+Track1_Images <-> Track2_Perambalur_Weather_Soil_Satellite,0,US/Lab vs 10.90..11.50,US/Lab vs 78.67..79.50,Unlinked,FORBIDDEN_JOIN,Decision D002 Two-Track Protocol: never join unrelated continents/observations.

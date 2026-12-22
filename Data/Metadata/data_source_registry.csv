@@ -1,0 +1,11 @@
+rel_path,track,target_type,is_severity_label,allowed_use,local_status
+Data/Image/CD&S,Track 1 - Severity Benchmark,ordinal_1_to_5 (NLS 515 images only),True,primary_severity_benchmark,Google Drive / arXiv:2110.12084 (raw images off GitHub)
+Data/Image/Cornell_NLB,Track 1 - Proxy Severity Benchmark,"lesion_vector_proxy (18,222 img / 105,705 lesions)",True,proxy_severity_benchmark,Google Drive / BMC Res Notes 11:440
+Data/Image/PlantVillage-Dataset-master,Track 1 - Pretrain Only,"disease_class_only (3,852 maize)",False,classification_pretrain_only_NOT_severity,Google Drive / arXiv:1511.08060
+Data/Image/PlantDoc-Dataset-master,Track 1 - Field Robustness Only,disease_class_only,False,domain_shift_robustness_only_NOT_severity,Google Drive / arXiv:1911.10317
+Data/Weather/Perambalur_NASA_POWER_daily.csv,Track 2 - Perambalur Real Weather,daily_agroclimatology (2021-2025),False,track2_env_baseline_and_risk_modeling,DOWNLOADED LOCAL (7304 rows)
+Data/Soil/perambalur_soilgrids_wcs_points.csv,Track 2 - Perambalur Real Soil,soil_properties_0_30cm_250m,False,track2_env_baseline_and_risk_modeling,DOWNLOADED LOCAL (168 rows)
+Data/satellite/Sentinel2_L2A,Track 2 - Perambalur Canopy Indices,NDVI_EVI_cloud_masked,False,optional_gee_export_notebook02,Requires ee.Authenticate()
+Data/Weather/ERA5_Land,Track 2 - Perambalur Reanalysis,hourly_reanalysis_0.1deg,False,optional_cds_export_notebook02,Requires ~/.cdsapirc
+Data/text/imd_gkms_perambalur_latest.txt,Track 2 - Pre-Observation Advisory,agromet_bulletin_text,False,track2_pre_observation_text,OK_PDF_DOWNLOADED
+Data/Metadata/locations.csv (legacy Drive),Quarantined - Wrong Region,west_godavari_ap_16.75_17.02N,False,QUARANTINED_DO_NOT_USE,Decision D001

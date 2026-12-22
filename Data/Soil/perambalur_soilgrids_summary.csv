@@ -1,0 +1,9 @@
+point_id,type,block,latitude,longitude,is_bbox_mean_fallback,soil_bdod_0_30cm,soil_cec_0_30cm,soil_clay_0_30cm,soil_phh2o_0_30cm,soil_sand_0_30cm,soil_silt_0_30cm,soil_soc_0_30cm,soil_texture_sum_pct
+PBL_BLK_01,block_focus,Perambalur,11.2342,78.881,True,1.4305,29.4611,35.7973,7.1872,34.9656,29.237,18.8598,100.0
+PBL_BLK_02,block_focus,Veppanthattai,11.335,78.805,False,1.4167,31.1667,34.0,7.2,37.8,28.1333,16.4667,99.93
+PBL_BLK_03,block_focus,Alathur,11.125,78.895,False,1.465,34.1667,33.9833,7.55,35.8,30.1833,17.0833,99.97
+PBL_CTR,district_center,Perambalur,11.23,78.88,False,1.45,27.95,35.9667,7.35,37.1333,26.9,14.7,100.0
+PBL_GRID_NE,bbox_corner,Veppur,11.5,79.5,True,1.4305,29.4611,35.7973,7.1872,34.9656,29.237,18.8598,100.0
+PBL_GRID_NW,bbox_corner,Veppanthattai,11.5,78.67,True,1.4305,29.4611,35.7973,7.1872,34.9656,29.237,18.8598,100.0
+PBL_GRID_SE,bbox_corner,Alathur,10.9,79.5,True,1.4305,29.4611,35.7973,7.1872,34.9656,29.237,18.8598,100.0
+PBL_GRID_SW,bbox_corner,Alathur,10.9,78.67,False,1.4517,31.6833,37.05,7.2333,37.7833,25.2167,14.8333,100.05

@@ -1,0 +1,163 @@
+{
+  "provenance": "TRACK2_REAL_PERAMBALUR_ENV_RISK_PROXY (NASA POWER 2021-2025 + SoilGrids 250m WCS; temporal split 21-23/24/25)",
+  "n_total": 7220,
+  "n_train_2021_2023": 4320,
+  "n_val_2024": 1464,
+  "n_test_2025": 1436,
+  "structured_blocks": [
+    {
+      "name": "linear_tab",
+      "cols": 26,
+      "df": 26.0,
+      "lambda": 0.0
+    },
+    {
+      "name": "bspline_col_0",
+      "cols": 6,
+      "df": 3.0,
+      "lambda": 14.66864
+    },
+    {
+      "name": "bspline_col_3",
+      "cols": 6,
+      "df": 3.0,
+      "lambda": 14.4827
+    },
+    {
+      "name": "bspline_col_4",
+      "cols": 6,
+      "df": 3.0,
+      "lambda": 15.66803
+    },
+    {
+      "name": "bspline_col_5",
+      "cols": 6,
+      "df": 3.0,
+      "lambda": 14.67547
+    },
+    {
+      "name": "cyclic_doy_365",
+      "cols": 7,
+      "df": 3.5,
+      "lambda": 37.93751
+    }
+  ],
+  "gam_ord_temperature": 0.9737,
+  "mm_t2_temperature": 0.8626,
+  "mm_t2_pho_residual": 0.00098419189453125,
+  "ordinal_metrics": [
+    {
+      "model": "LogisticRegression",
+      "nll": 0.7063,
+      "rps": 0.2649,
+      "brier": 0.3746,
+      "ece": 0.1026,
+      "qwk": 0.8923,
+      "acc": 0.7584,
+      "mae": 0.3642
+    },
+    {
+      "model": "RandomForest",
+      "nll": 0.7894,
+      "rps": 0.2931,
+      "brier": 0.3972,
+      "ece": 0.1084,
+      "qwk": 0.8882,
+      "acc": 0.7235,
+      "mae": 0.3907
+    },
+    {
+      "model": "XGBoost",
+      "nll": 0.8721,
+      "rps": 0.3123,
+      "brier": 0.4206,
+      "ece": 0.1056,
+      "qwk": 0.8676,
+      "acc": 0.7159,
+      "mae": 0.4157
+    },
+    {
+      "model": "LightGBM",
+      "nll": 1.081,
+      "rps": 0.3476,
+      "brier": 0.4638,
+      "ece": 0.1787,
+      "qwk": 0.8554,
+      "acc": 0.6811,
+      "mae": 0.4645
+    },
+    {
+      "model": "CatBoost",
+      "nll": 0.7376,
+      "rps": 0.2696,
+      "brier": 0.3829,
+      "ece": 0.0797,
+      "qwk": 0.8891,
+      "acc": 0.7145,
+      "mae": 0.3976
+    },
+    {
+      "model": "SSDR_Structured_GAM_CLM_Raw",
+      "nll": 0.7841,
+      "rps": 0.3067,
+      "brier": 0.3986,
+      "ece": 0.0949,
+      "qwk": 0.8493,
+      "acc": 0.7333,
+      "mae": 0.4513
+    },
+    {
+      "model": "SSDR_Structured_GAM_CLM_TempScaled",
+      "nll": 0.7834,
+      "rps": 0.3049,
+      "brier": 0.3982,
+      "ece": 0.0862,
+      "qwk": 0.8493,
+      "acc": 0.7333,
+      "mae": 0.4513
+    },
+    {
+      "model": "SSDR_WeatherSoil_AdvisoryText_PHO_TS",
+      "nll": 0.7425,
+      "rps": 0.2786,
+      "brier": 0.3794,
+      "ece": 0.0811,
+      "qwk": 0.8565,
+      "acc": 0.7368,
+      "mae": 0.4471
+    }
+  ],
+  "count_metrics": [
+    {
+      "model": "RandomForest",
+      "mae": 0.856,
+      "rmse": 1.3635,
+      "crps_bb_approx": 0.5742
+    },
+    {
+      "model": "XGBoost",
+      "mae": 0.8423,
+      "rmse": 1.3185,
+      "crps_bb_approx": 0.5597
+    },
+    {
+      "model": "LightGBM",
+      "mae": 0.8249,
+      "rmse": 1.2829,
+      "crps_bb_approx": 0.5463
+    },
+    {
+      "model": "CatBoost",
+      "mae": 0.8911,
+      "rmse": 1.3198,
+      "crps_bb_approx": 0.5508
+    },
+    {
+      "model": "SSDR_Structured_GAM_BetaBinomial",
+      "mae": 0.9938,
+      "rmse": 1.3018,
+      "crps_bb_approx": 0.5059,
+      "nll": 1.0064
+    }
+  ]
+}

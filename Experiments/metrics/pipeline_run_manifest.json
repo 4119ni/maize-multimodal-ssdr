@@ -1,0 +1,5 @@
+{
+  "completed_in_sec": 269.9,
+  "track2_provenance": "TRACK2_REAL_PERAMBALUR_ENV_RISK_PROXY (NASA POWER 2021-2025 + SoilGrids 250m WCS; temporal split 21-23/24/25)",
+  "track1_provenance": "TRACK1_CONTROLLED_MULTIMODAL_BENCHMARK (N=1200, 64x64, empirical_marginals_from_real_Perambalur_NASA_POWER_and_SoilGrids; synthetic lesion images & targets)"
+}

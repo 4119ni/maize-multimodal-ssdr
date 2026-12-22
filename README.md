@@ -185,8 +185,24 @@ Every code module, notebook, manuscript file, figure, report, and presentation a
 - [Colab/03_T4_SmallBatch_Prototype/03_t4_smallbatch_ssdr_demo.ipynb](Colab/03_T4_SmallBatch_Prototype/03_t4_smallbatch_ssdr_demo.ipynb) — Executed Tesla T4 3-seed SSDR prototype notebook
 - [Colab/04_Airbnb_Replica_Full_T4_SSDR/04_airbnb_replica_multimodal_ssdr_t4.ipynb](Colab/04_Airbnb_Replica_Full_T4_SSDR/04_airbnb_replica_multimodal_ssdr_t4.ipynb) — Full-VRAM T4 Airbnb-replica notebook with MultiModalityPHO (parallel & hierarchical), TemperatureScaler, and timm ResNet-50
 
-### Spatial Metadata (`Data/`)
+### Spatial Metadata & Real Track 2 Multimodal Data (`Data/`)
+- [Data/README.md](Data/README.md) — Complete inventory mapping all 5 modalities (Weather, Soil, Text, Spatial, Leaf Images), provenance, and Drive vs. GitHub layout
 - [Data/Metadata/perambalur_grid.csv](Data/Metadata/perambalur_grid.csv) — Verified Perambalur district bounding box and block anchor coordinates
+- [Data/Weather/Perambalur_NASA_POWER_daily.csv](Data/Weather/Perambalur_NASA_POWER_daily.csv) & [Data/Weather/perambalur_weather_causal_lags.csv](Data/Weather/perambalur_weather_causal_lags.csv) — **REAL** NASA POWER daily weather (`2021–2025`, `7,304` rows, `0` missing, causal `7/14/30d` lags)
+- [Data/Soil/perambalur_soilgrids_wcs_points.csv](Data/Soil/perambalur_soilgrids_wcs_points.csv) & [Data/Soil/perambalur_soilgrids_summary.csv](Data/Soil/perambalur_soilgrids_summary.csv) — **REAL** ISRIC SoilGrids 250 m WCS soil profiles (`0–30 cm`, texture closure `99.93–100.05%`)
+- [Data/text/imd_gkms_perambalur_latest.txt](Data/text/imd_gkms_perambalur_latest.txt) & [Data/text/perambalur_text_source_manifest.csv](Data/text/perambalur_text_source_manifest.csv) — Live IMD GKMS Perambalur Bulletin No. `75/2026` (`18.12.2026`) + causal pre-observation manifest
+- [Data/Metadata/data_source_registry.csv](Data/Metadata/data_source_registry.csv), [label_dictionary.csv](Data/Metadata/label_dictionary.csv), [perambalur_feature_dictionary.csv](Data/Metadata/perambalur_feature_dictionary.csv), [geospatial_join_log.csv](Data/Metadata/geospatial_join_log.csv) — Full provenance, label separation, feature units, and AP quarantine / `FORBIDDEN_JOIN` logs
+
+### Baseline ML/DL Suite & Full Experiment Scripts (`Code/`)
+- [Code/src/ssdr/data_pipeline.py](Code/src/ssdr/data_pipeline.py) — Synchronized Track 2 real-data loader (temporal split `2021–23/24/25`) & Track 1 3-modality benchmark builder
+- [Code/baselines/models.py](Code/baselines/models.py) & [Code/baselines/_tree_worker.py](Code/baselines/_tree_worker.py) — Logistic, Random Forest, XGBoost, LightGBM, CatBoost, Image-Only CNN, Text-Only NLP, and SSDR runners (OpenMP-safe worker)
+- [Code/scripts/download_perambalur_data.py](Code/scripts/download_perambalur_data.py) — Reproducible real NASA POWER, SoilGrids WCS, and IMD GKMS downloader
+- [Code/scripts/run_full_pipeline.py](Code/scripts/run_full_pipeline.py) — End-to-end Track 2 + Track 1 experiment, ablation, and publication-figure runner
+
+### Saved Experiment Logs & Figures (`Experiments/`)
+- [Experiments/metrics/track2_perambalur_ordinal_metrics.csv](Experiments/metrics/track2_perambalur_ordinal_metrics.csv) & [track2_perambalur_count_metrics.csv](Experiments/metrics/track2_perambalur_count_metrics.csv) — Real Perambalur `2025` temporal test (`BetaBinomial` CRPS **`0.5059`** beats RF `0.5742` / XGB `0.5597` / CatBoost `0.5508` / LGBM `0.5463`)
+- [Experiments/metrics/track1_multimodal_benchmark_metrics.csv](Experiments/metrics/track1_multimodal_benchmark_metrics.csv) & [track1_modality_ablation.csv](Experiments/metrics/track1_modality_ablation.csv) — 14-model 3-modality benchmark (`MultiModalityPHO` 5-seed + TS: NLL **`1.1616`**, RPS **`0.3738`**, QWK **`0.7504`**)
+- [Experiments/figures/](Experiments/figures/) — 7 publication figures (real climatology, soil profiles, DOY smooth curve, Track 2 & Track 1 benchmarks, ablation/attribution, calibration & uncertainty)
 
 ### IEEE Journal Manuscript (`Overleaf/`)
 - [Overleaf/main.tex](Overleaf/main.tex) — Standard two-column `IEEEtran` journal master document (with expanded Section IV Multimodal Data Structures)
@@ -203,7 +219,7 @@ Every code module, notebook, manuscript file, figure, report, and presentation a
 - [Literature_Review_PDFs/LR_04_Proper_Scoring_Calibration_Uncertainty_and_Perambalur.pdf](Literature_Review_PDFs/LR_04_Proper_Scoring_Calibration_Uncertainty_and_Perambalur.pdf) — Standalone Review 4: Proper scoring rules, post-hoc calibration, deep ensembles, and Perambalur grounding
 
 ### Reference Papers Library (`References_PDF/`)
-- [References_PDF/README.md](References_PDF/README.md) — Verified 22-paper reference index (12 open-access with DOIs/arXiv IDs + 10 institutional/publisher-gated)
+- [References_PDF/README.md](References_PDF/README.md) — Verified 22-paper reference index (**11 downloaded & verified PDFs** including `rugamer2024ssdr`, `rugamer2023pho`, `ahmad2021cds`, and `wiesnerhanks2019aerial`)
 
 ### Presentation Deliverables (`Presentation/`)
 - [Presentation/Maize_Multimodal_SSDR_Presentation.pptx](Presentation/Maize_Multimodal_SSDR_Presentation.pptx) — 25-slide editable 16:9 PowerPoint deck (Keynote-compatible `.pptx`)
@@ -220,6 +236,12 @@ Every code module, notebook, manuscript file, figure, report, and presentation a
 - [Reports/SENIOR_IEEE_REVIEWER_AUDIT.md](Reports/SENIOR_IEEE_REVIEWER_AUDIT.md) — Senior IEEE Transactions reviewer rejection-risk audit
 - [Reports/PRESENTATION_QA_REPORT.md](Reports/PRESENTATION_QA_REPORT.md) — 25-slide storyboard, automated validation, and visual QA report
 - [Reports/DEFENSE_AND_CONCEPT_PREP_NOTES.md](Reports/DEFENSE_AND_CONCEPT_PREP_NOTES.md) — Plain-language advisor defense notes, verified numbers cheat sheet, and IEEE reviewer Q&A scripts
+- [Reports/literature_review.md](Reports/literature_review.md) — 5-category taxonomy, comparison matrix, and annotated bibliography summaries (Phases 1 & 3)
+- [Reports/research_gap.md](Reports/research_gap.md) — 5 research gaps and 3 testable research questions (RQ1–RQ3)
+- [Reports/perambalur_field_protocol.md](Reports/perambalur_field_protocol.md) — Standardized smartphone field-collection protocol (EXIF GPS, UTC, rubric, FAW flag)
+- [Reports/experiment_results.md](Reports/experiment_results.md) — Complete Track 2 real-data & Track 1 3-modality benchmark and ablation report
+- [Reports/limitations.md](Reports/limitations.md) — Explicit scientific, spatial-resolution, and data-alignment limitations
+- [Reports/FINAL_HANDOVER.md](Reports/FINAL_HANDOVER.md) — Phase 1–8 deliverable mapping and Google Drive sync checklist
 
 ---
 

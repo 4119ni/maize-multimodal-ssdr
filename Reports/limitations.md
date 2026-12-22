@@ -1,0 +1,10 @@
+# Methodological & Data Limitations
+
+Last updated: 2026-12-22
+
+1. **No Public Observation-Level Perambalur Field Image Dataset:** Track 2 uses **100% real** Perambalur weather (NASA POWER 2021–2025), **100% real** SoilGrids 250 m soil profiles, and a live IMD GKMS bulletin snapshot, but predicts an *epidemiological environmental risk proxy* (next-7-day high-humidity days `RH2M >= 75%` and ordinalized risk bands), **NOT** observed field disease severity. Native Perambalur smartphone photos must be collected under `Reports/perambalur_field_protocol.md`.
+2. **Track 1 Controlled Benchmark Transparency:** Because multi-GB raw images (`CD&S`, `Cornell NLB`) live on Google Drive rather than GitHub, the local Phase 7 3-modality benchmark (`Code/scripts/run_full_pipeline.py`) pairs empirical Perambalur weather/soil marginal distributions with synthetic elliptical necrotic lesion imagery and causal pre-observation advisory embeddings. It rigorously validates multimodal fusion, `MultiModalityPHO` identifiability, variance attribution, calibration, and baselines, and switches automatically to real `CD&S` 515 NLS images once unpacked locally or on Colab.
+3. **NASA POWER Spatial Resolution:** NASA POWER has native `0.5° × 0.625°` resolution, meaning nearby Perambalur focus blocks may share grid cells; higher-resolution `ERA5-Land` (`0.1°`) and Sentinel-2 (`10 m`) require optional API credentials (`~/.cdsapirc`, Google Earth Engine).
+4. **Static Disease Guides Excluded:** Static TNAU/CIMMYT guides name pathogens and curative treatments directly and are kept strictly in `Data/text/static_kb_notes.md` (knowledge base only) to prevent label leakage.
+5. **Fall Armyworm Visual Confounding:** Perambalur field leaf damage frequently combines fungal necrosis with *Spodoptera frugiperda* chewing damage (peaking in November); future RGB models must incorporate the protocol's `faw_damage_flag`.
+6. **Citation Check Flag:** `References_PDF/rugamer2024functional.pdf` was fetched from `arXiv:2205.01696.pdf` per download instructions, whereas `Overleaf/references.bib` lists `arXiv:2410.05430`; verify the PDF title before referencing specific page numbers.

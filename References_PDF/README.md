@@ -2,20 +2,22 @@
 
 This folder indexes all 22 verified peer-reviewed references cited in `Overleaf/references.bib` and `Overleaf/sections/02_literature_review.tex`.
 
-Open-access PDFs downloaded and verified locally (`%PDF-` header and size `> 10 KB`) are tracked directly in this folder (9 PDFs, `19.46 MB` exact / `22M` on disk). Upstream URLs returning `HTTP 404` or non-PDF HTML responses are skipped and noted below; publisher-gated articles require institutional library access or manual browser download.
+Open-access PDFs downloaded and verified locally (`%PDF-` header and size `> 10 KB`) are tracked directly in this folder (11 PDFs, `24.27 MB` exact). Upstream URLs returning `HTTP 404` or non-PDF HTML responses are skipped and noted below; publisher-gated articles require institutional library access or manual browser download.
 
-## Downloaded & Verified PDFs (9 Papers)
+## Downloaded & Verified PDFs (11 Papers)
 
 | BibTeX Key | Filename | Size (bytes) | Header | Source URL |
 | --- | --- | ---: | --- | --- |
 | `rugamer2024ssdr` | `rugamer2024ssdr.pdf` | 5,282,395 | `%PDF-1.5` | https://arxiv.org/pdf/2002.05777.pdf |
 | `singh2020plantdoc` | `singh2020plantdoc.pdf` | 4,267,333 | `%PDF-1.5` | https://arxiv.org/pdf/1911.10317.pdf |
+| `wiesnerhanks2019aerial` | `wiesnerhanks2019aerial.pdf` | 4,254,693 | `%PDF-1.4` | https://www.frontiersin.org/articles/10.3389/fpls.2019.01550/pdf |
 | `rugamer2023pho` | `rugamer2023pho.pdf` | 2,310,429 | `%PDF-1.5` | https://proceedings.mlr.press/v202/rugamer23a/rugamer23a.pdf |
 | `hughes2015plantvillage` | `hughes2015plantvillage.pdf` | 2,183,028 | `%PDF-1.3` | https://arxiv.org/pdf/1511.08060.pdf |
 | `rugamer2024functional` | `rugamer2024functional.pdf` | 1,808,692 | `%PDF-1.5` | https://arxiv.org/pdf/2205.01696.pdf |
 | `lakshminarayanan2017ensembles` | `lakshminarayanan2017ensembles.pdf` | 1,487,133 | `%PDF-1.5` | https://arxiv.org/pdf/1612.01474.pdf |
 | `xu2023multimodal` | `xu2023multimodal.pdf` | 946,657 | `%PDF-1.5` | https://arxiv.org/pdf/2206.06488.pdf |
 | `umlauf2018bayesian` | `umlauf2018bayesian.pdf` | 650,201 | `%PDF-1.5` | https://arxiv.org/pdf/1703.05954.pdf |
+| `ahmad2021cds` | `ahmad2021cds.pdf` | 563,398 | `%PDF-1.5` | https://arxiv.org/pdf/2110.12084.pdf |
 | `kopper2021pem` | `kopper2021pem.pdf` | 519,859 | `%PDF-1.5` | https://proceedings.mlr.press/v146/kopper21a/kopper21a.pdf |
 
 ## Open-Access URLs Skipped / Require Manual Browser or Institutional Download (3 Attempted)
@@ -26,12 +28,10 @@ Open-access PDFs downloaded and verified locally (`%PDF-` header and size `> 10 
 | `kook2024deeptrafo` | `kook2024deeptrafo.pdf` | `HTTP 404` | `https://www.jstatsoft.org/index.php/jss/article/download/v111i10/4628` (download manually from JSS DOI `10.18637/jss.v111.i10`) |
 | `wiesnerhanks2018nlb` | `wiesnerhanks2018nlb.pdf` | `INVALID_HTML_REMOVED` | `https://pmc.ncbi.nlm.nih.gov/articles/PMC6156934/pdf/13104_2018_Article_3548.pdf` returned HTML (`<!doc`, 21,482 bytes) and was removed (download manually from BMC Research Notes DOI `10.1186/s13104-018-3548-6`) |
 
-## Other Open-Access References Not Yet Downloaded (3 Papers)
+## Other Open-Access References Not Yet Downloaded (1 Paper)
 
 | BibTeX Key | Target Filename | Open-Access Identifier / Venue |
 | --- | --- | --- |
-| `ahmad2021cds` | `ahmad2021cds.pdf` | `arXiv:2110.12084` |
-| `wiesnerhanks2019aerial` | `wiesnerhanks2019aerial.pdf` | Frontiers in Plant Science 10:1550, DOI `10.3389/fpls.2019.01550` |
 | `tnau2018perambalur` | `tnau2018perambalur.pdf` | TNAU Perambalur District Agriculture Plan (2018) |
 
 ## Institutional / Publisher-Gated References (7 Remaining Papers)

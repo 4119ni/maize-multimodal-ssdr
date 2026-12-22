@@ -1,0 +1,241 @@
+{
+  "provenance": "TRACK1_CONTROLLED_MULTIMODAL_BENCHMARK (N=1200, 64x64, empirical_marginals_from_real_Perambalur_NASA_POWER_and_SoilGrids; synthetic lesion images & targets)",
+  "n_train": 720,
+  "n_val": 240,
+  "n_test": 240,
+  "ensemble_seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "optimal_temperature": 1.1186,
+  "max_pho_residual_5seed": 0.00014448165893554688,
+  "batch_invariance_err_b1_vs_b32": 1.1920928955078125e-07,
+  "mean_aleatoric_var": 1.0634,
+  "mean_epistemic_var": 0.0862,
+  "mean_predictive_entropy": 1.0637,
+  "mean_epistemic_mi": 0.0333,
+  "eta_str_recovery_corr_no_oz": 0.9467,
+  "eta_str_recovery_corr_multi_pho": 0.9501,
+  "modality_variance_share_pct": {
+    "Structured (Weather+Soil+DOY+TPS)": 36.02,
+    "Leaf Image CNN (Residual)": 41.93,
+    "Agronomic Text (Unique Residual)": 22.05
+  },
+  "benchmark_metrics": [
+    {
+      "model": "LogisticRegression (Tab only)",
+      "nll": 1.4671,
+      "rps": 0.6172,
+      "brier": 0.748,
+      "ece": 0.0451,
+      "qwk": 0.5202,
+      "acc": 0.3458,
+      "mae": 1.0375
+    },
+    {
+      "model": "RandomForest (Tab only)",
+      "nll": 1.493,
+      "rps": 0.639,
+      "brier": 0.7604,
+      "ece": 0.0841,
+      "qwk": 0.5146,
+      "acc": 0.3167,
+      "mae": 1.0667
+    },
+    {
+      "model": "XGBoost (Tab only)",
+      "nll": 1.7178,
+      "rps": 0.7149,
+      "brier": 0.8722,
+      "ece": 0.241,
+      "qwk": 0.4817,
+      "acc": 0.3042,
+      "mae": 1.0833
+    },
+    {
+      "model": "LightGBM (Tab only)",
+      "nll": 1.9249,
+      "rps": 0.7632,
+      "brier": 0.9281,
+      "ece": 0.3232,
+      "qwk": 0.4409,
+      "acc": 0.2917,
+      "mae": 1.1208
+    },
+    {
+      "model": "CatBoost (Tab only)",
+      "nll": 1.5408,
+      "rps": 0.6563,
+      "brier": 0.7815,
+      "ece": 0.1341,
+      "qwk": 0.4914,
+      "acc": 0.2958,
+      "mae": 1.0958
+    },
+    {
+      "model": "ImageOnly_CNN",
+      "nll": 1.3467,
+      "rps": 0.4895,
+      "brier": 0.6856,
+      "ece": 0.125,
+      "qwk": 0.6221,
+      "acc": 0.3792,
+      "mae": 1.075
+    },
+    {
+      "model": "TextOnly_NLP",
+      "nll": 1.3232,
+      "rps": 0.4993,
+      "brier": 0.694,
+      "ece": 0.1552,
+      "qwk": 0.6399,
+      "acc": 0.3792,
+      "mae": 1.0167
+    },
+    {
+      "model": "SSDR_Structured_GAM_Only",
+      "nll": 1.4011,
+      "rps": 0.6046,
+      "brier": 0.7189,
+      "ece": 0.0252,
+      "qwk": 0.59,
+      "acc": 0.3625,
+      "mae": 0.9875
+    },
+    {
+      "model": "SSDR_MM_NoOZ",
+      "nll": 1.2245,
+      "rps": 0.4239,
+      "brier": 0.6677,
+      "ece": 0.2078,
+      "qwk": 0.7146,
+      "acc": 0.4,
+      "mae": 0.9083
+    },
+    {
+      "model": "SSDR_MM_ONO_SVD",
+      "nll": 1.4056,
+      "rps": 0.5887,
+      "brier": 0.7161,
+      "ece": 0.0535,
+      "qwk": 0.549,
+      "acc": 0.3583,
+      "mae": 1.1667
+    },
+    {
+      "model": "SSDR_MM_PHO_Parallel",
+      "nll": 1.2245,
+      "rps": 0.4239,
+      "brier": 0.6677,
+      "ece": 0.2078,
+      "qwk": 0.7146,
+      "acc": 0.4,
+      "mae": 0.9083
+    },
+    {
+      "model": "SSDR_MM_MultiPHO_Hier_1Seed",
+      "nll": 1.2245,
+      "rps": 0.4239,
+      "brier": 0.6677,
+      "ece": 0.2078,
+      "qwk": 0.7146,
+      "acc": 0.4,
+      "mae": 0.9083
+    },
+    {
+      "model": "SSDR_MM_MultiPHO_5Seed_Raw",
+      "nll": 1.1835,
+      "rps": 0.3817,
+      "brier": 0.6366,
+      "ece": 0.1766,
+      "qwk": 0.7475,
+      "acc": 0.4083,
+      "mae": 0.8583
+    },
+    {
+      "model": "SSDR_MM_MultiPHO_5Seed_TempScaled",
+      "nll": 1.1616,
+      "rps": 0.3738,
+      "brier": 0.621,
+      "ece": 0.1378,
+      "qwk": 0.7504,
+      "acc": 0.4167,
+      "mae": 0.8417
+    }
+  ],
+  "ablation_metrics": [
+    {
+      "modality_set": "Structured_Only (Weather+Soil+DOY+TPS)",
+      "nll": 1.4011,
+      "rps": 0.6046,
+      "brier": 0.7189,
+      "ece": 0.0252,
+      "qwk": 0.59,
+      "acc": 0.3625,
+      "mae": 0.9875
+    },
+    {
+      "modality_set": "Image_Only (CNN)",
+      "nll": 1.3467,
+      "rps": 0.4895,
+      "brier": 0.6856,
+      "ece": 0.125,
+      "qwk": 0.6221,
+      "acc": 0.3792,
+      "mae": 1.075
+    },
+    {
+      "modality_set": "Text_Only (Advisory NLP)",
+      "nll": 1.3232,
+      "rps": 0.4993,
+      "brier": 0.694,
+      "ece": 0.1552,
+      "qwk": 0.6399,
+      "acc": 0.3792,
+      "mae": 1.0167
+    },
+    {
+      "modality_set": "Structured + Image (PHO)",
+      "nll": 1.3305,
+      "rps": 0.4783,
+      "brier": 0.6835,
+      "ece": 0.1518,
+      "qwk": 0.6258,
+      "acc": 0.3833,
+      "mae": 1.0667
+    },
+    {
+      "modality_set": "Structured + Text (PHO)",
+      "nll": 1.3561,
+      "rps": 0.5137,
+      "brier": 0.7052,
+      "ece": 0.1836,
+      "qwk": 0.631,
+      "acc": 0.3917,
+      "mae": 1.0
+    },
+    {
+      "modality_set": "Image + Text (No Structured)",
+      "nll": 1.2184,
+      "rps": 0.4349,
+      "brier": 0.6725,
+      "ece": 0.214,
+      "qwk": 0.7402,
+      "acc": 0.4333,
+      "mae": 0.8208
+    },
+    {
+      "modality_set": "All 3: Struct + Image + Text (MultiPHO+5Seed+TS)",
+      "nll": 1.1616,
+      "rps": 0.3738,
+      "brier": 0.621,
+      "ece": 0.1378,
+      "qwk": 0.7504,
+      "acc": 0.4167,
+      "mae": 0.8417
+    }
+  ]
+}

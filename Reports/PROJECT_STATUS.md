@@ -1,7 +1,7 @@
 # Project Status Report
 
-Last updated: 2026-12-21
-Current Stage: Phase 7 Local Package Complete (Gated on Colab GPU & Drive Connection)
+Last updated: 2026-12-22
+Current Stage: Phases 1–8 End-to-End Local & Real-Data Track 2 Pipeline Complete (Ready for Real CD&S GPU Run & Perambalur Field Survey)
 
 ## 1. Completed Tasks
 - Audited shared Google Drive workspace (`Nishan`) and verified edit/create permissions.
@@ -13,8 +13,11 @@ Current Stage: Phase 7 Local Package Complete (Gated on Colab GPU & Drive Connec
 - Completed `Code/src/ssdr/` native PyTorch 2.x SSDR package (`splines.py`, `orthogonalization.py`, `distributions.py`, `model.py`, `ensemble.py`, `SPEC.md`) and `Code/pyproject.toml`.
 - Installed `torch 2.14.1`, `scipy 1.15.3`, `pytest 9.2.0`, `pyyaml 6.0.5`, and `nbformat 5.11.1` into `maize_env` (Python 3.10.20).
 - Passed `11/11` local CPU unit tests in `Code/tests/test_ssdr.py` (ONO orthogonality & rank-deficiency gradients, `b <= p` warning, CPU `bfloat16` autocast `float32` enforcement, test-time `b=1` vs `b=32` invariance, PHO/PHOGAM `K=1`/`K=4` & idempotent `fit_pho`, B-spline/cyclic/TPS/tensor-product splines + DRO, CumulativeLink/ZOIB/BetaBinomial boundary & sharp-`phi` stability, proper scoring rules, 3D penalties, and 3-family Deep Ensemble uncertainty decomposition).
-- Synced and zero-warning validated Notebooks `00`, `01`, `02`, and `03` (`Colab/03_T4_SmallBatch_Prototype/03_t4_smallbatch_ssdr_demo.ipynb`) with the upgraded `Code/src/ssdr/` package for free Colab T4 (`batch_size=16`, AMP `float16`, `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`, locked frozen-backbone `BatchNorm` eval stats via `_FrozenBackbone`, train-only spline/zscore fit, deterministic `fit_pho` check, `b=1` vs `b=16` invariance check, mutual-information uncertainty, and JSON metrics logging).
-- Verified `12/12` local CPU unit tests pass (`cd Code && PYTHONPATH=src pytest -v tests/test_ssdr.py`).
+- Downloaded **real Track 2 Perambalur datasets**: NASA POWER daily weather 2021–2025 (`7,304` rows, `0` missing), ISRIC SoilGrids 250 m WCS `0–30 cm` (`21` GeoTIFFs cached; texture closure `99.93–100.05%` across all 8 grid points), and live IMD GKMS Perambalur Bulletin No. `75/2026` (`18.12.2026`, `3,137` extracted chars).
+- Downloaded `ahmad2021cds.pdf` and `wiesnerhanks2019aerial.pdf` → `11` verified PDFs in `References_PDF/`.
+- Completed `Reports/literature_review.md`, `Reports/research_gap.md`, `Reports/perambalur_field_protocol.md`, `Reports/experiment_results.md`, `Reports/limitations.md`, and `Reports/FINAL_HANDOVER.md`.
+- Implemented `Code/src/ssdr/data_pipeline.py`, `Code/scripts/download_perambalur_data.py`, `Code/baselines/` (`LogisticRegression`, `RandomForest`, `XGBoost`, `LightGBM`, `CatBoost`, `ImageOnly_CNN`, `TextOnly_NLP`, `Structured GAM`, `NoOZ`, `ONO`, `PHO`, `MultiModalityPHO`, `5-Seed Ensemble`, `TemperatureScaler`), and `Code/scripts/run_full_pipeline.py`.
+- Executed full Track 2 real-data (`2021–2025`, strict temporal split) and Track 1 full 3-modality (`N=1,200`, 14 models + modality/ortho/calibration ablations) suites, saving all metrics/predictions/7 figures in `Experiments/` and updating `Overleaf/main.tex` (leaving `02_literature_review.tex` and `Literature_Review_PDFs/` untouched).
 
 ## 2. Files Created / Updated
 - `Reports/PROJECT_CHARTER.md`

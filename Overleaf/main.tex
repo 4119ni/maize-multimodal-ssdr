@@ -122,10 +122,11 @@ To maintain rigorous scientific provenance and prevent the invalid cross-contine
 \label{fig:perambalur_grid}
 \end{figure}
 
-\section{Preliminary GPU Prototype Verification}
+\section{End-to-End Experimental Results and Baseline Comparisons}
 \label{sec:results}
 
-Prior to full-scale multi-dataset training, we executed an end-to-end small-batch verification (\texttt{batch\_size=16}, 3-seed ensemble, 6 epochs, AMP \texttt{bfloat16}) on an NVIDIA Tesla~T4 GPU (14.56~GB VRAM, PyTorch~2.14.1+cu130) using the explicitly labeled Track~1 synthetic stress-test benchmark ($n=160$, 5 ordinal grades). All 12 core automated unit tests in \texttt{test\_ssdr.py} passed in 2.95~s (subsequently expanded to 15 tests covering \texttt{MultiModalityPHO} and \texttt{TemperatureScaler}). Table~\ref{tab:t4_metrics} summarizes the verified GPU diagnostics, and Fig.~\ref{fig:t4_summary} presents convergence, post-PHO partial weather effect recovery, and per-leaf uncertainty decomposition.
+\subsection{Track 1 Tesla T4 Small-Batch Prototype Diagnostics}
+Prior to multi-model benchmarking, we executed an end-to-end small-batch verification (\texttt{batch\_size=16}, 3-seed ensemble, 6 epochs, AMP \texttt{bfloat16}) on an NVIDIA Tesla~T4 GPU (14.56~GB VRAM, PyTorch~2.14.1+cu130) using the explicitly labeled Track~1 synthetic stress-test benchmark ($n=160$, 5 ordinal grades). All 12 core automated unit tests passed in 2.95~s (expanded to 15 tests covering \texttt{MultiModalityPHO} and \texttt{TemperatureScaler}). Table~\ref{tab:t4_metrics} summarizes the verified GPU diagnostics, and Fig.~\ref{fig:t4_summary} presents convergence, post-PHO partial weather effect recovery, and per-leaf uncertainty decomposition.
 
 \begin{table}[t]
 \centering
@@ -158,7 +159,85 @@ Mean Predictive Entropy / Epistemic MI & 1.3678 / 0.0140 \\
 \label{fig:t4_summary}
 \end{figure*}
 
-The prototype confirms that exact PHO enforces orthogonality to numerical precision ($5.68 \times 10^{-6}$) while maintaining deterministic test-time batch invariance ($3.73 \times 10^{-8}$) and requiring 340.77~MB of GPU memory, leaving over 14~GB of headroom. Our newly implemented Notebook~04 (\texttt{04\_airbnb\_replica\_multimodal\_ssdr\_t4.ipynb}) scales directly into this T4 headroom using automatic batch-size probing ($128 \to 64 \to 32$, gradient accumulation to effective batch 128), $224\times 224$ leaf imagery with \texttt{timm} ResNet-50, hierarchical \texttt{MultiModalityPHO}, and post-hoc \texttt{TemperatureScaler} calibration to reduce the observed 0.2964 ECE gap.
+The prototype confirms that exact PHO enforces orthogonality to numerical precision ($5.68 \times 10^{-6}$) while maintaining deterministic test-time batch invariance ($3.73 \times 10^{-8}$) and requiring 340.77~MB of GPU memory, leaving over 14~GB of headroom.
+
+\subsection{Track 2 Real Perambalur Environmental Risk Benchmarking (2021--2025)}
+To ground Track~2 in real regional observations without violating the Two-Track protocol, we downloaded five years of NASA POWER daily agroclimatology (\texttt{community=AG}, 7,304 rows, zero missing values across four Perambalur points), ISRIC SoilGrids 250~m WCS depth-weighted 0--30~cm profiles (texture closure 99.93--100.05\% across all 8 grid points after masking zero-valued urban/water pixels to \texttt{bbox\_mean}), and a live IMD GKMS Perambalur bulletin snapshot (No.~75/2026). Using a strict temporal split (Train: 2021--2023, $n=4{,}320$; Val: 2024, $n=1{,}464$; Test: 2025, $n=1{,}436$) and strictly causal 7/14/30-day weather lags (\texttt{.shift(1)}), we forecast next-7-day high-humidity fungal-risk proxies ($\text{RH} \ge 75\%$, explicitly labeled as environmental risk rather than observed field disease severity). Fig.~\ref{fig:t2_clim} shows the verified Perambalur climatology and Table~\ref{tab:t2_results} compares tree baselines against distributional SSDR.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_track2_perambalur_climatology.png}
+\caption{Verified Perambalur district monthly agro-climatology (NASA POWER, 2021--2025, Track~2): (A) mean and min--max temperature, (B) mean monthly rainfall peaking during the NE monsoon, and (C) relative humidity relative to the $\text{RH} \ge 75\%$ fungal-risk threshold.}
+\label{fig:t2_clim}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Track 2 Real Perambalur Temporal Test (Year 2025, $n=1{,}436$): Ordinal Risk Proxy (0--4) and High-RH Count Risk Proxy (0--7).}
+\label{tab:t2_results}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Model} & \textbf{Ord.\ NLL $\downarrow$} & \textbf{RPS $\downarrow$} & \textbf{QWK $\uparrow$} & \textbf{Count CRPS $\downarrow$} \\
+\midrule
+LogisticRegression & \textbf{0.7063} & \textbf{0.2649} & \textbf{0.8923} & --- \\
+RandomForest & 0.7894 & 0.2931 & 0.8882 & 0.5742 \\
+XGBoost & 0.8721 & 0.3123 & 0.8676 & 0.5597 \\
+LightGBM & 1.0810 & 0.3476 & 0.8554 & 0.5463 \\
+CatBoost & 0.7376 & 0.2696 & 0.8891 & 0.5508 \\
+SSDR GAM (CLM, Raw) & 0.7841 & 0.3067 & 0.8493 & --- \\
+SSDR GAM (CLM + TS) & 0.7834 & 0.3049 & 0.8493 & --- \\
+SSDR + Adv.\ Text + PHO + TS & 0.7425 & 0.2786 & 0.8565 & --- \\
+SSDR GAM (Beta-Binomial) & --- & --- & --- & \textbf{0.5059} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the bounded count proxy ($0\text{--}7$), the \texttt{BetaBinomialHead} achieves the best CRPS (0.5059), outperforming LightGBM (0.5463), CatBoost (0.5508), XGBoost (0.5597), and RandomForest (0.5742) by 7.4--11.9\%. On the ordinal risk proxy, adding causal pre-observation advisory text with PHO and temperature scaling improves SSDR across every metric over structured-only GAM (NLL $0.7841 \to 0.7425$, RPS $0.3067 \to 0.2786$, ECE $0.0949 \to 0.0811$), while scaled logistic regression remains slightly stronger on purely tabular 2025 ordinal metrics (0.7063 NLL).
+
+\subsection{Track 1 Full Three-Modality Benchmark and Ablations}
+To evaluate all three modalities simultaneously (\texttt{image} CNN + \texttt{weather/soil/spatial/DOY} splines + \texttt{agronomic text} NLP), we executed a controlled 14-model benchmark ($N=1{,}200$, $64\times 64$ RGB lesion images, 64-d advisory text embeddings, structured covariates sampled from real Perambalur NASA POWER and SoilGrids marginals; Train 720 / Val 240 / Test 240; explicitly labeled controlled benchmark). Table~\ref{tab:t1_multimodal} and Fig.~\ref{fig:t1_bench} report full test-set performance.
+
+\begin{table*}[t]
+\centering
+\caption{Track 1 Full Three-Modality Controlled Benchmark (Test Set $n=240$, All Logged in \texttt{Experiments/metrics/}).}
+\label{tab:t1_multimodal}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{NLL $\downarrow$} & \textbf{RPS $\downarrow$} & \textbf{Brier $\downarrow$} & \textbf{ECE $\downarrow$} & \textbf{QWK $\uparrow$} & \textbf{Acc $\uparrow$} & \textbf{MAE $\downarrow$} \\
+\midrule
+LogisticRegression (Tab only) & 1.4671 & 0.6172 & 0.7480 & 0.0451 & 0.5202 & 0.3458 & 1.0375 \\
+RandomForest (Tab only) & 1.4930 & 0.6390 & 0.7604 & 0.0841 & 0.5146 & 0.3167 & 1.0667 \\
+XGBoost (Tab only) & 1.7178 & 0.7149 & 0.8722 & 0.2410 & 0.4817 & 0.3042 & 1.0833 \\
+LightGBM (Tab only) & 1.9249 & 0.7632 & 0.9281 & 0.3232 & 0.4409 & 0.2917 & 1.1208 \\
+CatBoost (Tab only) & 1.5408 & 0.6563 & 0.7815 & 0.1341 & 0.4914 & 0.2958 & 1.0958 \\
+ImageOnly\_CNN & 1.3467 & 0.4895 & 0.6856 & 0.1250 & 0.6221 & 0.3792 & 1.0750 \\
+TextOnly\_NLP & 1.3232 & 0.4993 & 0.6940 & 0.1552 & 0.6399 & 0.3792 & 1.0167 \\
+SSDR Structured GAM Only & 1.4011 & 0.6046 & 0.7189 & \textbf{0.0252} & 0.5900 & 0.3625 & 0.9875 \\
+SSDR MM No-OZ (Unorthogonalized) & 1.2245 & 0.4239 & 0.6677 & 0.2078 & 0.7146 & 0.4000 & 0.9083 \\
+SSDR MM ONO-SVD ($b=32 \le p+1=41$) & 1.4056 & 0.5887 & 0.7161 & 0.0535 & 0.5490 & 0.3583 & 1.1667 \\
+SSDR MM PHO Parallel (1 Seed) & 1.2245 & 0.4239 & 0.6677 & 0.2078 & 0.7146 & 0.4000 & 0.9083 \\
+SSDR MM MultiModalityPHO Hier.\ (1 Seed) & 1.2245 & 0.4239 & 0.6677 & 0.2078 & 0.7146 & 0.4000 & 0.9083 \\
+SSDR MM MultiModalityPHO 5-Seed (Raw) & 1.1835 & 0.3817 & 0.6366 & 0.1766 & 0.7475 & 0.4083 & 0.8583 \\
+\textbf{SSDR MM MultiModalityPHO 5-Seed + TS} & \textbf{1.1616} & \textbf{0.3738} & \textbf{0.6210} & 0.1378 & \textbf{0.7504} & \textbf{0.4167} & \textbf{0.8417} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_track1_multimodal_benchmark.png}
+\caption{Track~1 full three-modality benchmark comparing tabular ML baselines, single-modality neural encoders, unorthogonalized fusion, collapsed small-batch ONO ($b=32 \le 41$), exact PHO/MultiModalityPHO, and 5-seed Deep Ensemble + \texttt{TemperatureScaler}.}
+\label{fig:t1_bench}
+\end{figure*}
+
+Three key findings emerge: (i) when $b=32 \le p+1=41$, ONO collapses to structured-only performance (QWK $0.5490$, RPS $0.5887$), whereas \texttt{MultiModalityPHO} preserves exact unorthogonalized predictions (QWK $0.7146$, RPS $0.4239$) with 5-seed max residual $1.44 \times 10^{-4}$, batch-size invariance $1.19 \times 10^{-7}$, and improved partial-effect correlation ($\eta_{\text{str}}$ $r=0.9501$ vs.\ $0.9467$ for No-OZ); (ii) hierarchical variance attribution assigns $36.02\%$ to structured weather/soil/DOY/TPS, $41.93\%$ to leaf imagery, and $22.05\%$ to unique agronomic text residuals (Fig.~\ref{fig:t1_abl}); and (iii) combining a 5-seed deep ensemble with post-hoc \texttt{TemperatureScaler} ($T^*=1.1186$) delivers the best NLL (1.1616), RPS (0.3738), Brier (0.6210), QWK (0.7504), and MAE (0.8417), cutting ECE from 0.2078 to 0.1378 (mean aleatoric/epistemic variance $1.0634 / 0.0862$, epistemic MI $0.0333$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_track1_modality_ablation_and_attribution.png}
+\caption{Track~1 modality subset ablation (A) and hierarchical \texttt{MultiModalityPHO} unique variance attribution across structured weather/soil/DOY/TPS, leaf imagery, and agronomic text (B).}
+\label{fig:t1_abl}
+\end{figure*}
 
 \section{Conclusion and Ongoing Experimental Roadmap}
 \label{sec:conclusion}

@@ -1,0 +1,47 @@
+feature,unit,source,resolution,leakage_status,description
+T2M,C,NASA_POWER,daily_0.5x0.625deg,Track 2 real,Mean 2m air temperature
+T2M_MAX,C,NASA_POWER,daily_0.5x0.625deg,Track 2 real,Daily max 2m air temperature
+T2M_MIN,C,NASA_POWER,daily_0.5x0.625deg,Track 2 real,Daily min 2m air temperature
+RH2M,%,NASA_POWER,daily_0.5x0.625deg,Track 2 real,Relative humidity at 2m
+PRECTOTCORR,mm/day,NASA_POWER,daily_0.5x0.625deg,Track 2 real,Bias-corrected precipitation
+ALLSKY_SFC_SW_DWN,MJ/m2/day,NASA_POWER,daily_0.5x0.625deg,Track 2 real,All-sky downward solar irradiance
+WS2M,m/s,NASA_POWER,daily_0.5x0.625deg,Track 2 real,Wind speed at 2m
+GDD_10,C-day,Derived,daily,Track 2 real,"Maize GDD (base 10 C, cap 30 C)"
+VPD_kPa,kPa,Derived,daily,Track 2 real,Tetens vapor pressure deficit
+diurnal_temp_range,C,Derived,daily,Track 2 real,T2M_MAX - T2M_MIN
+SDM_risk_day,0/1,Derived,daily,Track 2 real,24<=T2M<=26 C and RH2M>80%
+high_rh_day,0/1,Derived,daily,Track 2 real,RH2M >= 75% fungal-conducive humidity day
+T2M_mean_7d_lag,C,Derived_Causal_Lag,rolling_7d_shift1,Strictly causal (no leak),Causal 7d lagged mean T2M (ending t-1)
+RH2M_mean_7d_lag,%,Derived_Causal_Lag,rolling_7d_shift1,Strictly causal (no leak),Causal 7d lagged mean RH2M (ending t-1)
+PRECTOT_sum_7d_lag,mm,Derived_Causal_Lag,rolling_7d_shift1,Strictly causal (no leak),Causal 7d lagged rainfall sum (ending t-1)
+VPD_mean_7d_lag,kPa,Derived_Causal_Lag,rolling_7d_shift1,Strictly causal (no leak),Causal 7d lagged mean VPD (ending t-1)
+GDD_sum_7d_lag,C-day,Derived_Causal_Lag,rolling_7d_shift1,Strictly causal (no leak),Causal 7d lagged cumulative GDD_10 (ending t-1)
+RAD_mean_7d_lag,MJ/m2/day,Derived_Causal_Lag,rolling_7d_shift1,Strictly causal (no leak),Causal 7d lagged mean solar irradiance (ending t-1)
+WS2M_mean_7d_lag,m/s,Derived_Causal_Lag,rolling_7d_shift1,Strictly causal (no leak),Causal 7d lagged mean wind speed (ending t-1)
+SDM_risk_days_7d_lag,days,Derived_Causal_Lag,rolling_7d_shift1,Strictly causal (no leak),Causal 7d lagged count of SDM-favorable days (ending t-1)
+high_rh_days_7d_lag,days,Derived_Causal_Lag,rolling_7d_shift1,Strictly causal (no leak),Causal 7d lagged count of RH>=75% days (ending t-1)
+T2M_mean_14d_lag,C,Derived_Causal_Lag,rolling_14d_shift1,Strictly causal (no leak),Causal 14d lagged mean T2M (ending t-1)
+RH2M_mean_14d_lag,%,Derived_Causal_Lag,rolling_14d_shift1,Strictly causal (no leak),Causal 14d lagged mean RH2M (ending t-1)
+PRECTOT_sum_14d_lag,mm,Derived_Causal_Lag,rolling_14d_shift1,Strictly causal (no leak),Causal 14d lagged rainfall sum (ending t-1)
+VPD_mean_14d_lag,kPa,Derived_Causal_Lag,rolling_14d_shift1,Strictly causal (no leak),Causal 14d lagged mean VPD (ending t-1)
+GDD_sum_14d_lag,C-day,Derived_Causal_Lag,rolling_14d_shift1,Strictly causal (no leak),Causal 14d lagged cumulative GDD_10 (ending t-1)
+RAD_mean_14d_lag,MJ/m2/day,Derived_Causal_Lag,rolling_14d_shift1,Strictly causal (no leak),Causal 14d lagged mean solar irradiance (ending t-1)
+WS2M_mean_14d_lag,m/s,Derived_Causal_Lag,rolling_14d_shift1,Strictly causal (no leak),Causal 14d lagged mean wind speed (ending t-1)
+SDM_risk_days_14d_lag,days,Derived_Causal_Lag,rolling_14d_shift1,Strictly causal (no leak),Causal 14d lagged count of SDM-favorable days (ending t-1)
+high_rh_days_14d_lag,days,Derived_Causal_Lag,rolling_14d_shift1,Strictly causal (no leak),Causal 14d lagged count of RH>=75% days (ending t-1)
+T2M_mean_30d_lag,C,Derived_Causal_Lag,rolling_30d_shift1,Strictly causal (no leak),Causal 30d lagged mean T2M (ending t-1)
+RH2M_mean_30d_lag,%,Derived_Causal_Lag,rolling_30d_shift1,Strictly causal (no leak),Causal 30d lagged mean RH2M (ending t-1)
+PRECTOT_sum_30d_lag,mm,Derived_Causal_Lag,rolling_30d_shift1,Strictly causal (no leak),Causal 30d lagged rainfall sum (ending t-1)
+VPD_mean_30d_lag,kPa,Derived_Causal_Lag,rolling_30d_shift1,Strictly causal (no leak),Causal 30d lagged mean VPD (ending t-1)
+GDD_sum_30d_lag,C-day,Derived_Causal_Lag,rolling_30d_shift1,Strictly causal (no leak),Causal 30d lagged cumulative GDD_10 (ending t-1)
+RAD_mean_30d_lag,MJ/m2/day,Derived_Causal_Lag,rolling_30d_shift1,Strictly causal (no leak),Causal 30d lagged mean solar irradiance (ending t-1)
+WS2M_mean_30d_lag,m/s,Derived_Causal_Lag,rolling_30d_shift1,Strictly causal (no leak),Causal 30d lagged mean wind speed (ending t-1)
+SDM_risk_days_30d_lag,days,Derived_Causal_Lag,rolling_30d_shift1,Strictly causal (no leak),Causal 30d lagged count of SDM-favorable days (ending t-1)
+high_rh_days_30d_lag,days,Derived_Causal_Lag,rolling_30d_shift1,Strictly causal (no leak),Causal 30d lagged count of RH>=75% days (ending t-1)
+soil_clay_0_30cm,%,ISRIC_SoilGrids_250m_WCS,250m_depth_weighted,Track 2 real static,Depth-weighted 0-30 cm mean clay
+soil_silt_0_30cm,%,ISRIC_SoilGrids_250m_WCS,250m_depth_weighted,Track 2 real static,Depth-weighted 0-30 cm mean silt
+soil_sand_0_30cm,%,ISRIC_SoilGrids_250m_WCS,250m_depth_weighted,Track 2 real static,Depth-weighted 0-30 cm mean sand
+soil_soc_0_30cm,g/kg,ISRIC_SoilGrids_250m_WCS,250m_depth_weighted,Track 2 real static,Depth-weighted 0-30 cm mean soc
+soil_phh2o_0_30cm,pH,ISRIC_SoilGrids_250m_WCS,250m_depth_weighted,Track 2 real static,Depth-weighted 0-30 cm mean phh2o
+soil_bdod_0_30cm,g/cm3,ISRIC_SoilGrids_250m_WCS,250m_depth_weighted,Track 2 real static,Depth-weighted 0-30 cm mean bdod
+soil_cec_0_30cm,cmol(c)/kg,ISRIC_SoilGrids_250m_WCS,250m_depth_weighted,Track 2 real static,Depth-weighted 0-30 cm mean cec

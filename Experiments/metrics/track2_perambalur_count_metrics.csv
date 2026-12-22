@@ -1,0 +1,6 @@
+model,mae,rmse,crps_bb_approx,nll
+RandomForest,0.856,1.3635,0.5742,
+XGBoost,0.8423,1.3185,0.5597,
+LightGBM,0.8249,1.2829,0.5463,
+CatBoost,0.8911,1.3198,0.5508,
+SSDR_Structured_GAM_BetaBinomial,0.9938,1.3018,0.5059,1.0064

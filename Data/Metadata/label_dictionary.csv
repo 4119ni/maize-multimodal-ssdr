@@ -1,0 +1,8 @@
+dataset_or_target,description,target_type,is_field_severity_label,notes
+CD&S_NLS,Northern Leaf Spot severity grades 1-5,ordinal_1_to_5,True,515 field images; use CumulativeLinkHead
+CD&S_NLB_GLS,Northern Leaf Blight / Gray Leaf Spot identity,disease_class_only,False,Exclude from ordinal severity head
+Cornell_NLB,Lesion line-annotation vectors,lesion_vector_proxy,True,"105,705 annotations across 18,222 images"
+PlantVillage_Maize,4 maize disease/healthy classes,disease_class_only,False,Pretraining only; never fabricate severity
+PlantDoc_Maize,Field maize disease classes,disease_class_only,False,Domain-shift robustness only
+Track2_HighRH_Next7d,"Days in [t, t+6] with RH2M >= 75% (m=7)",overdispersed_count_0_to_7,False,Real Perambalur epidemiological risk proxy (NOT observed severity)
+Track2_RiskGrade_Next7d,Ordinalized 5-level next-7d fungal-risk grade,ordinal_0_to_4_risk_proxy,False,Real Perambalur weather risk proxy (NOT observed severity)
