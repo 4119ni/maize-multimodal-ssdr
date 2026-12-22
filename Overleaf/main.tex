@@ -323,9 +323,9 @@ App~1 Fair \texttt{Fused3+Color} ($n=1{,}074$) & \texttt{SSDR MM PHO} & QWK=\tex
 App~1 LODO (\texttt{07-15} $\to$ \texttt{07-19}, $n_{\text{te}}=904$) & \texttt{SSDR MM PHO} & QWK=\textbf{0.7117} & NLL=\textbf{1.3463} / RPS=\textbf{0.4333} & MAE=\textbf{0.5929} (all others 0.86--1.01) \\
  & Trees / \texttt{LogReg} & QWK=0.2537--0.4162 & NLL=1.5626--4.0035 & Nominal heads fail stage shift \\
 \midrule
-App~2 Count (val-2024 MLE $\phi^*$) & \texttt{SSDR Beta-Bin.} & CRPS=\textbf{1.1423} & NLL=\textbf{2.0168} & $T=359$ dates, HAC ($\text{lag}=6$) \\
- & \texttt{CatBoost} ($\phi^*=2.05$) & CRPS=1.3129 & NLL=2.1914 & $\Delta=-0.1707$, DM=$-2.803$, $p=0.0051$ \\
- & \texttt{RF} / \texttt{XGB} / \texttt{LGBM} & CRPS=1.3424--1.3928 & NLL=2.2156--2.2392 & DM=$-2.629$ to $-3.372$, $p \le 0.0086$ \\
+App~2 Count (val-2024 MLE $\phi^*$) & \texttt{SSDR Beta-Bin.} & CRPS=\textbf{1.1423} & NLL=\textbf{2.0161} & $T=359$ dates, HAC ($\text{lag}=6$) \\
+ & \texttt{CatBoost} ($\phi^*=2.05$) & CRPS=1.3129 & NLL=2.1907 & $\Delta=-0.1707$, DM=$-2.803$, $p=0.0051$ \\
+ & \texttt{RF} / \texttt{XGB} / \texttt{LGBM} & CRPS=1.3424--1.3928 & NLL=2.2149--2.2385 & DM=$-2.629$ to $-3.372$, $p \le 0.0086$ \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -358,6 +358,7 @@ We implemented Multimodal SSDR in PyTorch~2.x with ordinal Cumulative Link, Beta
 \subsection*{Data and Code Availability}
 Source code, unit tests, saved metrics, and figure scripts are at \url{https://github.com/4119ni/maize-multimodal-ssdr}. Track~3 \texttt{MaizeGeo3M} is documented at \texttt{Data/MaizeGeo3M/README.md}. CD\&S imagery is hosted on OSF (\url{https://osf.io/s6ru5/}); a 50-frame Cornell~NLB handheld sample was streamed from \url{https://osf.io/p67rz/} (\texttt{arwmy}, annotations \texttt{7ue84}/\texttt{u6mfb} returned HTTP~404 via OSF's Google Drive provider on 2026-12-22). Reproducible execution is in \texttt{Colab/05\_Real\_India\_Maize\_Application/05\_real\_india\_maize\_ssdr\_application.ipynb}, with an offline summary view at \texttt{Experiments/perambalur\_maize\_decision\_dashboard.html}.
 
+\clearpage
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 
