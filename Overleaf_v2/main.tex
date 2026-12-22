@@ -1,0 +1,283 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\graphicspath{{./}{figures/}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\title{Multimodal Semi-Structured Distributional Regression for Probabilistic Maize Disease Risk and Severity Modeling}
+
+\author{Nishan~Das%
+\thanks{N.~Das is with the Indian Institute of Technology Tirupati, Andhra Pradesh, India (e-mail: nishan4119@gmail.com).}}
+
+\markboth{IEEE Transactions on AgriFood Electronics}%
+{Das: Multimodal SSDR for Probabilistic Maize Disease Risk and Severity Modeling}
+
+\maketitle
+
+\begin{abstract}
+Probabilistic assessment of foliar disease in maize (\textit{Zea mays} L.) requires combining leaf imagery, meteorology, soil properties, and contextual text without losing covariate identifiability or probability calibration. Standard deep vision classifiers return uncalibrated categorical probabilities and conflate visual symptoms with background environmental risk, whereas classical distributional regression does not ingest raw images or text. We formulate a PyTorch~2.x Multimodal Semi-Structured Distributional Regression (SSDR) framework that couples linear terms, penalized cubic B-splines, spatial thin-plate splines, and cyclic seasonal splines with frozen-BatchNorm vision and transformer text encoders through exact Post-Hoc Orthogonalization (PHO) and a parallel/hierarchical \texttt{MultiModalityPHO} extension. Support-matched Cumulative Link, Beta-Binomial, and Zero-One-Inflated Beta (ZOIB) heads are calibrated via nested temperature scaling and combined in multi-seed deep ensembles to separate aleatoric and epistemic variance. We evaluate the framework across four strictly decoupled regimes without invalid cross-region joins: (i) a controlled tri-modal simulation demonstrating that online SVD orthogonalization collapses when mini-batch size $b \le p+1$ (QWK~0.5490) while exact PHO preserves full accuracy (QWK~0.7504) and batch invariance ($1.19\times 10^{-7}$); (ii) field Northern Leaf Spot severity estimation on all 1{,}074 unique Purdue CD\&S photographs (nested 5-fold grouped CV), where \texttt{SSDR-CLM (PHO)} attains QWK~0.8696 (statistically tied with apples-to-apples \texttt{XGBoost} 0.8585 and \texttt{CatBoost} 0.8606, which lead within-distribution NLL 0.7211--0.7267) and retains QWK~0.7117 under leave-one-date-out stage shift while nominal classifiers fall to 0.25--0.42; (iii) regional 7-day leaf-wetness risk forecasting in Perambalur district, Tamil Nadu (2021--2025, $n=1{,}436$ test days), where \texttt{SSDR-BetaBin} achieves CRPS~1.1423, significantly outperforming validation-calibrated tree ensembles (1.3129--1.3928; Newey--West HAC Diebold--Mariano $p \le 0.0086$), alongside a 5-year Sentinel-2 vs.\ Sentinel-1 SAR cloud-persistence audit; and (iv) co-located tri-modal presence evaluation on \texttt{MaizeGeo3M} ($n=217$ year-balanced citizen-science observations, $2^\circ\times 2^\circ$ spatial-block CV), where tri-modal PHO improves NLL over every single-modality SSDR baseline (0.4116 vs.\ 0.4633--0.6492) while revealing temperate reporting bias (latitude AUC~0.710) and additive-vs.-GBDT trade-offs.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Semi-structured distributional regression, post-hoc orthogonalization, maize foliar disease, multimodal learning, uncertainty quantification, proper scoring rules, GAMLSS.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:introduction}
+\IEEEPARstart{F}{oliar} diseases such as Northern Leaf Blight (\textit{Exserohilum turcicum}), Gray Leaf Spot, and Northern Leaf Spot reduce maize (\textit{Zea mays} L.) yield across rainfed agro-ecosystems where monsoon humidity and temperature fluctuate sharply. While transfer-learned vision models classify detached laboratory leaves with high accuracy~\cite{hughes2015plantvillage,islam2023deepcrop}, field management requires three properties that point classifiers lack: support-matched ordinal, count, or proportional severity distributions; calibrated predictive uncertainty that distinguishes irreducible observation noise from model disagreement; and identifiable attribution separating environmental drivers from visual leaf cues.
+
+Generalized Additive Models for Location, Scale, and Shape (GAMLSS)~\cite{Rigby2005,stasinopoulos2018gamlss} and Bayesian distributional regression~\cite{umlauf2018bayesian} estimate smooth covariate effects and complete conditional distributions, but cannot ingest raw leaf photographs or unstructured text. Conversely, unconstrained multimodal neural architectures concatenate tabular, visual, and textual embeddings~\cite{xu2023multimodal}, allowing overparameterized encoders to absorb spatial and seasonal covariates and degrading both interpretability and out-of-distribution stability.
+
+We develop a PyTorch~2.x Multimodal Semi-Structured Distributional Regression (SSDR) architecture grounded in Post-Hoc Orthogonalization (PHO)~\cite{Ruegamer2024,rugamer2023pho} and deep ensembles~\cite{lakshminarayanan2017ensembles}. Our contributions are threefold:
+\begin{enumerate}
+    \item \textbf{Support-Matched Agronomic SSDR:} Extension of semi-structured distributional regression~\cite{Ruegamer2024,rugamer2023deepregression} to bounded ordinal severity (Cumulative Link), overdispersed risk counts (Beta-Binomial), and zero-one-inflated leaf-damage proportions (ZOIB) in PyTorch~2.x.
+    \item \textbf{Small-Batch Multi-Modality PHO:} Frozen-BatchNorm vision adapters, Demmler--Reinsch penalized splines, and parallel, hierarchical, and ridge-penalized \texttt{MultiModalityPHO} projections enforcing $\|\mathbf{X}_{\text{aug}}^\top \boldsymbol{\eta}_{\perp}^{(m)}\|_\infty \approx 10^{-5}\text{--}10^{-4}$ with exact batch-size invariance.
+    \item \textbf{Decoupled Empirical Evaluation Under Shift:} Rigorous statistical evaluation across controlled simulation, field foliar severity with leave-one-date-out shift, regional 4-API agro-climatic forecasting with Newey--West HAC Diebold--Mariano tests and Sentinel-1/2 cloud auditing, and co-located tri-modal presence modeling, strictly avoiding invalid cross-continent joins.
+\end{enumerate}
+
+\input{literature_review}
+
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Additive Distributional Predictor}
+Let $Y_i$ denote an ordinal severity grade, bounded count, or continuous damage proportion associated with structured covariates $\mathbf{x}_i$, field leaf image $\mathbf{I}_i$, and optional text $\mathbf{T}_i$. We model $Y_i \mid (\mathbf{x}_i, \mathbf{I}_i, \mathbf{T}_i) \sim \mathcal{D}(\theta_{i,1}, \dots, \theta_{i,K})$ through monotonic link functions $\theta_{i,k} = h_k(\eta_{i,k})$ with additive predictor
+\begin{equation}
+\label{eq:ssdr_predictor}
+\begin{aligned}
+\eta_{i,k} &= \underbrace{\mathbf{x}_{i,\text{lin}}^\top \boldsymbol{\beta}_k + \sum_{j=1}^{J} f_{j,k}(x_{i,j}) + f_{\text{sp},k}(\text{lat}_i, \text{lon}_i) + f_{\text{cyc},k}(\text{doy}_i)}_{\eta_{i,k}^{\text{str}}} \\
+&\quad + \underbrace{g_k^{\text{img}}(\mathbf{I}_i; \boldsymbol{\psi}_k^{\text{img}}) + g_k^{\text{txt}}(\mathbf{T}_i; \boldsymbol{\psi}_k^{\text{txt}})}_{\eta_{i,k}^{\text{unstr}}}.
+\end{aligned}
+\end{equation}
+Fig.~\ref{fig:ssdr_arch} summarizes the complete architecture.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig1_architecture.png}
+\caption{Multimodal SSDR architecture combining penalized structured splines with frozen-BatchNorm vision and text trunks via exact Multi-Modality PHO, feeding support-matched distributional heads inside an $M$-seed deep ensemble.}
+\label{fig:ssdr_arch}
+\end{figure*}
+
+\subsection{Structured Basis and Penalization}
+The augmented structured design matrix $\mathbf{X}_{\text{aug}}$ combines standardized linear terms with cubic B-splines orthogonalized against $[1, x]$, isotropic thin-plate regression splines~\cite{wood2003tprs} over $(\text{lat}, \text{lon})$, and cyclic B-splines over day-of-year ($\text{period}=365$). All scalers and knot locations are estimated strictly on the training split. Roughness penalties $\lambda_j$ are calibrated via Demmler--Reinsch orthogonalization~\cite{Wood2017} to match target effective degrees of freedom (e.g., $\text{df}=1.50$ for spatial TPS, $\lambda=0.0160$; $\text{df}=3.50$ for cyclic DOY, $\lambda=3.2106$), contributing $\frac{1}{2}\boldsymbol{\beta}^\top \mathbf{S}_{\text{full}} \boldsymbol{\beta}$ to the mean training negative log-likelihood.
+
+\subsection{Unstructured Encoders and Multi-Modality PHO}
+Pretrained \texttt{timm} image encoders (\texttt{ResNet-18}, \texttt{EfficientNet-B0}, \texttt{ViT-Tiny}) operate inside a locked evaluation-mode BatchNorm wrapper to prevent running-statistic drift under small agricultural mini-batches. Text inputs are encoded with \texttt{all-MiniLM-L6-v2} (384-d) followed by a compact projection head.
+
+In-network orthogonalization (ONO)~\cite{Ruegamer2024} projects neural features within each mini-batch of size $b$ via QR or SVD, which collapses toward the null space whenever $b \le p+1$ and makes predictions depend on test batch size. Following R{\"u}gamer~\cite{rugamer2023pho}, we train unconstrained and apply exact Post-Hoc Orthogonalization in \texttt{float64} over the full training split. Accumulating $\mathbf{H} = \mathbf{X}_{\text{aug}}^\top \mathbf{X}_{\text{aug}}$ and $\mathbf{s}_m = \mathbf{X}_{\text{aug}}^\top \boldsymbol{\eta}^{(m)}_{\text{raw}}$ for each unstructured modality $m$, we solve $\boldsymbol{\alpha}_m = (\mathbf{H} + \mathbf{K})^{+}\mathbf{s}_m$ and decompose
+\begin{equation}
+\label{eq:pho}
+\boldsymbol{\eta}^{(m)}_{\perp} = \boldsymbol{\eta}^{(m)}_{\text{raw}} - \mathbf{X}_{\text{aug}}\boldsymbol{\alpha}_m, \qquad \boldsymbol{\eta}^{\text{str}}_{\text{id}} = \mathbf{X}_{\text{aug}}\left(\hat{\boldsymbol{\beta}} + \sum_m \boldsymbol{\alpha}_m\right).
+\end{equation}
+Total predictions $\boldsymbol{\eta}_{\text{total}}$ remain unchanged while enforcing $\mathbf{X}_{\text{aug}}^\top \boldsymbol{\eta}^{(m)}_{\perp} = \mathbf{0}$ and exact batch-size invariance at inference. In hierarchical mode, lower-priority trunks (text) are projected orthogonal to higher-priority residuals (image) so shared variance is not double-counted. When the feature-to-sample ratio $p/n$ is elevated, a ridge-penalized normal matrix $\mathbf{K} = \mathbf{S}_{\text{pen}} + \gamma n \mathbf{I}$ prevents over-projection of visual signal onto correlated covariates.
+
+\subsection{Distributional Heads, Calibration, and Ensembles}
+Three likelihood heads match the support of agronomic disease targets (all evaluated in \texttt{float32} for numerical stability):
+\begin{itemize}
+    \item \textbf{Cumulative Link (CLM):} Ordered severity grades $c \in \{1,\dots,5\}$ use strictly increasing thresholds $\alpha_1 < \dots < \alpha_4$ parameterized via \texttt{softplus}~\cite{mccullagh1980ordinal}:
+    \begin{equation}
+    P(Y_i \le c \mid \eta_i) = \sigma(\alpha_c - \eta_i), \quad c \in \{1,\dots,4\}.
+    \end{equation}
+    \item \textbf{Beta-Binomial:} Bounded 7-day risk counts $Y_i \in \{0,\dots,7\}$ parameterize mean probability $\mu_i = \sigma(\eta_{i,\mu})$ and concentration $\phi_i = \text{softplus}(\eta_{i,\phi}) + \epsilon$ via exact log-gamma PMF evaluation.
+    \item \textbf{Zero-One-Inflated Beta (ZOIB):} Continuous leaf-damage proportions $Y_i \in [0,1]$ allocate explicit point masses $\pi_0(\mathbf{x}_i)$ and $\pi_1(\mathbf{x}_i)$ at zero and one alongside a conditional $\text{Beta}(\mu_i \phi_i, (1-\mu_i)\phi_i)$ density on $(0,1)$.
+\end{itemize}
+Post-hoc temperature scaling ($\eta_i / T$, $T>0$) is fit strictly on inner validation folds. An $M$-seed deep ensemble~\cite{lakshminarayanan2017ensembles} decomposes predictive variance into aleatoric variance $\mathbb{E}_m[\text{Var}(Y \mid \mathbf{x}, \boldsymbol{\theta}_m)]$ and epistemic disagreement $\text{Var}_m(\mathbb{E}[Y \mid \mathbf{x}, \boldsymbol{\theta}_m])$, evaluated using strictly proper scoring rules (NLL, RPS, Brier, CRPS), Expected Calibration Error (ECE), and Quadratic Weighted Kappa (QWK)~\cite{gneiting2007proper}.
+
+\subsection{Implementation Details}
+All models are implemented in PyTorch~2.x with AdamW optimization and cosine learning-rate decay. End-to-end numerical verification on an NVIDIA Tesla~T4 GPU (\texttt{bfloat16} mixed precision with \texttt{float32} likelihood heads, $b=16$) confirms 340.77~MB peak memory, post-PHO orthogonality residuals of $5.68\times 10^{-6}$, and $b=1$ vs.\ $b=16$ inference invariance within $3.73\times 10^{-8}$.
+
+\section{Datasets and Evaluation Protocol}
+\label{sec:data}
+
+Public maize pathology archives rarely pair standardized field severity ratings with co-located weather, soil, satellite, and text records on the same plots. Joining US leaf photographs with Indian meteorology would fabricate environmental attribution. We therefore evaluate the proposed framework across four strictly separated regimes summarized in Table~\ref{tab:regimes}.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Summary of the Four Decoupled Evaluation Regimes, Modalities, Targets, and Leakage Controls}
+\label{tab:regimes}
+\begin{tabular}{@{}p{2.7cm}p{2.3cm}p{3.4cm}p{3.8cm}p{3.6cm}@{}}
+\toprule
+\textbf{Regime} & \textbf{Sample Size} & \textbf{Modalities Included} & \textbf{Target Definition (Scope)} & \textbf{Validation Split} \\
+\midrule
+I. Controlled Simulation & $N=1{,}200$ ($n_{\text{te}}=240$) & Structured splines + $64\times 64$ synthetic lesions + 64-d text & 5-grade latent ordinal severity (known ground-truth effects) & Fixed 720 / 240 / 240 split; $b=32 \le p+1=41$ \\
+II. Field Foliar Severity (Purdue CD\&S NLS) & $N=1{,}074$ unique (1{,}077 OSF files) & Leaf-color B-splines + \texttt{ResNet-18}, \texttt{EffNet-B0}, \texttt{ViT-Tiny} & Human 1--5 NLS grades~\cite{ahmad2021cds}; plus automated spectral damage proxy for ZOIB & Nested 5-fold \texttt{StratifiedGroupKFold} (1{,}073 dHash64 groups) + LODO date shift \\
+III. Regional Agro-Climatic Risk (Perambalur) & $N=7{,}220$ daily rows ($n_{\text{te}}=1{,}436$) & NASA POWER, ERA5-Land, SoilGrids 250~m, TPRS, cyclic DOY, S1-RTC SAR & Forward 7-day leaf-wetness risk proxy (0--7 count and 0--4 ordinal; weather proxy, not field lesions) & Strict temporal split: train 2021--2023, val 2024, test 2025; causal lags \\
+IV. Co-Located Tri-Modal (\texttt{MaizeGeo3M}) & $N=644$ master ($n=217$ balanced) & Field RGB + POWER, ERA5, S2, SoilGrids + scrubbed pre-obs.\ text & Binary citizen-science presence (\texttt{foliar\_fungal} vs.\ \texttt{host\_zea\_mays}; \texttt{is\_human\_severity\_label=False}) & 5-fold $2^\circ\times 2^\circ$ spatial-block CV (122 blocks in balanced set) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Regional Data Availability Audit}
+To verify whether open repositories contain field-measured Indian maize severity labels, we audited three external sources prior to modeling. First, querying iNaturalist~v1 and GBIF~v1 yielded 206 total records (65 images, all presence-only with \texttt{is\_severity\_label=False}): 0 records in Perambalur district, 15 Fall Armyworm (\textit{Spodoptera frugiperda}) and 22 \textit{Zea mays} records in Tamil Nadu, and 0 fungal foliar disease images across India (85 fungal presence records globally). Second, inspecting live India Meteorological Department (IMD) GKMS Bulletin No.~75/2026 (18~December 2026) showed advisories for rice and cattle only, while an audit of 60 Europe~PMC maize-disease abstracts indexed with \texttt{all-MiniLM-L6-v2} achieved 12/12 top-3 topic retrieval and clear PCA separation between Fall Armyworm ($\text{PC1}>0.35$) and fungal pathogens ($\text{PC1}<0.20$), confirming the need for crop-entity gating in operational text pipelines. Third, streaming 50 handheld DSLR frames from Cornell~NLB (\texttt{osf.io/p67rz/}) confirmed field image availability, whereas its external lesion-annotation CSVs were unreachable at the time of evaluation. These findings motivate keeping US severity imagery (Regime~II) decoupled from Perambalur environmental forecasting (Regime~III).
+
+\section{Experimental Results}
+\label{sec:results}
+
+\subsection{Controlled Identifiability Simulation (Regime I)}
+We evaluate 14 models on the $N=1{,}200$ controlled tri-modal simulation where mini-batch size $b=32$ is strictly smaller than the structured basis dimension $p+1=41$ (Table~\ref{tab:sim}, Fig.~\ref{fig:sim}). Online ONO-SVD suffers severe rank collapse, falling to structured-only performance (QWK~0.5490, RPS~0.5887). Exact \texttt{MultiModalityPHO} preserves unconstrained predictive accuracy (QWK~0.7146, RPS~0.4239 for 1 seed; QWK~0.7504, RPS~0.3738, NLL~1.1616 for a 5-seed ensemble with temperature scaling $T^*=1.1186$) while maintaining max PHO residual $1.44\times 10^{-4}$, batch-size invariance $1.19\times 10^{-7}$, and structured predictor correlation $r=0.9501$ against the true latent structured effect (vs.\ $0.9467$ without orthogonalization). Hierarchical PHO cleanly partitions latent predictor variance into 36.02\% structured splines, 41.93\% orthogonalized image, and 22.05\% orthogonalized text, while the 5-seed ensemble separates aleatoric variance (1.0634) from epistemic disagreement (0.0862).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Regime I Controlled Tri-Modal Simulation ($n_{\text{te}}=240$, $b=32 \le p+1=41$)}
+\label{tab:sim}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Model} & \textbf{NLL $\downarrow$} & \textbf{RPS $\downarrow$} & \textbf{ECE $\downarrow$} & \textbf{QWK $\uparrow$} \\
+\midrule
+Logistic Regression (Tab) & 1.4671 & 0.6172 & 0.0451 & 0.5202 \\
+CatBoost (Tab) & 1.5408 & 0.6563 & 0.1341 & 0.4914 \\
+Image CNN Only & 1.3467 & 0.4895 & 0.1250 & 0.6221 \\
+Text NLP Only & 1.3232 & 0.4993 & 0.1552 & 0.6399 \\
+SSDR Structured GAM Only & 1.4011 & 0.6046 & \textbf{0.0252} & 0.5900 \\
+SSDR ONO-SVD ($b=32$) & 1.4056 & 0.5887 & 0.0535 & 0.5490 \\
+SSDR PHO Hier.\ (1-Seed) & 1.2245 & 0.4239 & 0.2078 & 0.7146 \\
+\textbf{SSDR PHO (5-Seed + TS)} & \textbf{1.1616} & \textbf{0.3738} & 0.1378 & \textbf{0.7504} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig2_identifiability_simulation.png}
+\caption{Regime~I controlled simulation ($b=32 \le p+1=41$): (a) mini-batch ONO-SVD collapses to structured-only performance while exact PHO and 5-seed temperature scaling recover full tri-modal accuracy; (b) hierarchical \texttt{MultiModalityPHO} variance attribution across modalities.}
+\label{fig:sim}
+\end{figure*}
+
+\subsection{Field Foliar Severity and Stage-Shift Generalization (Regime II)}
+We evaluate all 1{,}077 OSF \texttt{CD\&S/Dataset\_Severity} Northern Leaf Spot photographs~\cite{ahmad2021cds}. EXIF auditing confirms all frames originate from a single Purdue ACRE plot ($40.472947^\circ\text{--}40.473206^\circ\text{N}$, $-86.993142^\circ\text{ to }-86.993033^\circ\text{W}$) on two acquisition dates (\texttt{2020-07-15}: $n=171$; \texttt{2020-07-19}: $n=906$). Cryptographic and perceptual hashing remove 3 exact byte duplicates ($N=1{,}074$ unique SHA-256 frames across 1{,}073 dHash64 groups at Hamming distance $\le 4$; grade distribution G1=108, G2=329, G3=295, G4=231, G5=111).
+
+Table~\ref{tab:cds} and Fig.~\ref{fig:cds} compare all models under an apples-to-apples nested 5-fold \texttt{StratifiedGroupKFold} protocol using identical inner training splits and the same 96-d fused vision (\texttt{ResNet-18} + \texttt{EfficientNet-B0} + \texttt{ViT-Tiny}) plus HSV/Lab leaf-color representation, with 5{,}000-draw cluster bootstrap confidence intervals over dHash64 groups:
+\begin{itemize}
+    \item \textbf{Within-Distribution Nested CV:} \texttt{SSDR-CLM (PHO)} achieves the highest QWK (0.8696; 99.4\% or 1{,}068/1{,}074 predictions within $\pm 1$ grade; PHO residual $1.34\times 10^{-4}$; invariance error $1.48\times 10^{-5}$; color B-splines 86.53\% and orthogonal vision 13.47\%; aleatoric variance 0.5340 vs.\ epistemic 0.0653). It significantly beats \texttt{Logistic Regression} ($\Delta\text{QWK}=+0.0244$, 95\% CI $[+0.0041,+0.0464]$), \texttt{Random Forest} ($+0.0258$), and \texttt{LightGBM} ($+0.0232$), while tying \texttt{XGBoost} ($+0.0111$, $[-0.0070,+0.0309]$) and \texttt{CatBoost} ($+0.0090$, $[-0.0068,+0.0244]$). Within distribution, unconstrained \texttt{XGBoost} (NLL~0.7211, RPS~0.2251) and \texttt{CatBoost} (NLL~0.7267, RPS~0.2302) significantly outperform single-slope proportional-odds CLM (NLL~0.8135, RPS~0.2497) on multiclass probability scores.
+    \item \textbf{Leave-One-Date-Out (LODO) Stage Shift:} The two dates differ sharply in epidemic stage (\texttt{2020-07-15}: G1--G5 = $33/90/21/21/5$; \texttt{2020-07-19}: $75/239/274/210/106$). Training on the small early-stage date ($n_{\text{tr}}=135$) and predicting on the shifted late-stage date ($n_{\text{te}}=904$) collapses every unconstrained nominal classifier (QWK~0.2537--0.4162, NLL~1.5626--4.0035, MAE~0.8606--1.0144). By enforcing a shared monotonic latent slope across ordered thresholds, \texttt{SSDR-CLM (PHO)} retains QWK~0.7117, NLL~1.3463, RPS~0.4333, and MAE~0.5929. In the reverse direction ($n_{\text{tr}}=725 \to n_{\text{te}}=170$), SSDR maintains QWK~0.7089 and the lowest ECE (0.0481 vs.\ 0.0909--0.2916).
+    \item \textbf{Continuous Proportion Modeling (\texttt{SSDR-ZOIB}):} Evaluating the four-parameter ZOIB head on the same $N=1{,}074$ images using an automated green-masked chlorotic-plus-necrotic spectral damage proxy (Spearman $\rho=0.7399$, $p=8.95\times 10^{-187}$ vs.\ human grades 1--5; 18.5\% exact zeros; not hand-traced lesion masks) attains 5-fold OOF CRPS~0.0237, MAE~0.0399, and RMSE~0.0519 versus constant-mean MAE~0.0670.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Regime II Purdue CD\&S NLS ($N=1{,}074$): Apples-to-Apples Nested 5-Fold CV and Leave-One-Date-Out Stage Shift}
+\label{tab:cds}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+& \multicolumn{5}{c}{\textbf{Nested 5-Fold Grouped CV (Fused3+Color)}} & \multicolumn{4}{c}{\textbf{LODO Shift (\texttt{07-15} $\to$ \texttt{07-19}, $n_{\text{te}}=904$)}} \\
+\cmidrule(lr){2-6} \cmidrule(lr){7-10}
+\textbf{Model} & \textbf{QWK $\uparrow$} & \textbf{MAE $\downarrow$} & \textbf{NLL $\downarrow$} & \textbf{RPS $\downarrow$} & \textbf{ECE $\downarrow$} & \textbf{QWK $\uparrow$} & \textbf{MAE $\downarrow$} & \textbf{NLL $\downarrow$} & \textbf{RPS $\downarrow$} \\
+\midrule
+Logistic Regression & 0.8452 & 0.3436 & 0.9884 & 0.2589 & 0.1750 & 0.3183 & 1.0088 & 2.6509 & 0.7817 \\
+Random Forest & 0.8438 & 0.3287 & 0.8766 & 0.2820 & 0.1804 & 0.2537 & 1.0144 & 1.5626 & 0.6407 \\
+XGBoost & 0.8585 & 0.3054 & \textbf{0.7211} & \textbf{0.2251} & 0.0734 & 0.3972 & 0.8905 & 1.9644 & 0.6488 \\
+LightGBM & 0.8464 & 0.3250 & 0.9887 & 0.2507 & 0.1831 & 0.4162 & 0.8606 & 4.0035 & 0.7532 \\
+CatBoost & 0.8606 & \textbf{0.3045} & 0.7267 & 0.2302 & \textbf{0.0726} & 0.2831 & 0.9779 & 1.6710 & 0.6512 \\
+\textbf{SSDR-CLM (PHO)} & \textbf{0.8696} & 0.3277 & 0.8135 & 0.2497 & 0.1160 & \textbf{0.7117} & \textbf{0.5929} & \textbf{1.3463} & \textbf{0.4333} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig3_cds_severity_and_lodo.png}
+\caption{Regime~II Purdue CD\&S NLS ($N=1{,}074$): (a) apples-to-apples nested 5-fold grouped CV QWK, (b) leave-one-date-out stage-shift resilience showing nominal classifier collapse when training on \texttt{2020-07-15} ($n_{\text{tr}}=135$) and evaluating on \texttt{2020-07-19} ($n_{\text{te}}=904$), and (c) out-of-fold confusion matrix for \texttt{SSDR-CLM (PHO)}.}
+\label{fig:cds}
+\end{figure*}
+
+\subsection{Regional Agro-Climatic Risk Forecasting and SAR Fusion (Regime III)}
+For Perambalur district, Tamil Nadu ($10.90^\circ\text{--}11.50^\circ\text{N}$, $78.67^\circ\text{--}79.50^\circ\text{E}$; focus blocks: Perambalur, Veppanthattai, and Alathur~\cite{tnau2018perambalur}), we construct a complete 2021--2025 daily environmental panel ($N=7{,}220$ rows, 31 causal lagged features, 0 missing values) merging NASA~POWER, Open-Meteo ERA5-Land, and ISRIC SoilGrids 250~m profiles (texture closure 99.93--100.05\%). Because field-measured maize lesion ratings are unavailable for the district, the target is an explicit forward 7-day agro-epidemiological leaf-wetness risk proxy ($T - T_{\text{dew}} \le 4^\circ\text{C}$ or $\text{RH} \ge 80\%$ or rain $\ge 3$~h), evaluated strictly on held-out 2025 ($n=1{,}436$ rows across $T=359$ unique dates).
+
+To ensure fair probabilistic count comparison, Beta-Binomial dispersion parameters $\phi^*$ for all four tree baselines are calibrated via exact maximum likelihood on held-out 2024 validation predictions ($\phi^*=2.02\text{--}2.15$). Table~\ref{tab:perambalur} and Fig.~\ref{fig:perambalur} report test results with Newey--West HAC ($\text{lag}=6$, matching the 7-day target overlap) Diebold--Mariano significance tests:
+\begin{itemize}
+    \item \textbf{Count Risk Forecasting (0--7 Days):} Five-seed \texttt{SSDR-BetaBin} attains CRPS~1.1423 (1-seed 1.1411), RMSE~1.9926, MAE~1.6515, and NLL~2.0161, significantly outperforming all four validation-calibrated tree baselines (CRPS~1.3129--1.3928, $\Delta=-0.1707$ to $-0.2506$, HAC DM $p \le 0.0086$; NLL $p \le 0.00031$).
+    \item \textbf{Ordinal Risk Calibration (0--4 Tiers):} Five-seed temperature-scaled \texttt{SSDR-CLM} achieves the best NLL (1.4273), RPS (0.5672), Brier (0.7409), ECE (0.0603, 57--85\% lower than trees), and MAE (0.8586). HAC DM tests confirm significant NLL gains over all five baselines ($p \le 0.0188$) and significant RPS gains over all four tree models ($p \le 0.0169$; vs.\ \texttt{Logistic Regression} $\Delta=-0.0429$, $p=0.1610$).
+    \item \textbf{Cloud Persistence and Sentinel-1 SAR Continuity:} Auditing all 894 Sentinel-2~L2A scenes over tile \texttt{44PKT} (2021--2025) reveals 58.5\% exceed 40\% cloud cover, peaking at 77.9\% in November with only 4 clear ($<20\%$ cloud) scenes in five years (64 clear patches yield mean NDVI~0.283, EVI~0.324). In contrast, Sentinel-1~RTC provides 229 all-weather SAR scenes including 18 cloud-free November acquisitions. Causal backward-joined Orbit-92 SAR (\texttt{VV}, \texttt{VH}, \texttt{RVI}; 22 dates, 88 rows) slightly improves \texttt{Random Forest} CRPS ($1.3337 \to 1.3169$) while remaining neutral for \texttt{SSDR-BetaBin} ($1.1423 \to 1.1438$; CLM RPS $0.5672 \to 0.5665$), confirming that weather-spline covariates already explain most atmospheric wetness variance while SAR provides cloud-free canopy continuity.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Regime III Perambalur 2025 Temporal Test ($n=1{,}436$, $T=359$ Dates): Count CRPS (Val-2024 MLE $\phi^*$) and Ordinal Calibration}
+\label{tab:perambalur}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Count Leaf-Wetness Proxy (0--7 Days)}} & \multicolumn{3}{c}{\textbf{Ordinal Risk Tiers (0--4)}} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-8}
+\textbf{Model} & \textbf{CRPS $\downarrow$} & \textbf{NLL $\downarrow$} & \textbf{RMSE $\downarrow$} & \textbf{HAC DM $p$ (CRPS)} & \textbf{NLL $\downarrow$} & \textbf{RPS $\downarrow$} & \textbf{ECE $\downarrow$} \\
+\midrule
+Logistic Regression & --- & --- & --- & --- & 1.5843 & 0.6101 & 0.1401 \\
+Random Forest & 1.3424 & 2.2282 & 2.2227 & $0.0086$ & 1.5674 & 0.6263 & 0.1610 \\
+XGBoost & 1.3483 & 2.2149 & 2.2461 & $0.0071$ & 1.8814 & 0.7166 & 0.2993 \\
+LightGBM & 1.3928 & 2.2385 & 2.3026 & $0.0007$ & 2.2083 & 0.7492 & 0.3899 \\
+CatBoost & 1.3129 & 2.1907 & 2.2017 & $0.0051$ & 1.6469 & 0.6541 & 0.1944 \\
+\textbf{SSDR (5-Seed)} & \textbf{1.1423} & \textbf{2.0161} & \textbf{1.9926} & Reference & \textbf{1.4273} & \textbf{0.5672} & \textbf{0.0603} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig4_perambalur_forecast_and_sar.png}
+\caption{Regime~III Perambalur regional study (2021--2025): (a) 2025 Veppanthattai 7-day wetness forecast with 90\% predictive band, (b) validation-calibrated count CRPS with Newey--West HAC ($\text{lag}=6$) Diebold--Mariano $p$-values, and (c) full-year Jan--Dec Sentinel-2 cloud persistence ($n=894$) vs.\ cloud-penetrating Sentinel-1~RTC acquisitions ($n=229$).}
+\label{fig:perambalur}
+\end{figure*}
+
+\subsection{Co-Located Tri-Modal Presence Evaluation (Regime IV)}
+To test genuine co-located tri-modal fusion on real observations, we assembled \texttt{MaizeGeo3M} ($N=644$ georeferenced observations across 266 $2^\circ\times 2^\circ$ spatial blocks; 117 India, 15 Tamil Nadu) by joining exact $(\text{lat},\text{lon},\text{observed\_on})$ keys across iNaturalist~v1 and non-iNat GBIF~v1 imagery, causal NASA~POWER (644/644), ERA5-Land (644/644), pre-observation Sentinel-2 STAC (644/644), ISRIC SoilGrids 250~m (597/644), and deterministic pre-observation place/season/weather text synopses (0 regex leakage hits; not farmer-authored scouting notes). Visual quality control excluded \texttt{pest\_faw\_india} from foliar disease modeling after identifying non-maize host photographs.
+
+We evaluate binary citizen-science presence (\texttt{foliar\_fungal} $n=100$ vs.\ \texttt{host\_zea\_mays} $n=117$; \texttt{is\_human\_severity\_label=False}) under 5-fold $2^\circ\times 2^\circ$ spatial-block CV (122 spatial blocks; Table~\ref{tab:maizegeo3m}, Fig.~\ref{fig:maizegeo3m}). Year confounding is controlled (year-only AUC~0.506), whereas temperate reporting bias persists (latitude-only AUC~0.710). Tri-modal \texttt{SSDR-PHO} improves NLL (0.4116) and Brier score (0.1259) over every single-modality SSDR model (image-only NLL~0.4633, environment-only 0.6226, text-only 0.6492), while nonlinear \texttt{CatBoost (All 3)} (AUC~0.9760, NLL~0.2168) and \texttt{XGBoost (All 3)} (AUC~0.9740, NLL~0.2184) outperform the additive linear head. At $p/n \approx 0.4$, unpenalized hierarchical PHO maintains orthogonality (residual $2.98\times 10^{-4}$, invariance $4.77\times 10^{-7}$) with structured/image/text variance shares of 88.12\%/10.69\%/1.19\%, whereas ridge-penalized PHO ($\mathbf{K} = \mathbf{S}_{\text{pen}} + 0.08 n \mathbf{I}$) preserves identical invariance ($4.77\times 10^{-7}$) while reallocating shares to 75.88\%/22.16\%/1.96\%.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Regime IV \texttt{MaizeGeo3M} Spatial-Block 5-Fold CV ($n=217$ Balanced)}
+\label{tab:maizegeo3m}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Model} & \textbf{ROC-AUC $\uparrow$} & \textbf{NLL $\downarrow$} & \textbf{Brier $\downarrow$} & \textbf{ECE $\downarrow$} \\
+\midrule
+SSDR Text Only & 0.6459 & 0.6492 & 0.2297 & 0.0616 \\
+SSDR Env GAM Only & 0.7179 & 0.6226 & 0.2157 & 0.0771 \\
+SSDR Image Only & 0.9218 & 0.4633 & 0.1423 & 0.1981 \\
+SSDR Tri-Modal PHO & 0.9199 & 0.4116 & 0.1259 & 0.1107 \\
+Logistic Reg.\ (All 3) & 0.9427 & 0.3157 & 0.0989 & 0.0463 \\
+XGBoost (All 3) & 0.9740 & 0.2184 & \textbf{0.0663} & \textbf{0.0270} \\
+\textbf{CatBoost (All 3)} & \textbf{0.9760} & \textbf{0.2168} & 0.0692 & 0.0485 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig5_maizegeo3m_trimodal.png}
+\caption{Regime~IV co-located tri-modal evaluation on \texttt{MaizeGeo3M} ($n=217$ balanced, $2^\circ\times 2^\circ$ spatial-block CV): (a) geographic distribution of foliar-fungal vs.\ host observations, (b) modality ablation and tri-modal ROC-AUC/NLL, and (c) unpenalized vs.\ ridge-penalized hierarchical PHO variance shares.}
+\label{fig:maizegeo3m}
+\end{figure*}
+
+\section{Limitations, Scope, and Conclusion}
+\label{sec:conclusion}
+We presented a PyTorch~2.x Multimodal SSDR framework integrating penalized structured splines, frozen-BatchNorm vision and text encoders, exact parallel/hierarchical/ridge-penalized PHO, support-matched CLM/Beta-Binomial/ZOIB heads, and deep-ensemble uncertainty decomposition.
+
+Our decoupled empirical evaluation clarifies where structured distributional modeling provides measurable gains and where its assumptions bind. On a well-populated, single-distribution visual benchmark (Purdue CD\&S nested CV) or a presence-only tri-modal benchmark with strong nonlinear interactions (\texttt{MaizeGeo3M}), unconstrained gradient-boosted trees (\texttt{XGBoost}, \texttt{CatBoost}) achieve lower within-distribution NLL and Brier scores than additive linear or proportional-odds heads. Conversely, under small-sample epidemic-stage shift (CD\&S LODO, $n_{\text{tr}}=135 \to n_{\text{te}}=904$) and temporal regional count forecasting (Perambalur 2025, $n=1{,}436$), support-matched SSDR delivers large, statistically significant gains in ordinal robustness (QWK~0.7117 vs.\ 0.25--0.42) and probabilistic forecast skill (CRPS~1.1423 vs.\ 1.3129--1.3928, HAC DM $p \le 0.0086$) while preserving identifiable covariate attribution.
+
+Four scope boundaries must be respected when interpreting these results: (1) Purdue CD\&S imagery comes from a single US plot across two dates, and the ZOIB target uses an automated spectral damage proxy rather than hand-traced lesion masks; (2) Perambalur Regime~III forecasts an atmospheric leaf-wetness risk proxy rather than field-measured lesion severity; (3) \texttt{MaizeGeo3M} uses presence-only citizen-science observations with temperate latitude reporting bias (latitude AUC~0.710) and deterministic pre-observation text synopses rather than farmer scouting logs; and (4) bridging these regimes operationally requires a multi-season co-located field survey in Tamil Nadu pairing smartphone leaf imagery, standardized 1--5 severity ratings, local weather/SAR series, and authentic agronomic scouting notes.
+
+\subsection*{Data and Code Availability}
+All source code, figure generation scripts, and saved evaluation logs are publicly available at \url{https://github.com/4119ni/maize-multimodal-ssdr}. Purdue CD\&S imagery is hosted on OSF (\url{https://osf.io/s6ru5/}); regional meteorology, soil, and satellite series are retrieved from NASA~POWER, Open-Meteo ERA5-Land, ISRIC SoilGrids, and Copernicus Sentinel-1/2 archives.
+
+\clearpage
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

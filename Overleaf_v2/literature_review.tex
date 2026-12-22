@@ -1,0 +1,58 @@
+\section{Related Work and Methodological Positioning}
+\label{sec:literature_review}
+
+Maize (\textit{Zea mays} L.) foliar severity prediction spans four literatures: plant pathology vision, multimodal learning, distributional regression, and agro-climatic modeling. Each line of work solves part of the problem, but combining field images, weather/soil covariates, and text without losing covariate identifiability or probability calibration remains open.
+
+\subsection{From Lab Classification to Field Severity Estimation}
+Early plant disease pipelines paired hand-crafted color and texture descriptors with SVMs or random forests. PlantVillage~\cite{hughes2015plantvillage} moved the field to transfer-learned CNNs; systems such as DeepCrop~\cite{islam2023deepcrop} report 98.98\% accuracy on uniform laboratory backgrounds. Accuracy drops sharply on natural-background imagery such as PlantDoc~\cite{singh2020plantdoc}, where lighting, soil clutter, and occlusion break lab-trained representations.
+
+Disease management also requires severity rather than class labels alone. Two public US maize datasets provide field severity or lesion-level ground truth:
+\begin{itemize}
+    \item \textbf{Cornell NLB~\cite{dechant2017nlb,wiesnerhanks2018nlb}:} 18{,}222 field images with 105{,}705 lesion annotations for \textit{Exserohilum turcicum}, extended to aerial imagery~\cite{wiesnerhanks2019aerial}. It lacks paired meteorology or agronomic text.
+    \item \textbf{CD\&S~\cite{ahmad2021cds}:} Handheld Purdue ACRE field imagery (West Lafayette, IN, USA; 2{,}112 original frames across NLB, GLS, and NLS). The dedicated \texttt{Dataset\_Severity} subset on OSF contains 1{,}077 Northern Leaf Spot (NLS) photographs rated 1--5 (515 images in an earlier subset reported in the paper; 1{,}074 unique SHA-256 files and 1{,}073 dHash64 groups). All frames share one plot and two dates only (\texttt{2020-07-15} and \texttt{2020-07-19}).
+\end{itemize}
+Vision-only models on these benchmarks do not separate leaf appearance from ambient humidity, temperature, or soil effects.
+
+\subsection{Distributional Regression and SSDR}
+Standard classifiers output conditional means or uncalibrated softmax probabilities, ignoring ordinal thresholds, heteroscedasticity, and boundary mass at 0 or 1. GAMs~\cite{Wood2017}, GAMLSS~\cite{Rigby2005,stasinopoulos2018gamlss}, and Bayesian distributional regression~\cite{umlauf2018bayesian} model all parameters $\theta_k$ of a parametric distribution via penalized splines, including thin-plate regression splines~\cite{wood2003tprs}. Cumulative link models~\cite{mccullagh1980ordinal} enforce ordered thresholds for ordinal ratings.
+
+GAMLSS does not ingest raw images or text natively. Semi-Structured Distributional Regression (SSDR)~\cite{Ruegamer2024}, along with \texttt{deepregression}~\cite{rugamer2023deepregression}, \texttt{deeptrafo}~\cite{kook2024deeptrafo}, piecewise exponential survival models~\cite{kopper2021pem}, and functional extensions~\cite{rugamer2024functional}, combines additive splines and neural networks in one differentiable predictor.
+
+In the Munich Airbnb price benchmark~\cite{Ruegamer2024,rugamer2023deepregression}, listing attributes and coordinates form the structured branch while listing photos and text descriptions feed CNN and NLP trunks. Naive concatenation lets the neural branch absorb tabular and spatial signal, breaking identifiability. R{\"u}gamer et al.~\cite{Ruegamer2024} introduced an in-network orthogonalization cell (ONO), and R{\"u}gamer~\cite{rugamer2023pho} followed with Post-Hoc Orthogonalization (PHO), projecting the unstructured predictor onto the orthogonal complement of the training design matrix after training to stabilize optimization and keep test inference independent of batch size.
+
+\subsection{Adapting SSDR to Maize Severity}
+Moving from rental prices to foliar severity adds four practical constraints:
+\begin{enumerate}
+    \item \textbf{Support-Matched Likelihoods:} Log-normal or gamma likelihoods do not match 1--5 ratings, counts in $\{0,\dots,m\}$, or leaf-area proportions in $[0,1]$. We use Cumulative Link~\cite{mccullagh1980ordinal}, Beta-Binomial, and Zero-One-Inflated Beta (ZOIB) heads.
+    \item \textbf{Small-Batch Orthogonalization:} Agricultural cohorts are much smaller than web-scale real-estate datasets. Online SVD/QR breaks when mini-batch size $b \le p$; full-training PHO~\cite{rugamer2023pho} and frozen BatchNorm adapters avoid rank collapse and running-stat drift.
+    \item \textbf{Spatial and Seasonal Smoothness:} Risk shifts smoothly over coordinates and monsoon cycles, modeled with thin-plate splines over $(\text{lat},\text{lon})$ and cyclic B-splines over day-of-year.
+    \item \textbf{Uncertainty and Proper Scoring:} Spray decisions require separating aleatoric outcome variance from epistemic ensemble disagreement~\cite{lakshminarayanan2017ensembles} evaluated under proper scoring rules (NLL, RPS, Brier, CRPS, ECE, and QWK)~\cite{gneiting2007proper}.
+\end{enumerate}
+
+\subsection{Multimodal Alignment and Regional Data Gap}
+Although multimodal Transformer fusion has matured~\cite{xu2023multimodal}, public maize repositories rarely align leaf imagery, severity ratings, GPS/UTC metadata, meteorology, and advisories on the same plots. Joining datasets across continents invalidates environmental attribution. We therefore evaluate four strictly decoupled regimes spanning controlled simulation (Regime~I), public US field severity imagery (Regime~II), regional agro-climatic risk forecasting in Perambalur district, Tamil Nadu ($10.90^\circ\text{--}11.50^\circ\text{N}$, $78.67^\circ\text{--}79.50^\circ\text{E}$; focus blocks: Perambalur, Veppanthattai, and Alathur~\cite{tnau2018perambalur}; Regime~III), and co-located tri-modal presence modeling (Regime~IV).
+
+\subsection{Comparison Matrix}
+Table~\ref{tab:lit_gap_matrix} summarizes how prior work maps to the requirements above.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Comparison of prior modeling streams against the proposed Maize Multimodal SSDR pipeline.}
+\label{tab:lit_gap_matrix}
+\begin{tabular}{@{}p{3.1cm}cccccc@{}}
+\toprule
+\textbf{Stream} & \textbf{Severity Scale} & \textbf{Multimodal} & \textbf{Distributional} & \textbf{Identifiable} & \textbf{UQ (Aleat.+Epist.)} & \textbf{Regional Study} \\
+\midrule
+Lab CNNs~\cite{hughes2015plantvillage,islam2023deepcrop} & Class only & No & No & No & No & No \\
+Field Benchmarks~\cite{singh2020plantdoc,wiesnerhanks2018nlb,ahmad2021cds} & Partial (NLS/NLB) & No & No & No & No & No \\
+Multimodal Transformers~\cite{xu2023multimodal} & Task-dep. & Yes & Rare & No & Rare & No \\
+GAMLSS / Bayesian DR~\cite{Rigby2005,stasinopoulos2018gamlss,umlauf2018bayesian} & Yes & No (Tabular) & Yes & Yes & Partial & Yes \\
+SSDR / PHO~\cite{Ruegamer2024,rugamer2023deepregression,rugamer2023pho} & Continuous & Tab+Img+Txt & Yes & ONO/PHO & Ensemble-ready & Non-agri \\
+\textbf{Ours (Maize SSDR)} & \textbf{Ordinal / Count / ZOIB} & \textbf{Tab+Img+Txt} & \textbf{CLM / BB / ZOIB} & \textbf{PHO} & \textbf{Deep Ensemble} & \textbf{Perambalur (Regime III)} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+These gaps directly motivate the support-matched distributional heads, small-batch multi-modality orthogonalization, and deep-ensemble uncertainty decomposition formulated in Section~\ref{sec:methodology}.
